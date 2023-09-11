@@ -6943,6 +6943,22 @@
               "position": {
                 "$ref": "#/components/schemas/position"
               },
+              "ignition_on": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/timestamp"
+                  }, 
+                  {
+                    "type": "object", 
+                    "properties": {
+                      "value": {
+                        "type": "boolean", 
+                        "description": "If the ignition is on"
+                      }
+                    }
+                  }
+                ]
+              },
               "fms": {
                 "$ref": "#/components/schemas/fms"
               },
