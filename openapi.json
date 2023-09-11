@@ -9,8 +9,8 @@
       "email": "info@opentelematics.io"
     },
     "license": {
-          "name": "License", 
-          "url": "https://gitlab.com/opentelematics/otdata/-/blob/master/LICENSE"
+      "name": "License",
+      "url": "https://gitlab.com/opentelematics/otdata/-/blob/master/LICENSE"
     }
   },
   "externalDocs": {
@@ -25,11 +25,15 @@
           "default": "opentelematics.io"
         },
         "protocol": {
-          "enum": ["https"],
+          "enum": [
+            "https"
+          ],
           "default": "https"
-        }, 
+        },
         "version": {
-          "enum": ["2.0.0"],
+          "enum": [
+            "2.0.0"
+          ],
           "default": "2.0.0"
         }
       }
@@ -37,51 +41,51 @@
   ],
   "tags": [
     {
-      "name": "Live Data", 
+      "name": "Live Data",
       "description": "Retrieve and create live data"
     },
     {
-      "name": "ETA", 
+      "name": "ETA",
       "description": "Retrieve and create ETAs"
     },
     {
-      "name": "Tour Management", 
+      "name": "Tour Management",
       "description": "Retrieve and manage tours and their belonging drives and tasks"
-    }, 
+    },
     {
-      "name": "Tacho Files", 
+      "name": "Tacho Files",
       "description": "Retrieve and create tacho files"
     },
     {
-      "name": "Objects", 
+      "name": "Objects",
       "description": "Retrieve and manage objects"
     },
     {
-      "name": "Shipments", 
+      "name": "Shipments",
       "description": "Retrieve and manage shipments"
     },
     {
-      "name": "Drivers", 
+      "name": "Drivers",
       "description": "Retrieve and manage drivers"
     },
     {
-      "name": "Customers", 
+      "name": "Customers",
       "description": "Retrieve and manage customers"
     },
     {
-      "name": "Events", 
+      "name": "Events",
       "description": "Retrieve and create events"
-    }, 
+    },
     {
-      "name": "Messages", 
+      "name": "Messages",
       "description": "Retrieve and manage channel-based messages"
     },
     {
-      "name": "Webhook Subscriptions", 
+      "name": "Webhook Subscriptions",
       "description": "Retrieve and manage subscriptions"
     },
     {
-      "name": "Webhooks", 
+      "name": "Webhooks",
       "description": "All specified webhooks listed until upgrade to OAS3.1"
     }
   ],
@@ -113,7 +117,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /live-data/{live_data_id}": {
-                "operationId": "get_live_data", 
+                "operationId": "get_live_data",
                 "parameters": {
                   "live_data_id": "$response.body#/id"
                 }
@@ -128,7 +132,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -161,7 +165,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -190,16 +194,21 @@
             "$ref": "#/components/parameters/tour_uri_query"
           },
           {
-            "name": "fields", 
+            "name": "fields",
             "description": "Specifies if just a selection of fields should be returned",
-            "in": "query", 
+            "in": "query",
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array", 
+              "type": "array",
               "items": {
-                "type": "string", 
-                "enum": ["position", "fms", "sensors", "temperatures"]
+                "type": "string",
+                "enum": [
+                  "position",
+                  "fms",
+                  "sensors",
+                  "temperatures"
+                ]
               }
             }
           },
@@ -225,7 +234,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -241,7 +250,7 @@
                         "$ref": "#/components/schemas/live_data_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -263,7 +272,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -301,19 +310,23 @@
             "$ref": "#/components/parameters/to"
           },
           {
-            "name": "fields", 
+            "name": "fields",
             "description": "Specifies if just a selection of fields should be returned",
-            "in": "query", 
+            "in": "query",
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array", 
+              "type": "array",
               "items": {
-                "type": "string", 
-                "enum": ["position", "fms", "sensors", "temperatures"]
+                "type": "string",
+                "enum": [
+                  "position",
+                  "fms",
+                  "sensors",
+                  "temperatures"
+                ]
               }
             }
-
           },
           {
             "$ref": "#/components/parameters/cursor"
@@ -337,7 +350,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -353,7 +366,7 @@
                         "$ref": "#/components/schemas/live_data_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -375,7 +388,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -412,13 +425,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -451,7 +464,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -485,7 +498,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /eta/{eta_id}": {
-                "operationId": "get_eta", 
+                "operationId": "get_eta",
                 "parameters": {
                   "eta_id": "$response.body#/id"
                 }
@@ -500,7 +513,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -533,7 +546,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -577,7 +590,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -593,7 +606,7 @@
                         "$ref": "#/components/schemas/eta_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -615,7 +628,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -665,7 +678,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -681,7 +694,7 @@
                         "$ref": "#/components/schemas/eta_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -703,7 +716,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -740,13 +753,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -779,7 +792,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -846,7 +859,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -862,7 +875,7 @@
                         "$ref": "#/components/schemas/tacho_file_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -884,7 +897,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -916,7 +929,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /tacho-files/{tacho_file_id}": {
-                "operationId": "get_tacho_file", 
+                "operationId": "get_tacho_file",
                 "parameters": {
                   "tacho_file_id": "$response.body#/id"
                 }
@@ -931,7 +944,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -964,7 +977,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1001,13 +1014,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1040,7 +1053,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1060,9 +1073,9 @@
             "$ref": "#/components/parameters/message_channel_id_path"
           },
           {
-            "name": "sender", 
+            "name": "sender",
             "in": "query",
-            "required": false, 
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1095,7 +1108,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1111,7 +1124,7 @@
                         "$ref": "#/components/schemas/message_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -1133,12 +1146,12 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
         }
-      }, 
+      },
       "post": {
         "tags": [
           "Messages"
@@ -1165,7 +1178,6 @@
         "responses": {
           "201": {
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
-            
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
@@ -1175,7 +1187,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1208,7 +1220,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1248,13 +1260,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1287,7 +1299,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1329,7 +1341,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1340,7 +1352,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1369,7 +1381,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1425,7 +1437,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1478,7 +1490,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1496,7 +1508,7 @@
                           "items": {
                             "$ref": "#/components/schemas/tour_full"
                           }
-                        }, 
+                        },
                         {
                           "type": "array",
                           "items": {
@@ -1505,7 +1517,7 @@
                         }
                       ]
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -1527,7 +1539,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1562,7 +1574,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /tours/{tour_id}": {
-                "operationId": "get_tour", 
+                "operationId": "get_tour",
                 "parameters": {
                   "tour_id": "$response.body#/id"
                 }
@@ -1577,7 +1589,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1586,7 +1598,7 @@
               "application/json": {
                 "schema": {
                   "description": "Depending on the value of ``create_subresources``, subresources will be embedded",
-                  "oneOf":[
+                  "oneOf": [
                     {
                       "$ref": "#/components/schemas/tour_full"
                     },
@@ -1618,7 +1630,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1662,7 +1674,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1674,7 +1686,7 @@
                   "oneOf": [
                     {
                       "$ref": "#/components/schemas/tour_full"
-                    }, 
+                    },
                     {
                       "$ref": "#/components/schemas/tour_with_subresources_and_shipments_full"
                     }
@@ -1703,7 +1715,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1745,7 +1757,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1756,7 +1768,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1785,7 +1797,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1838,14 +1850,14 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
         }
       }
     },
-    "/tours/{tour_id}/drives" :{
+    "/tours/{tour_id}/drives": {
       "get": {
         "summary": "Returns a list of all drives of a tour",
         "operationId": "get_drives",
@@ -1875,7 +1887,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1884,7 +1896,7 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items":{
+                  "items": {
                     "$ref": "#/components/schemas/drive_full"
                   }
                 }
@@ -1908,7 +1920,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -1942,7 +1954,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /tours/{tour_id}/drives/{drive_id}": {
-                "operationId": "get_drive", 
+                "operationId": "get_drive",
                 "parameters": {
                   "drive_id": "$response.body#/id"
                 }
@@ -1957,7 +1969,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -1990,7 +2002,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2030,13 +2042,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2069,7 +2081,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2111,7 +2123,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2122,7 +2134,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2151,7 +2163,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2207,14 +2219,14 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
         }
       }
     },
-    "/tours/{tour_id}/drives/{drive_id}/tasks" :{
+    "/tours/{tour_id}/drives/{drive_id}/tasks": {
       "get": {
         "summary": "Returns a list of all tasks of a drive",
         "operationId": "get_tasks",
@@ -2247,7 +2259,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2256,7 +2268,7 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items":{
+                  "items": {
                     "$ref": "#/components/schemas/task_full"
                   }
                 }
@@ -2280,7 +2292,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2317,7 +2329,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /tours/{tour_id}/drives/{drive_id}/tasks/{task_id}": {
-                "operationId": "get_task", 
+                "operationId": "get_task",
                 "parameters": {
                   "task_id": "$response.body#/id"
                 }
@@ -2332,7 +2344,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2365,7 +2377,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2408,13 +2420,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2447,7 +2459,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2492,7 +2504,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2503,7 +2515,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2532,7 +2544,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2591,7 +2603,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2635,7 +2647,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2651,7 +2663,7 @@
                         "$ref": "#/components/schemas/object_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -2673,7 +2685,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2704,7 +2716,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /objects/{object_id}": {
-                "operationId": "get_object", 
+                "operationId": "get_object",
                 "parameters": {
                   "object_id": "$response.body#/id"
                 }
@@ -2719,7 +2731,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2752,7 +2764,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2789,13 +2801,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2828,7 +2840,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2867,7 +2879,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2878,7 +2890,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -2907,7 +2919,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -2960,7 +2972,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3001,7 +3013,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3017,7 +3029,7 @@
                         "$ref": "#/components/schemas/driver_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -3039,7 +3051,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3070,7 +3082,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /drivers/{driver_id}": {
-                "operationId": "get_driver", 
+                "operationId": "get_driver",
                 "parameters": {
                   "driver_id": "$response.body#/id"
                 }
@@ -3085,7 +3097,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3118,7 +3130,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3155,13 +3167,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3194,7 +3206,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3233,7 +3245,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3244,7 +3256,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3273,7 +3285,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3326,7 +3338,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3364,7 +3376,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3380,7 +3392,7 @@
                         "$ref": "#/components/schemas/customer_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -3402,7 +3414,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3433,7 +3445,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /customers/{customer_id}": {
-                "operationId": "get_customer", 
+                "operationId": "get_customer",
                 "parameters": {
                   "customer_id": "$response.body#/id"
                 }
@@ -3448,7 +3460,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3481,7 +3493,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3518,13 +3530,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3557,7 +3569,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3596,7 +3608,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3607,7 +3619,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3636,7 +3648,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3689,7 +3701,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3706,7 +3718,7 @@
         "description": "Filter search: ``tour_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
           {
-            "$ref": "#/components/parameters/tour_uri_query"   
+            "$ref": "#/components/parameters/tour_uri_query"
           },
           {
             "$ref": "#/components/parameters/cursor"
@@ -3730,7 +3742,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3746,7 +3758,7 @@
                         "$ref": "#/components/schemas/shipment_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -3768,7 +3780,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3799,7 +3811,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /shipments/{shipment_id}": {
-                "operationId": "get_shipment", 
+                "operationId": "get_shipment",
                 "parameters": {
                   "shipment_id": "$response.body#/id"
                 }
@@ -3814,7 +3826,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3847,7 +3859,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3884,13 +3896,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3923,7 +3935,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -3962,7 +3974,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -3973,7 +3985,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4002,7 +4014,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4055,7 +4067,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4105,7 +4117,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4121,7 +4133,7 @@
                         "$ref": "#/components/schemas/tour_event_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -4143,7 +4155,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4175,7 +4187,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /tour-events/{tour_event_id}": {
-                "operationId": "get_tour_event", 
+                "operationId": "get_tour_event",
                 "parameters": {
                   "tour_event_id": "$response.body#/id"
                 }
@@ -4190,7 +4202,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4223,7 +4235,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4260,13 +4272,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4299,7 +4311,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4352,7 +4364,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4368,7 +4380,7 @@
                         "$ref": "#/components/schemas/drive_event_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -4390,7 +4402,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4422,7 +4434,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /drive-events/{drive_event_id}": {
-                "operationId": "get_drive_event", 
+                "operationId": "get_drive_event",
                 "parameters": {
                   "drive_event_id": "$response.body#/id"
                 }
@@ -4437,7 +4449,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4470,7 +4482,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4507,13 +4519,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4546,7 +4558,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4602,7 +4614,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4618,7 +4630,7 @@
                         "$ref": "#/components/schemas/task_event_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -4640,7 +4652,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4672,7 +4684,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /task-events/{task_event_id}": {
-                "operationId": "get_task_event", 
+                "operationId": "get_task_event",
                 "parameters": {
                   "task_event_id": "$response.body#/id"
                 }
@@ -4687,7 +4699,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4720,7 +4732,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4757,13 +4769,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4796,7 +4808,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4846,7 +4858,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4862,7 +4874,7 @@
                         "$ref": "#/components/schemas/resource_event"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -4884,7 +4896,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -4921,13 +4933,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -4960,7 +4972,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5009,7 +5021,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5058,7 +5070,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5107,7 +5119,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5156,7 +5168,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5205,7 +5217,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5254,7 +5266,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5303,7 +5315,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5352,14 +5364,14 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
         }
       }
     },
-    "/subscriptions":{
+    "/subscriptions": {
       "get": {
         "summary": "Returns a list of subscriptions",
         "operationId": "get_subscriptions",
@@ -5396,7 +5408,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -5412,7 +5424,7 @@
                         "$ref": "#/components/schemas/subscription_full"
                       }
                     },
-                    "next_cursor":{
+                    "next_cursor": {
                       "$ref": "#/components/schemas/cursor"
                     }
                   }
@@ -5434,7 +5446,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5465,7 +5477,7 @@
             "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
             "links": {
               "GET /subscriptions/{subscription_id}": {
-                "operationId": "get_subscription", 
+                "operationId": "get_subscription",
                 "parameters": {
                   "subscription_id": "$response.body#/id"
                 }
@@ -5480,7 +5492,7 @@
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -5513,7 +5525,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5550,13 +5562,13 @@
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/etag"
-              }, 
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/cache_control"
               },
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -5589,7 +5601,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5628,7 +5640,7 @@
             "headers": {
               "API-Version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -5639,7 +5651,7 @@
             "headers": {
               "api-version": {
                 "$ref": "#/components/headers/api_version"
-              }, 
+              },
               "OT-ID": {
                 "$ref": "#/components/headers/ot_id"
               }
@@ -5668,7 +5680,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5721,7 +5733,7 @@
           },
           "500": {
             "$ref": "#/components/responses/internal_server_error"
-          }, 
+          },
           "503": {
             "$ref": "#/components/responses/service_unavailable"
           }
@@ -5734,12 +5746,12 @@
       "event_uris": {
         "value": [
           "/tours/123",
-          "/tours/123/drives/123", 
+          "/tours/123/drives/123",
           "/tours/123/drives/123/tasks/123",
-          "/customers/123", 
-          "/live-data/latest?customer_uri=/customers/123?object_uri=/objects/123?fields=position,can,tacho", 
-          "/tacho_files?customer_uri=/customers/123", 
-          "/eta/latest?tour_uri=/tours/123", 
+          "/customers/123",
+          "/live-data/latest?customer_uri=/customers/123?object_uri=/objects/123?fields=position,can,tacho",
+          "/tacho_files?customer_uri=/customers/123",
+          "/eta/latest?tour_uri=/tours/123",
           "/messages/123"
         ]
       },
@@ -5783,16 +5795,16 @@
       },
       "resource_event_uri": {
         "value": "/resource-events/123"
-      }, 
+      },
       "tacho_file_uri": {
         "value": "/tacho-files/123"
-      }, 
+      },
       "live_data_uri": {
         "value": "/live-data/123"
-      }, 
+      },
       "eta_uri": {
         "value": "/eta/123"
-      }, 
+      },
       "subscription_uri": {
         "value": "/subscriptions/123"
       }
@@ -5802,21 +5814,21 @@
         "description": "Entity Tag as defined by [RFC2068](https://datatracker.ietf.org/doc/html/rfc2068#section-14.20)",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": true
       },
       "cache_control": {
         "description": "Header as defined by [RFC7234](https://datatracker.ietf.org/doc/html/rfc7234#section-5.2)",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": true
       },
       "ot_id": {
         "description": "Registered OpenTelematics ID of the responder",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": false
       },
       "api_version": {
@@ -5824,7 +5836,7 @@
         "schema": {
           "type": "string",
           "pattern": "^[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
-        }, 
+        },
         "required": false
       }
     },
@@ -5865,80 +5877,80 @@
           "format": "date-time"
         }
       },
-      "callback_url":{
-        "name": "callback_url", 
-        "in": "query", 
+      "callback_url": {
+        "name": "callback_url",
+        "in": "query",
         "schema": {
-          "$ref":  "#/components/schemas/url_type"
-        }, 
+          "$ref": "#/components/schemas/url_type"
+        },
         "required": false
       },
       "topics": {
         "in": "query",
-        "name": "topics", 
+        "name": "topics",
         "required": false,
         "style": "form",
         "description": "Specifies if just subscriptions with certain topics should be returned. If a subscription has any of the topics, it will be returned in full.",
         "explode": false,
         "schema": {
-          "type": "array", 
-          "items":{
+          "type": "array",
+          "items": {
             "$ref": "#/components/schemas/topic_types"
-          }          
+          }
         }
       },
-      "tour_event_id_path":{
-        "name": "tour_event_id", 
-        "in": "path", 
-        "required": true,  
+      "tour_event_id_path": {
+        "name": "tour_event_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
-      "drive_event_id_path":{
-        "name": "drive_event_id", 
-        "in": "path", 
-        "required": true,  
+      "drive_event_id_path": {
+        "name": "drive_event_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
-      "task_event_id_path":{
-        "name": "task_event_id", 
-        "in": "path", 
-        "required": true,  
+      "task_event_id_path": {
+        "name": "task_event_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
-      "resource_event_id_path":{
-        "name": "resource_event_id", 
-        "in": "path", 
-        "required": true,  
+      "resource_event_id_path": {
+        "name": "resource_event_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "subscription_id_path": {
-        "name": "subscription_id", 
-        "in": "path", 
-        "required": true,  
+        "name": "subscription_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "message_id_path": {
-        "name": "message_id", 
-        "in": "path", 
-        "required": true,  
+        "name": "message_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "message_channel_id_path": {
-        "name": "message_channel_id", 
-        "in": "path", 
-        "required": true,  
+        "name": "message_channel_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
@@ -5964,7 +5976,7 @@
         "in": "path",
         "schema": {
           "$ref": "#/components/schemas/id_type"
-        }, 
+        },
         "required": true
       },
       "vehicle_group_id": {
@@ -6028,73 +6040,73 @@
         }
       },
       "live_data_id_path": {
-        "name": "live_data_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "live_data_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "eta_id_path": {
-        "name": "eta_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "eta_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "tour_id_path": {
-        "name": "tour_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "tour_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "tour_uri_query": {
-        "name": "tour_uri", 
-        "in": "query", 
-        "required": false, 
+        "name": "tour_uri",
+        "in": "query",
+        "required": false,
         "schema": {
           "$ref": "#/components/schemas/uri_type"
         }
       },
       "drive_id": {
-        "name": "drive_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "drive_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "drive_uri_query": {
-        "name": "drive_uri", 
-        "in": "query", 
-        "required": false, 
+        "name": "drive_uri",
+        "in": "query",
+        "required": false,
         "schema": {
           "$ref": "#/components/schemas/uri_type"
         }
       },
       "task_id_path": {
-        "name": "task_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "task_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "shipment_id_path": {
-        "name": "shipment_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "shipment_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
       },
       "tacho_file_id_path": {
-        "name": "tacho_file_id", 
-        "in": "path", 
-        "required": true, 
+        "name": "tacho_file_id",
+        "in": "path",
+        "required": true,
         "schema": {
           "$ref": "#/components/schemas/id_type"
         }
@@ -6105,7 +6117,7 @@
         "description": "Newest known entity tag of the resource as defined by [RFC7232](https://datatracker.ietf.org/doc/html/rfc7232#section-3.2)",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": false
       },
       "if_match": {
@@ -6114,7 +6126,7 @@
         "description": "Newest known entity tag of the resource as defined by [RFC7232](https://datatracker.ietf.org/doc/html/rfc7232#section-3.1)",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": false
       },
       "if_match_required": {
@@ -6123,31 +6135,31 @@
         "description": "Newest known entity tag of the resource as defined by [RFC7232](https://datatracker.ietf.org/doc/html/rfc7232#section-3.1)",
         "schema": {
           "type": "string"
-        }, 
+        },
         "required": true
       },
       "task_uri_query": {
-        "name": "task_uri", 
-        "in": "query", 
+        "name": "task_uri",
+        "in": "query",
         "required": false,
         "schema": {
           "$ref": "#/components/schemas/uri_type"
         }
       },
       "resource_uri_query": {
-        "name": "resource_uri", 
-        "in": "query", 
+        "name": "resource_uri",
+        "in": "query",
         "required": false,
         "schema": {
           "$ref": "#/components/schemas/uri_type"
         }
-      }, 
+      },
       "tour_event_types_query": {
-        "name": "tour_event_types", 
-        "in": "query", 
+        "name": "tour_event_types",
+        "in": "query",
         "style": "form",
         "explode": false,
-        "required": false, 
+        "required": false,
         "description": "Specifies if just a selection of tour event types should be returned",
         "schema": {
           "type": "array",
@@ -6157,11 +6169,11 @@
         }
       },
       "drive_event_types_query": {
-        "name": "drive_event_types", 
-        "in": "query", 
+        "name": "drive_event_types",
+        "in": "query",
         "style": "form",
         "explode": false,
-        "required": false, 
+        "required": false,
         "description": "Specifies if just a selection of drive event types should be returned",
         "schema": {
           "type": "array",
@@ -6171,11 +6183,11 @@
         }
       },
       "task_event_types_query": {
-        "name": "task_events", 
-        "in": "query", 
+        "name": "task_events",
+        "in": "query",
         "style": "form",
         "explode": false,
-        "required": false, 
+        "required": false,
         "description": "Specifies if just a selection of task event types should be returned",
         "schema": {
           "type": "array",
@@ -6185,11 +6197,11 @@
         }
       },
       "resource_event_types_query": {
-        "name": "resource_event_types", 
-        "in": "query", 
+        "name": "resource_event_types",
+        "in": "query",
         "style": "form",
         "explode": false,
-        "required": false, 
+        "required": false,
         "description": "Specifies if just a selection of resource event types should be returned",
         "schema": {
           "type": "array",
@@ -6197,35 +6209,34 @@
             "$ref": "#/components/schemas/resource_event_types"
           }
         }
-      }, 
+      },
       "create_subresources_put": {
-        "name": "create_subresources", 
-        "in": "query", 
-        "required": true, 
+        "name": "create_subresources",
+        "in": "query",
+        "required": true,
         "description": "Whether also subresources and shipments linked to the tour should be created.",
         "schema": {
-          "type": "boolean", 
+          "type": "boolean",
           "default": false
         }
       },
       "create_subresources_post": {
-        "name": "create_subresources", 
-        "in": "query", 
-        "required": true, 
+        "name": "create_subresources",
+        "in": "query",
+        "required": true,
         "description": "Whether also subresources linked to the tour should be created.",
         "schema": {
-          "type": "boolean", 
+          "type": "boolean",
           "default": false
         }
       }
-
     },
     "responses": {
       "no_content": {
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6237,7 +6248,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6248,7 +6259,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6256,7 +6267,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6266,7 +6277,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6274,7 +6285,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6284,7 +6295,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6292,7 +6303,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6302,7 +6313,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6310,7 +6321,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6320,7 +6331,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6328,7 +6339,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6338,7 +6349,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6346,7 +6357,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6356,7 +6367,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6364,7 +6375,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6374,7 +6385,7 @@
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6382,17 +6393,17 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
-      }, 
+      },
       "service_unavailable": {
         "description": "Service Unavailable. The server is currently unable to handle the request due to a temporary overload or scheduled maintenance, which will likely be alleviated after some delay.",
         "headers": {
           "API-Version": {
             "$ref": "#/components/headers/api_version"
-          }, 
+          },
           "OT-ID": {
             "$ref": "#/components/headers/ot_id"
           }
@@ -6400,7 +6411,7 @@
         "content": {
           "application/problem+json": {
             "schema": {
-              "$ref": "#/components/schemas/problem_details"  
+              "$ref": "#/components/schemas/problem_details"
             }
           }
         }
@@ -6422,30 +6433,30 @@
           "application/json": {
             "schema": {
               "description": "Depending on the value of ``create_subresources``, subresources will be embedded in the body",
-              "oneOf":[
+              "oneOf": [
                 {
                   "$ref": "#/components/schemas/tour"
-                }, 
+                },
                 {
-                  "$ref": "#/components/schemas/tour_with_subresources"  
+                  "$ref": "#/components/schemas/tour_with_subresources"
                 }
               ]
             }
           }
         },
         "required": true
-      }, 
+      },
       "tour_update": {
         "content": {
           "application/json": {
             "schema": {
               "description": "Depending on the value of ``create_subresources``, subresources will be embedded in the body",
-              "oneOf":[
+              "oneOf": [
                 {
                   "$ref": "#/components/schemas/tour_full"
-                }, 
+                },
                 {
-                  "$ref": "#/components/schemas/tour_with_subresources_and_shipments_full"  
+                  "$ref": "#/components/schemas/tour_with_subresources_and_shipments_full"
                 }
               ]
             }
@@ -6552,7 +6563,7 @@
           }
         },
         "required": true
-      }, 
+      },
       "customer_create": {
         "content": {
           "application/json": {
@@ -6572,7 +6583,7 @@
           }
         },
         "required": true
-      }, 
+      },
       "subscription_create": {
         "required": true,
         "content": {
@@ -6592,8 +6603,8 @@
             }
           }
         }
-      }, 
-      "tour_event":  {
+      },
+      "tour_event": {
         "required": true,
         "content": {
           "application/json": {
@@ -6603,7 +6614,7 @@
           }
         }
       },
-      "tour_event_create":  {
+      "tour_event_create": {
         "required": true,
         "content": {
           "application/json": {
@@ -6613,7 +6624,7 @@
           }
         }
       },
-      "drive_event":  {
+      "drive_event": {
         "required": true,
         "content": {
           "application/json": {
@@ -6623,7 +6634,7 @@
           }
         }
       },
-      "drive_event_create":  {
+      "drive_event_create": {
         "required": true,
         "content": {
           "application/json": {
@@ -6633,7 +6644,7 @@
           }
         }
       },
-      "task_event":  {
+      "task_event": {
         "required": true,
         "content": {
           "application/json": {
@@ -6643,7 +6654,7 @@
           }
         }
       },
-      "task_event_create":  {
+      "task_event_create": {
         "required": true,
         "content": {
           "application/json": {
@@ -6653,7 +6664,7 @@
           }
         }
       },
-      "resource_event":  {
+      "resource_event": {
         "required": true,
         "content": {
           "application/json": {
@@ -6662,8 +6673,8 @@
             }
           }
         }
-      }, 
-      "live_data":  {
+      },
+      "live_data": {
         "required": true,
         "content": {
           "application/json": {
@@ -6673,7 +6684,7 @@
           }
         }
       },
-      "tacho_file":  {
+      "tacho_file": {
         "required": true,
         "content": {
           "application/json": {
@@ -6683,7 +6694,7 @@
           }
         }
       },
-      "tacho_file_create":  {
+      "tacho_file_create": {
         "required": true,
         "content": {
           "application/json": {
@@ -6693,7 +6704,7 @@
           }
         }
       },
-      "eta":  {
+      "eta": {
         "required": true,
         "content": {
           "application/json": {
@@ -6702,8 +6713,8 @@
             }
           }
         }
-      }, 
-      "eta_create":  {
+      },
+      "eta_create": {
         "required": true,
         "content": {
           "application/json": {
@@ -6712,7 +6723,7 @@
             }
           }
         }
-      }, 
+      },
       "message": {
         "required": true,
         "content": {
@@ -6722,7 +6733,7 @@
             }
           }
         }
-      }, 
+      },
       "message_full": {
         "required": true,
         "content": {
@@ -6735,6 +6746,39 @@
       }
     },
     "schemas": {
+      "tpms": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tpms_data": {
+                "type": "array",
+                "description": "Current tire data",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tire_position": {
+                      "type": "string",
+                      "description": "This indicates the tire position according to ISO 11992-2. First letter describes the axle (1-9), the second letter describes the position of the tyre on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tyre) "
+                    },
+                    "tire_pressure": {
+                      "type": "number",
+                      "description": "The pressure of the tire in bar"
+                    },
+                    "temperature": {
+                      "type": "number",
+                      "description": "The temperature of the tire in °C"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
       "problem_details": {
         "type": "object",
         "description": "Problem details as defined by [RFC7807](https://datatracker.ietf.org/doc/html/rfc7807)",
@@ -6776,10 +6820,10 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/resource_meta"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/object"
-          }, 
+          },
           {
             "type": "object"
           }
@@ -6791,14 +6835,14 @@
             "$ref": "#/components/schemas/customer_uri"
           },
           {
-            "type": "object", 
+            "type": "object",
             "description": "An object that contains information about the data-generating vehicle or/and device.",
             "properties": {
               "device": {
                 "allOf": [
                   {
-                    "type":"object",
-                    "properties":{
+                    "type": "object",
+                    "properties": {
                       "imei": {
                         "type": "string",
                         "minLength": 15,
@@ -6810,13 +6854,13 @@
                         "maxLength": 30,
                         "description": "Serial number"
                       }
-                    }    
-                  }, 
+                    }
+                  },
                   {
                     "$ref": "#/components/schemas/additions"
                   }
                 ]
-              }, 
+              },
               "vehicle": {
                 "allOf": [
                   {
@@ -6865,16 +6909,16 @@
                         "pattern": "^[A-HJ-NPR-Z0-9]{13}[0-9]{4}$",
                         "description": "Vehicle identification number",
                         "example": "WDB9340321L333168"
-                      }        
-                    }    
-                  }, 
+                      }
+                    }
+                  },
                   {
                     "$ref": "#/components/schemas/additions"
                   }
                 ]
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -6884,10 +6928,10 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/resource_meta"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/live_data"
-          }, 
+          },
           {
             "type": "object"
           }
@@ -6912,7 +6956,7 @@
           },
           {
             "$ref": "#/components/schemas/drive_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -6922,20 +6966,18 @@
                     "$ref": "#/components/schemas/uri_type"
                   },
                   {
-                    "description": "URI of the driver", 
+                    "description": "URI of the driver",
                     "example": "/drivers/123"
-                  } 
+                  }
                 ]
-                 
               },
               "co_driver_uri": {
-                "allOf":[
+                "allOf": [
                   {
-                    "$ref": "#/components/schemas/uri_type" 
-
+                    "$ref": "#/components/schemas/uri_type"
                   },
                   {
-                    "description": "URI of the co-driver", 
+                    "description": "URI of the co-driver",
                     "example": "/drivers/123"
                   }
                 ]
@@ -6947,12 +6989,12 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/timestamp"
-                  }, 
+                  },
                   {
-                    "type": "object", 
+                    "type": "object",
                     "properties": {
                       "value": {
-                        "type": "boolean", 
+                        "type": "boolean",
                         "description": "If the ignition is on"
                       }
                     }
@@ -6962,6 +7004,9 @@
               "fms": {
                 "$ref": "#/components/schemas/fms"
               },
+              "tpms": {
+                "$ref": "#/components/schemas/tpms"
+              },
               "sensors": {
                 "$ref": "#/components/schemas/sensors"
               },
@@ -6969,47 +7014,47 @@
                 "$ref": "#/components/schemas/temperatures"
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
         ]
       },
       "sensors": {
-        "type": "array", 
+        "type": "array",
         "description": "Generic list for sensor data",
         "items": {
           "allOf": [
             {
               "$ref": "#/components/schemas/timestamp"
-            }, 
+            },
             {
-              "type": "object",  
+              "type": "object",
               "properties": {
                 "name": {
                   "type": "string",
                   "description": "Unique name of the sensor."
-                }, 
+                },
                 "value": {
-                  "oneOf":[ 
+                  "oneOf": [
                     {
                       "type": "string"
-                    }, 
+                    },
                     {
                       "type": "number"
-                    }, 
+                    },
                     {
                       "type": "boolean"
                     }
-                  ], 
+                  ],
                   "description": "The value in one of the specified types."
-                }, 
+                },
                 "unit": {
-                  "type": "string", 
+                  "type": "string",
                   "description": "Unit in which the value is expressed"
                 }
               }
-            }, 
+            },
             {
               "$ref": "#/components/schemas/additions"
             }
@@ -7020,9 +7065,9 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "coordinates": {
                 "$ref": "#/components/schemas/coordinates"
@@ -7052,11 +7097,11 @@
                   "indirect"
                 ],
                 "description": "`satellite`: GPS, Galileo, GLONASS etc.\n`indirect`: Bluetooth, Wi-Fi etc."
-              }, 
+              },
               "satellite_count": {
-                "type": "integer", 
+                "type": "integer",
                 "description": "Number of satellites to estimate accuracy"
-              }, 
+              },
               "address": {
                 "$ref": "#/components/schemas/address"
               }
@@ -7075,7 +7120,7 @@
           },
           {
             "$ref": "#/components/schemas/customer"
-          }, 
+          },
           {
             "type": "object"
           }
@@ -7094,7 +7139,7 @@
                 "$ref": "#/components/schemas/address"
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7129,35 +7174,35 @@
           },
           {
             "$ref": "#/components/schemas/customer_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
               "driver_card": {
                 "$ref": "#/components/schemas/driver_card"
-              }, 
+              },
               "address": {
                 "$ref": "#/components/schemas/address"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
         ]
       },
       "temperatures": {
-        "type": "array", 
+        "type": "array",
         "items": {
           "allOf": [
             {
               "$ref": "#/components/schemas/timestamp"
-            }, 
+            },
             {
-              "type": "object", 
+              "type": "object",
               "properties": {
                 "name": {
-                  "type": "string", 
+                  "type": "string",
                   "description": "Name of the temperature sensor"
                 },
                 "temperature": {
@@ -7165,7 +7210,7 @@
                   "description": "Measured temperature in °C"
                 }
               }
-            }, 
+            },
             {
               "$ref": "#/components/schemas/additions"
             }
@@ -7189,7 +7234,7 @@
               "shipping_partner",
               "receiving_partner",
               "forwarder",
-              "service", 
+              "service",
               "other"
             ],
             "description": "Type to distinguish between different types of addresses, so that\nyou can have several addresses in one list"
@@ -7282,10 +7327,13 @@
           },
           {
             "$ref": "#/components/schemas/uri"
-          }, 
+          },
           {
             "type": "object",
-            "required": ["id", "uri"]    
+            "required": [
+              "id",
+              "uri"
+            ]
           }
         ]
       },
@@ -7295,20 +7343,20 @@
             "$ref": "#/components/schemas/tour"
           },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "_drives": {
-                "type": "array", 
-                "items" :{
-                  "allOf":[
+                "type": "array",
+                "items": {
+                  "allOf": [
                     {
                       "$ref": "#/components/schemas/drive"
-                    }, 
+                    },
                     {
-                      "type": "object", 
+                      "type": "object",
                       "properties": {
-                        "_tasks":{
-                          "type": "array", 
+                        "_tasks": {
+                          "type": "array",
                           "items": {
                             "$ref": "#/components/schemas/task"
                           }
@@ -7318,30 +7366,30 @@
                   ]
                 }
               }
-            }    
+            }
           }
         ]
-      }, 
+      },
       "tour_with_subresources_full": {
         "allOf": [
           {
             "$ref": "#/components/schemas/tour_full"
           },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "_drives": {
-                "type": "array", 
-                "items" :{
-                  "allOf":[
+                "type": "array",
+                "items": {
+                  "allOf": [
                     {
                       "$ref": "#/components/schemas/drive_full"
-                    }, 
+                    },
                     {
-                      "type": "object", 
+                      "type": "object",
                       "properties": {
-                        "_tasks":{
-                          "type": "array", 
+                        "_tasks": {
+                          "type": "array",
                           "items": {
                             "$ref": "#/components/schemas/task_full"
                           }
@@ -7351,70 +7399,69 @@
                   ]
                 }
               }
-            }    
+            }
           }
         ]
-      }, 
+      },
       "tour_with_subresources_and_shipments": {
         "allOf": [
           {
             "$ref": "#/components/schemas/tour"
           },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "_drives": {
-                "type": "array", 
-                "items" :{
-                  "allOf":[
+                "type": "array",
+                "items": {
+                  "allOf": [
                     {
                       "$ref": "#/components/schemas/drive"
-                    }, 
+                    },
                     {
-                      "type": "object", 
+                      "type": "object",
                       "properties": {
-                        "_tasks":{
-                          "type": "array", 
+                        "_tasks": {
+                          "type": "array",
                           "items": {
                             "$ref": "#/components/schemas/task"
                           }
                         }
                       }
                     }
-                  
                   ]
                 }
-              }, 
+              },
               "_shipments": {
                 "type": "array",
-                "items" :{
+                "items": {
                   "$ref": "#/components/schemas/shipment"
                 }
               }
-            }    
+            }
           }
         ]
-      }, 
+      },
       "tour_with_subresources_and_shipments_full": {
         "allOf": [
           {
             "$ref": "#/components/schemas/tour_full"
           },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "_drives": {
-                "type": "array", 
-                "items" :{
-                  "allOf":[
+                "type": "array",
+                "items": {
+                  "allOf": [
                     {
                       "$ref": "#/components/schemas/drive_full"
-                    }, 
+                    },
                     {
-                      "type": "object", 
+                      "type": "object",
                       "properties": {
-                        "_tasks":{
-                          "type": "array", 
+                        "_tasks": {
+                          "type": "array",
                           "items": {
                             "$ref": "#/components/schemas/task_full"
                           }
@@ -7423,25 +7470,25 @@
                     }
                   ]
                 }
-              }, 
+              },
               "_shipments": {
                 "type": "array",
-                "items" :{
+                "items": {
                   "$ref": "#/components/schemas/shipment_full"
                 }
               }
-            }    
+            }
           }
         ]
-      }, 
+      },
       "tour_full": {
         "allOf": [
           {
             "$ref": "#/components/schemas/resource_meta"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/tour"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -7449,13 +7496,13 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/uri_type"
-                  }, 
+                  },
                   {
                     "example": "/tours/123/drives"
                   }
                 ]
               }
-            }    
+            }
           }
         ]
       },
@@ -7478,13 +7525,13 @@
               },
               "info": {
                 "type": "string"
-              }, 
+              },
               "branch_office": {
-                "type": "string", 
+                "type": "string",
                 "description": "Branch office of the customer"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7494,7 +7541,7 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/resource_meta"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/eta"
           }
@@ -7507,12 +7554,12 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/drive_uri"
-          }, 
+          },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "coordinates": {
                 "$ref": "#/components/schemas/coordinates"
@@ -7524,7 +7571,7 @@
                 "description": "Estimated time of arrival"
               },
               "time_window": {
-                "allOf":[
+                "allOf": [
                   {
                     "$ref": "#/components/schemas/time_window"
                   },
@@ -7535,13 +7582,13 @@
               },
               "confidence_level": {
                 "description": "Confidence level for the given ``time_window`` in percent",
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 100, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100,
                 "default": 95
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7556,13 +7603,13 @@
             "$ref": "#/components/schemas/drive"
           },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "tasks_uri": {
-                "allOf":[
+                "allOf": [
                   {
                     "$ref": "#/components/schemas/uri_type"
-                  }, 
+                  },
                   {
                     "example": "/tours/123/drives/123/tasks"
                   }
@@ -7584,7 +7631,7 @@
                   },
                   {
                     "$ref": "#/components/schemas/address"
-                  }, 
+                  },
                   {
                     "description": "Destination address"
                   }
@@ -7601,7 +7648,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/time_window"
-                  }, 
+                  },
                   {
                     "description": "Earliest and latest start time"
                   }
@@ -7611,7 +7658,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/time_window"
-                  }, 
+                  },
                   {
                     "description": "Earliest and latest arrival time"
                   }
@@ -7621,9 +7668,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/uri_type"
-                  }, 
+                  },
                   {
-                    "description": "Driver URI of the driver", 
+                    "description": "Driver URI of the driver",
                     "example": "/drivers/123"
                   }
                 ]
@@ -7631,10 +7678,10 @@
               "co_driver_uri": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/uri_type" 
+                    "$ref": "#/components/schemas/uri_type"
                   },
                   {
-                    "description": "Driver URI of the co-driver", 
+                    "description": "Driver URI of the co-driver",
                     "example": "/drivers/123"
                   }
                 ]
@@ -7659,13 +7706,13 @@
                     "example": "E"
                   }
                 }
-              }   
+              }
             },
             "required": [
               "address",
               "name"
-            ] 
-          }, 
+            ]
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7692,9 +7739,9 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "callback_url": {
                 "allOf": [
@@ -7702,7 +7749,7 @@
                     "$ref": "#/components/schemas/url_type"
                   },
                   {
-                    "description":  "URL to which webhooks should send requests"
+                    "description": "URL to which webhooks should send requests"
                   }
                 ]
               },
@@ -7716,20 +7763,19 @@
                   }
                 ]
               },
-              "topics":{
+              "topics": {
                 "type": "array",
-                "items": 
-                {
+                "items": {
                   "$ref": "#/components/schemas/topic"
                 }
               },
               "expiration_time": {
-                "type": "string", 
+                "type": "string",
                 "description": "Expiration time to limit the lifetime and avoid obsolete subscriptions",
                 "format": "date-time"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7738,14 +7784,23 @@
       "topic_types": {
         "type": "string",
         "description": "Distinguishes between different topics that can be subscribed to",
-        "enum": ["tour_event", "drive_event", "task_event", "resource_event", "live_data", "tacho_file", "eta", "message"]    
+        "enum": [
+          "tour_event",
+          "drive_event",
+          "task_event",
+          "resource_event",
+          "live_data",
+          "tacho_file",
+          "eta",
+          "message"
+        ]
       },
       "topic": {
         "type": "object",
         "properties": {
           "topic": {
             "$ref": "#/components/schemas/topic_types"
-          }, 
+          },
           "event_uri": {
             "allOf": [
               {
@@ -7760,12 +7815,12 @@
       },
       "tour_event_types": {
         "description": "``transmitted``: tour transmitted to e.g. driver, device or vehicle, \n``read``: tour read by driver, \n``accepted``: tour accepted by driver, \n``denied``: tour denied by driver, \n``started``: tour started, \n``canceled``: tour canceled, \n``deleted``: tour deleted, \n``finished``: tour finished",
-        "type": "string", 
+        "type": "string",
         "enum": [
           "transmitted",
           "read",
           "accepted",
-          "denied", 
+          "denied",
           "started",
           "canceled",
           "deleted",
@@ -7790,10 +7845,10 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/tour_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -7803,8 +7858,8 @@
               "event": {
                 "$ref": "#/components/schemas/tour_event_types"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7820,7 +7875,7 @@
           "canceled",
           "deleted",
           "arrived",
-          "finished", 
+          "finished",
           "other"
         ]
       },
@@ -7841,10 +7896,10 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/drive_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -7854,8 +7909,8 @@
               "event": {
                 "$ref": "#/components/schemas/drive_event_types"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7888,10 +7943,10 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/task_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -7911,7 +7966,7 @@
                         "type": "string"
                       }
                     }
-                  }, 
+                  },
                   {
                     "$ref": "#/components/schemas/additions"
                   }
@@ -7932,16 +7987,16 @@
                           "description": "Information about the status of an item e.g. the condition at\ndelivery",
                           "type": "string"
                         }
-                      }    
-                    }, 
+                      }
+                    },
                     {
                       "$ref": "#/components/schemas/additions"
                     }
                   ]
-                }           
+                }
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7951,7 +8006,7 @@
         "type": "string",
         "enum": [
           "updated",
-          "deleted", 
+          "deleted",
           "other"
         ]
       },
@@ -7965,7 +8020,7 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -7979,12 +8034,12 @@
                   },
                   {
                     "description": "URI of the associated resource",
-                    "example": "/customers/123"    
+                    "example": "/customers/123"
                   }
                 ]
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -7997,15 +8052,15 @@
           },
           {
             "$ref": "#/components/schemas/shipment"
-          }, 
+          },
           {
-            "type": "object", 
+            "type": "object",
             "properties": {
               "linked_tasks": {
                 "description": "List of URIs of tasks to which the shipment is linked. The URIs of the corresponding tour and drive are simply the subsets of the task_uri.",
-                "type": "array", 
+                "type": "array",
                 "items": {
-                  "allOf":[
+                  "allOf": [
                     {
                       "$ref": "#/components/schemas/task_uri"
                     },
@@ -8015,7 +8070,7 @@
                   ]
                 }
               }
-            }    
+            }
           }
         ]
       },
@@ -8024,7 +8079,7 @@
           {
             "$ref": "#/components/schemas/external_id"
           },
-          {      
+          {
             "type": "object",
             "properties": {
               "addresses": {
@@ -8042,10 +8097,10 @@
                 }
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
-          } 
+          }
         ]
       },
       "item": {
@@ -8060,7 +8115,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/id_type"
-                  }, 
+                  },
                   {
                     "description": "Item ID of the package the item is part of (e.g. the ID of the\npalette to which the item belongs). With the `parentid` you are able\nto map any tree structure in the item list."
                   }
@@ -8208,7 +8263,7 @@
                 ]
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -8230,8 +8285,8 @@
             "$ref": "#/components/schemas/external_id"
           },
           {
-            "$ref":  "#/components/schemas/shipment_uri" 
-          }, 
+            "$ref": "#/components/schemas/shipment_uri"
+          },
           {
             "type": "object",
             "properties": {
@@ -8248,15 +8303,15 @@
               "description": {
                 "type": "string"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
         ]
       },
       "additions": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "additions": {
             "type": "array",
@@ -8307,7 +8362,7 @@
           },
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -8315,14 +8370,14 @@
                 "type": "string",
                 "description": "Name of sender"
               },
-              "message_channel_id":{
+              "message_channel_id": {
                 "$ref": "#/components/schemas/id_type"
-              }, 
+              },
               "message": {
                 "type": "string"
               }
-            }    
-          }, 
+            }
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -8332,7 +8387,7 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/resource_meta"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/tacho_file"
           }
@@ -8345,10 +8400,10 @@
           },
           {
             "$ref": "#/components/schemas/object_uri"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/driver_uri"
-          }, 
+          },
           {
             "type": "object",
             "properties": {
@@ -8387,7 +8442,7 @@
                 "description": "container data bytes encoded in Base64"
               }
             }
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
@@ -8444,7 +8499,7 @@
             "description": "All data of the Bus FMS-Standard"
           }
         ]
-      }, 
+      },
       "fms_truck_standard": {
         "allOf": [
           {
@@ -8462,7 +8517,7 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/fms_truck_bus"
-          }, 
+          },
           {
             "$ref": "#/components/schemas/fms_truck_only"
           },
@@ -8478,185 +8533,234 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/timestamp"
-          }, 
+          },
           {
             "type": "object",
-            "description": "As specified in FMS-Standard description Version 04. The data is transmitted in interpreted form. `Offsets` and `per bit gain` are already calculated. Data that is sent in different repetitions on the CAN bus can be transmitted as one.",    
+            "description": "As specified in FMS-Standard description Version 04. The data is transmitted in interpreted form. `Offsets` and `per bit gain` are already calculated. Data that is sent in different repetitions on the CAN bus can be transmitted as one.",
             "properties": {
               "supporting": {
-                "type": "string", 
-                "enum": ["truck", "bus", "truck_and_bus"], 
+                "type": "string",
+                "enum": [
+                  "truck",
+                  "bus",
+                  "truck_and_bus"
+                ],
                 "description": "Whether the Truck FMS Standard, the Bus FMS Standard or both are supported. The according schema is used."
               }
-            }, 
+            },
             "oneOf": [
               {
                 "$ref": "#/components/schemas/fms_truck_standard"
-              }, 
+              },
               {
                 "$ref": "#/components/schemas/fms_bus_standard"
-              }, 
+              },
               {
                 "$ref": "#/components/schemas/fms_truck_standard_and_bus_standard"
               }
             ]
-    
-          }, 
+          },
           {
             "$ref": "#/components/schemas/additions"
           }
         ]
       },
       "fms_telltale_status": {
-        "type": "string", 
-        "enum": ["off", "red", "yellow", "info"]
+        "type": "string",
+        "enum": [
+          "off",
+          "red",
+          "yellow",
+          "info"
+        ]
       },
       "fms_truck_bus": {
         "allOf": [
           {
-            "type": "object", 
-            "description": "All data common in the Truck and Bus FMS Standards",    
+            "type": "object",
+            "description": "All data common in the Truck and Bus FMS Standards",
             "properties": {
               "engine_total_fuel_used": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 2105540607.5, 
-                "description": "SPN 250. <br>Accumulated amount of fuel used during vehicle operation in liters."
-              }, 
-              "fuel_level_1": {
-                "type": "number", 
+                "type": "number",
                 "minimum": 0,
-                "maximum": 100, 
+                "maximum": 2105540607.5,
+                "description": "SPN 250. <br>Accumulated amount of fuel used during vehicle operation in liters."
+              },
+              "fuel_level_1": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
                 "description": "SPN 96. <br>Ratio of volume of fuel to the total volume of fuel storage container in percent."
-              }, 
+              },
               "fuel_level_2": {
-                "type": "number", 
-                "minimum": 0, 
+                "type": "number",
+                "minimum": 0,
                 "maximum": 100,
                 "description": "SPN 38. <br>Ratio of volume of fuel to the total volume of fuel storage container in percent."
-              }, 
+              },
               "actual_engine_percent_torque": {
-                "type": "integer", 
-                "minimum": -125, 
+                "type": "integer",
+                "minimum": -125,
                 "maximum": 125,
-                "description": "SPN 513. <br>The calculated output torque of the engine in percent. The data is transmitted in indicated torque as a percent of reference engine torque." 
-              }, 
+                "description": "SPN 513. <br>The calculated output torque of the engine in percent. The data is transmitted in indicated torque as a percent of reference engine torque."
+              },
               "engine_speed": {
                 "type": "number",
                 "minimum": 0,
                 "maximum": 8031.875,
                 "description": "SPN 190. <br>Actual engine speed which is calculated over a minimum crankshaft angle of 720 degrees divided by the number of cylinders in rounds per minute."
-              }, 
+              },
               "engine_total_hours_of_operation": {
                 "type": "number",
-                "minimum": 0, 
-                "maximum": 210554060.75, 
+                "minimum": 0,
+                "maximum": 210554060.75,
                 "description": "SPN 247. <br>Accumulated time of operation of engine in hours."
-    
-              }, 
+              },
               "vehicle_identification_number": {
-                "type": "string", 
-                "maxLength": 200, 
+                "type": "string",
+                "maxLength": 200,
                 "description": "SPN 237. <br>Vehicle Identification Number as assigned by the vehicle manufacturer."
-              }, 
+              },
               "sw_version_supported": {
-                "type": "string", 
+                "type": "string",
                 "description": "SPN 2806. <br>Information that identifies which issue level of the FMS-standard document the software included in the FMS gateway supports. Four bytes, representing ab.cd type revision level identification."
-              }, 
+              },
               "diagnostics_supported": {
-                "type": "string", 
-                "enum": ["not_supported", "supported", "do_not_care"],
+                "type": "string",
+                "enum": [
+                  "not_supported",
+                  "supported",
+                  "do_not_care"
+                ],
                 "description": "SPN 2804. <br>Status signal which indicates if the FMS Vehicle Interface (FMS Gateway) supports the handling of diagnostic messages from the vehicle network onto the FMS network."
-              }, 
+              },
               "requests_supported": {
-                "type": "string", 
-                "enum": ["not_supported", "supported", "do_not_care"],
+                "type": "string",
+                "enum": [
+                  "not_supported",
+                  "supported",
+                  "do_not_care"
+                ],
                 "description": "SPN 2805. <br>Status signal which indicates if the FMS Vehicle Interface (FMS Gateway) will respond to requests from the FMS device for the PGNs listed in the FMS Interface Specification."
-              }, 
+              },
               "high_resolution_total_vehicle_distance": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 21055406075, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 21055406075,
                 "description": "SPN 917. <br>Accumulated distance travelled by the vehicle during its operation in meters."
-              }, 
+              },
               "vehicle_motion": {
-                "type": "string", 
-                "enum": ["not_detected", "detected"], 
+                "type": "string",
+                "enum": [
+                  "not_detected",
+                  "detected"
+                ],
                 "description": "SPN 1611. <br>Indicates whether motion of the vehicle is detected or not."
-              }, 
+              },
               "driver_2_working_state": {
-                "type": "string", 
-                "enum": ["rest", "driver_available", "work", "drive"], 
+                "type": "string",
+                "enum": [
+                  "rest",
+                  "driver_available",
+                  "work",
+                  "drive"
+                ],
                 "description": "SPN 1613. <br>State of work of the driver 2."
-              }, 
+              },
               "driver_1_working_state": {
-                "type": "string", 
-                "enum": ["rest", "driver_available", "work", "drive"], 
+                "type": "string",
+                "enum": [
+                  "rest",
+                  "driver_available",
+                  "work",
+                  "drive"
+                ],
                 "description": "SPN 1612. <br>State of work of the driver 1."
-              }, 
+              },
               "vehicle_overspeed": {
-                "type": "string", 
-                "enum": ["no_overspeed", "overspeed"], 
-                "description": "SPN 1614. <br>Indicates whether the vehicle is exceeding the legal speed limit set in the tachograph." 
-              }, 
+                "type": "string",
+                "enum": [
+                  "no_overspeed",
+                  "overspeed"
+                ],
+                "description": "SPN 1614. <br>Indicates whether the vehicle is exceeding the legal speed limit set in the tachograph."
+              },
               "driver_1_time_rel_states": {
-                "type": "integer", 
+                "type": "integer",
                 "minimum": 0,
                 "maximum": 6,
                 "description": "SPN 1617. <br>Indicates if the driver 1 approaches or exceeds working time limits (or other limits).<br>0=normal<br>1=15 min. bef. 4 1/2h <br>2=4 1/2h reached <br>3=15 min bef. 9h <br>4=9h reached <br>5=15min bef. 16h <br>6=16h reached"
-              }, 
+              },
               "driver_2_time_rel_states": {
-                "type": "integer", 
+                "type": "integer",
                 "minimum": 0,
                 "maximum": 6,
                 "description": "SPN 1618. <br>Indicates if the driver 2 approaches or exceeds working time limits (or other limits).<br>0=normal<br>1=15 min. bef. 4 1/2h <br>2=4 1/2h reached <br>3=15 min bef. 9h <br>4=9h reached <br>5=15min bef. 16h <br>6=16h reached"
               },
               "driver_1_card": {
-                "type": "string", 
-                "enum": ["not_present", "present"], 
+                "type": "string",
+                "enum": [
+                  "not_present",
+                  "present"
+                ],
                 "description": "SPN 1615. <br>Indicates the presence of driver card 1."
               },
               "driver_2_card": {
-                "type": "string", 
-                "enum": ["not_present", "present"],
-                "description": "SPN 1616. <br>Indicates the presence of driver card 2." 
+                "type": "string",
+                "enum": [
+                  "not_present",
+                  "present"
+                ],
+                "description": "SPN 1616. <br>Indicates the presence of driver card 2."
               },
               "direction_indicator": {
-                "type": "string", 
-                "enum": ["forward", "reverse"],
-                "description": "SPN 1619. <br>Indicates the direction of the vehicle." 
+                "type": "string",
+                "enum": [
+                  "forward",
+                  "reverse"
+                ],
+                "description": "SPN 1619. <br>Indicates the direction of the vehicle."
               },
               "tachograph_performance ": {
-                "type": "string", 
-                "enum": ["normal_performance", "performance_analysis"], 
+                "type": "string",
+                "enum": [
+                  "normal_performance",
+                  "performance_analysis"
+                ],
                 "description": "SPN 1620. <br>Indicates the tachograph performance; including electronic or mechanical analysis, instrument analysis, speed sensor analysis, mass storage analysis, and printer analysis."
               },
               "handling_information": {
-                "type": "string", 
-                "enum": ["no_information", "information"],
-                "description": "SPN 1621. <br>Indicates that handling information is present." 
+                "type": "string",
+                "enum": [
+                  "no_information",
+                  "information"
+                ],
+                "description": "SPN 1621. <br>Indicates that handling information is present."
               },
               "system_event": {
-                "type": "string", 
-                "enum": ["no_event", "event"],
-                "description": "SPN 1622. <br>Indicates that a tachograph event has occurred." 
+                "type": "string",
+                "enum": [
+                  "no_event",
+                  "event"
+                ],
+                "description": "SPN 1622. <br>Indicates that a tachograph event has occurred."
               },
               "tachograph_vehicle_speed": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 250.99609375, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 250.99609375,
                 "description": "SPN 1624. <br>Speed of the vehicle registered by the tachograph in kilometers per hour."
               },
               "engine_coolant_temperature": {
-                "type": "integer", 
-                "minimum": -40, 
-                "maximum": 210, 
+                "type": "integer",
+                "minimum": -40,
+                "maximum": 210,
                 "description": "SPN 110. <br>Temperature of liquid found in engine cooling system in degrees Celsius."
               },
               "ambient_air_temperature": {
                 "type": "number",
-                "minimum": -273, 
-                "maximum": 1734.96875, 
+                "minimum": -273,
+                "maximum": 1734.96875,
                 "description": "SPN 171. <br>Temperature of air surrounding vehicle in degrees Celsius."
               },
               "driver_1_driver_2_identification": {
@@ -8664,27 +8768,27 @@
                 "description": "SPN 1625/1626."
               },
               "fuel_rate": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 3212.75, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3212.75,
                 "description": "SPN 183. <br>Amount of fuel consumed by engine per unit of time in liters per hour."
               },
               "instantaneous_fuel_economy": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 125.5, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 125.5,
                 "description": "SPN 184. <br>Current fuel economy at current vehicle velocity in kilometers per liter."
               },
               "service_brake_air_pressure_circuit_1 ": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 2000, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000,
                 "description": "SPN 1087. <br>The pneumatic pressure in the service brake circuit or reservoir 1 in kilopascal."
               },
               "service_brake_air_pressure_circuit_2 ": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 2000, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000,
                 "description": "SPN 1088. <br>The pneumatic pressure in the service brake circuit or reservoir 2 in kilopascal."
               },
               "high_resolution_engine_total_fuel_used": {
@@ -8700,16 +8804,16 @@
                 "description": "SPN 1761. <br>Ratio of volume of diesel exhaust fluid to the total volume of diesel exhaust fluid storage container in percent."
               },
               "fms_telltale_status": {
-                "type": "array", 
+                "type": "array",
                 "description": "The array enables the transmission of the five Telltale blocks, each of which is sent in a different repetition on the CAN bus.",
-                "maxItems": 5, 
-                "items":{
-                  "type": "object", 
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
                   "properties": {
                     "telltale_block_id": {
-                      "type": "integer", 
-                      "minimum": 0, 
-                      "maximum": 4, 
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4,
                       "description": "ID of the block the taletell status 1-15 in this item belongs to."
                     },
                     "telltale_status_1": {
@@ -8761,39 +8865,39 @@
                 }
               },
               "brake_pedal_position": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 100, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
                 "description": "SPN 521. <br>Ratio of brake pedal position to maximum pedal position in percent."
               },
               "fuel_type": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 255, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255,
                 "description": "SPN 5837. <br>Type of fuel currently being utilized by the vehicle. See table in FMS Standard description."
               },
               "total_fuel_used_gaseous": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 2105540607.5, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2105540607.5,
                 "description": "SPN 1040. <br>Total fuel consumed (trip drive fuel + trip PTO governor moving fuel + trip PTO governor non-moving fuel + trip idle fuel) over the life of the engine in kilograms."
               },
               "retarder_torque_mode": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 15, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15,
                 "description": "SPN 900. <br>State signal which indicates which retarder torque mode is currently generating, limiting, or controlling the torque. See Appendix D in SAE documentation."
               },
               "actual_retarder_percent_torque": {
-                "type": "integer", 
-                "minimum": -125, 
-                "maximum": 125, 
+                "type": "integer",
+                "minimum": -125,
+                "maximum": 125,
                 "description": "SPN 520. <br>Actual braking torque of the retarder as a percent of retarder configuration reference torque SPN 556."
               },
               "retarder_selection_non_engine": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 100, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
                 "description": "SPN 1716. <br>Position of the driver's selector for retarders that are not part of the engine system, expressed as percent and determined by the ratio of current position to the maximum possible position."
               }
             }
@@ -8804,7 +8908,7 @@
         ]
       },
       "fms_truck_bus_mutual": {
-        "type": "object", 
+        "type": "object",
         "description": "Data specified in the `truck only` and `bus only` sections but actually occur in both of them.",
         "properties": {
           "wheel_based_speed": {
@@ -8814,35 +8918,54 @@
             "description": "SPN 84. <br>Speed of the vehicle as calculated from wheel or tailshaft speed in kilometers per hour."
           },
           "clutch_switch": {
-            "type": "string", 
-            "enum": ["released", "depressed"], 
+            "type": "string",
+            "enum": [
+              "released",
+              "depressed"
+            ],
             "description": "SPN 598. <br> Switch signal which indicates that the clutch pedal is being pressed."
           },
           "brake_switch": {
-            "type": "string", 
-            "enum": ["released", "depressed"], 
+            "type": "string",
+            "enum": [
+              "released",
+              "depressed"
+            ],
             "description": "SPN 597. <br> Switch signal which indicates that the driver operated brake foot pedal is being pressed."
           },
           "cruise_control_active": {
-            "type": "string", 
-            "enum": ["off", "on"],
-            "description": "SPN 595. <br> Whether cruise control is switched on." 
+            "type": "string",
+            "enum": [
+              "off",
+              "on"
+            ],
+            "description": "SPN 595. <br> Whether cruise control is switched on."
           },
-         
           "parking_brake_switch": {
-            "type": "string", 
-            "enum": ["not_set", "set"],
+            "type": "string",
+            "enum": [
+              "not_set",
+              "set"
+            ],
             "description": "SPN 70. <br>Switch signal which indicates when the parking brake is set."
           },
           "cruise_control_states": {
-            "type": "string", 
-            "enum": ["off", "hold", "accelerate", "decelerate", "resume", "set", "accelerate_override"], 
+            "type": "string",
+            "enum": [
+              "off",
+              "hold",
+              "accelerate",
+              "decelerate",
+              "resume",
+              "set",
+              "accelerate_override"
+            ],
             "description": "SPN 527."
           },
           "accelerator_pedal_position": {
-            "type": "number", 
-            "minimum": 0, 
-            "maximum": 100, 
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
             "description": "SPN 91. <br>The ratio of actual position of the analogue engine speed/torque request input device (such as an accelerator pedal or throttle lever) to the maximum position of the input device in percent."
           }
         }
@@ -8851,61 +8974,67 @@
         "allOf": [
           {
             "type": "object",
-            "description": "Data specified in the `truck only` section that does not appear in the `bus only` section.",    
+            "description": "Data specified in the `truck only` section that does not appear in the `bus only` section.",
             "properties": {
               "pto_state": {
-                "type": "string", 
-                "enum": ["off", "set"],
+                "type": "string",
+                "enum": [
+                  "off",
+                  "set"
+                ],
                 "description": "SPN 976. <br> This parameter is used to indicate the current state or mode of operation by the power takeoff (PTO) device."
               },
               "engine_percent_load_at_current_speed": {
-                "type": "integer", 
-                "minimum": 0, 
-                "maximum": 125, 
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 125,
                 "description": "SPN 92. <br>The ratio of actual engine percent torque (indicated) to maximum indicated torque available at the current engine speed, clipped to zero torque during engine braking."
               },
               "vehicle_weight": {
-                "type": "array", 
-                "description": "The array enables the transmission of up to 225 (15*15) axle weights, each of which is sent in a different repetition on the CAN bus.", 
+                "type": "array",
+                "description": "The array enables the transmission of up to 225 (15*15) axle weights, each of which is sent in a different repetition on the CAN bus.",
                 "maxItems": 225,
                 "items": {
                   "type": "object",
                   "properties": {
                     "axle_location": {
-                      "type": "integer", 
-                      "minimum": 1, 
-                      "maximum": 15, 
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 15,
                       "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting front to back on the vehicle."
                     },
                     "tire_location": {
-                      "type": "integer", 
-                      "minimum": 1, 
-                      "maximum": 15, 
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 15,
                       "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward)."
                     },
                     "axle_weight": {
-                      "type": "number", 
+                      "type": "number",
                       "minimum": 0,
-                      "maximum": 32127.5, 
+                      "maximum": 32127.5,
                       "description": "SPN 582. <br>Total mass imposed by the tires on the road surface at the specified axle."
                     }
-                  }    
+                  }
                 }
               },
               "service_distance": {
-                "type": "integer", 
-                "minimum": -160635, 
-                "maximum": 160640, 
+                "type": "integer",
+                "minimum": -160635,
+                "maximum": 160640,
                 "description": "SPN 914. <br>The distance which can be travelled by the vehicle before the next service inspection is required in kilometers. A negative distance is transmitted if the service inspection has been passed."
               },
               "at_least_one_pto_engaged": {
                 "type": "string",
-                "enum": ["no", "at_least_one"],
+                "enum": [
+                  "no",
+                  "at_least_one"
+                ],
                 "description": "SPN 3948. <br>Indicates that at least one PTO is engaged."
               },
               "gross_combination_vehicle_weight": {
-                "type": "integer", 
-                "minimum": 0, 
+                "type": "integer",
+                "minimum": 0,
                 "maximum": 642550,
                 "description": "SPN 1760. <br>The total weight of the truck and all attached trailers in kilograms."
               }
@@ -8914,53 +9043,72 @@
         ]
       },
       "fms_lock_status_door": {
-        "type": "string", 
-        "enum": ["unlocked", "locked"]
+        "type": "string",
+        "enum": [
+          "unlocked",
+          "locked"
+        ]
       },
       "fms_enable_status_door": {
-        "type": "string", 
-        "enum": ["disabled", "enabled"]
+        "type": "string",
+        "enum": [
+          "disabled",
+          "enabled"
+        ]
       },
       "fms_open_status_door": {
-        "type": "string", 
-        "enum": ["closed", "open"]
+        "type": "string",
+        "enum": [
+          "closed",
+          "open"
+        ]
       },
       "fms_bus_only": {
         "allOf": [
           {
             "type": "object",
-            "description": "Data specified in the `bus only` section that does not appear in the `truck only` section.",    
+            "description": "Data specified in the `bus only` section that does not appear in the `truck only` section.",
             "properties": {
               "status_2_of_doors": {
-                "type": "string", 
-                "enum": ["all_disabled", "at_least_one_enabled"], 
+                "type": "string",
+                "enum": [
+                  "all_disabled",
+                  "at_least_one_enabled"
+                ],
                 "description": "SPN 3411. <br>Composite indication of all bus door statuses."
               },
               "ramp_wheel_chairlift": {
-                "type": "string", 
-                "enum": ["inside", "outside"], 
+                "type": "string",
+                "enum": [
+                  "inside",
+                  "outside"
+                ],
                 "description": "SPN 1820. <br>Signal which indicates the actual position of the ramp / wheel chair lift."
               },
               "position_of_doors": {
-                "type": "string", 
-                "enum": ["at_least_one_open", "closing_last", "all_closed"], 
+                "type": "string",
+                "enum": [
+                  "at_least_one_open",
+                  "closing_last",
+                  "all_closed"
+                ],
                 "description": "SPN 1821. <br>Signal which indicates the actual position of the doors."
               },
               "lock_status_door_1": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3412."
                   }
                 ]
-              }, 
+              },
               "open_status_door_1": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3413."
                   }
@@ -8970,7 +9118,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3414."
                   }
@@ -8980,17 +9128,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3415."
                   }
                 ]
-              }, 
+              },
               "open_status_door_2": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3416."
                   }
@@ -9000,7 +9148,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3417."
                   }
@@ -9010,17 +9158,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3418."
                   }
                 ]
-              }, 
+              },
               "open_status_door_3": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3419."
                   }
@@ -9030,7 +9178,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3420."
                   }
@@ -9040,17 +9188,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3421."
                   }
                 ]
-              }, 
+              },
               "open_status_door_4": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3422."
                   }
@@ -9060,7 +9208,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3423."
                   }
@@ -9070,17 +9218,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3424."
                   }
                 ]
-              }, 
+              },
               "open_status_door_5": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3425."
                   }
@@ -9090,7 +9238,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3426."
                   }
@@ -9100,17 +9248,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3427."
                   }
                 ]
-              }, 
+              },
               "open_status_door_6": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3428."
                   }
@@ -9120,7 +9268,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3429."
                   }
@@ -9130,17 +9278,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3430."
                   }
                 ]
-              }, 
+              },
               "open_status_door_7": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3431."
                   }
@@ -9150,7 +9298,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3432."
                   }
@@ -9160,17 +9308,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3433."
                   }
                 ]
-              }, 
+              },
               "open_status_door_8": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3434."
                   }
@@ -9180,7 +9328,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3435."
                   }
@@ -9190,17 +9338,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3436."
                   }
                 ]
-              }, 
+              },
               "open_status_door_9": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3437."
                   }
@@ -9210,7 +9358,7 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3438."
                   }
@@ -9220,17 +9368,17 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_lock_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3439."
                   }
                 ]
-              }, 
+              },
               "open_status_door_10": {
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_open_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3440."
                   }
@@ -9240,114 +9388,126 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/fms_enable_status_door"
-                  }, 
+                  },
                   {
                     "description": "SPN 3441."
                   }
                 ]
               },
               "seconds": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 62.5, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 62.5,
                 "description": "SPN 959. <br>Part of a parameter used to represent time."
               },
               "minutes": {
-                "type": "integer", 
+                "type": "integer",
                 "minimum": 0,
                 "maximum": 250,
                 "description": "SPN 960. <br>Part of a parameter used to represent time."
               },
               "hours": {
                 "type": "integer",
-                "minimum": 0, 
+                "minimum": 0,
                 "maximum": 250,
                 "description": "SPN 961. <br>Part of a parameter used to represent time."
-              }, 
+              },
               "month": {
-                "type": "integer", 
-                "minimum": 1, 
-                "maximum": 12, 
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
                 "description": "SPN 963. <br>Part of a parameter used to represent a calendar date."
-              }, 
+              },
               "day": {
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 31,
                 "description": "SPN 962. <br>Part of a parameter used to represent a calendar date."
-              }, 
+              },
               "year": {
-                "type": "integer", 
-                "minimum": 1985, 
-                "maximum": 2235, 
+                "type": "integer",
+                "minimum": 1985,
+                "maximum": 2235,
                 "description": "SPN 964. <br>Part of a parameter used to represent a calendar date."
-              }, 
+              },
               "alternator_status_1": {
-                "type": "string", 
-                "enum": ["not_charging", "charging"], 
+                "type": "string",
+                "enum": [
+                  "not_charging",
+                  "charging"
+                ],
                 "description": "SPN 3353. <br>Actual alternator status 1. "
-              }, 
+              },
               "alternator_status_2": {
-                "type": "string", 
-                "enum": ["not_charging", "charging"], 
+                "type": "string",
+                "enum": [
+                  "not_charging",
+                  "charging"
+                ],
                 "description": "SPN 3354. <br>Actual alternator status 2. "
               },
               "alternator_status_3": {
-                "type": "string", 
-                "enum": ["not_charging", "charging"], 
+                "type": "string",
+                "enum": [
+                  "not_charging",
+                  "charging"
+                ],
                 "description": "SPN 3355. <br>Actual alternator status 3. "
-              }, 
+              },
               "alternator_status_4": {
-                "type": "string", 
-                "enum": ["not_charging", "charging"], 
+                "type": "string",
+                "enum": [
+                  "not_charging",
+                  "charging"
+                ],
                 "description": "SPN 3356. <br>Actual alternator status 4. "
-              }, 
+              },
               "selected_gear": {
-                "type": "integer", 
-                "minimum": -125, 
-                "maximum": 125, 
+                "type": "integer",
+                "minimum": -125,
+                "maximum": 125,
                 "description": "SPN 524. <br>The gear that the transmission will attempt to achieve during the current shift if a shift is in progress, or the next shift if one is pending. `-125`=neutral, `125`=park"
-              }, 
+              },
               "current_gear": {
-                "type": "integer", 
-                "minimum": -125, 
-                "maximum": 125, 
+                "type": "integer",
+                "minimum": -125,
+                "maximum": 125,
                 "description": "SPN 524. <br>The gear currently engaged in the transmission or the last gear engaged while the transmission is in the process of shifting to the new or selected gear. Transitions toward a destination gear will not be indicated. Once the selected gear has been engaged then Current Gear will reflect that gear. `-125`=neutral, `125`=park"
-              }, 
+              },
               "bellow_pressure_front_axle_left": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 6425, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6425,
                 "description": "SPN 1725. <br>Used for bellow pressure information. In kilopascal."
-              }, 
+              },
               "bellow_pressure_front_axle_right": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 6426, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6426,
                 "description": "SPN 1725. <br>Used for bellow pressure information. In kilopascal."
-              }, 
+              },
               "bellow_pressure_rear_axle_left": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 6427, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6427,
                 "description": "SPN 1725. <br>Used for bellow pressure information. In kilopascal."
-              }, 
+              },
               "bellow_pressure_rear_axle_right": {
-                "type": "number", 
-                "minimum": 0, 
-                "maximum": 6428, 
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6428,
                 "description": "SPN 1725. <br>Used for bellow pressure information. In kilopascal."
-              }, 
+              },
               "hybrid_battery_pack_remaining_charge": {
                 "type": "number",
                 "minimum": 0,
                 "maximum": 160.6375,
                 "description": "SPN 5464. <br> Indicates the hybrid battery pack remaining charge in percent."
-              }, 
+              },
               "steering_wheel_angle": {
-                "type": "number", 
-                "minimum": -31.3740234375, 
-                "maximum": 31.375, 
+                "type": "number",
+                "minimum": -31.3740234375,
+                "maximum": 31.375,
                 "description": "SPN 1807. <br>The main operator`s steering wheel angle (on the steering column, not the actual wheel angle) in radian."
               }
             }
@@ -9355,32 +9515,32 @@
         ]
       },
       "id": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "id": {
-            "allOf":[
+            "allOf": [
               {
                 "$ref": "#/components/schemas/id_type"
-              }, 
+              },
               {
                 "description": "ID of this resource in the context of the API. Uniquely identifies the resource in the respective collection. It does not have to be globally unique, but at least in conjunction with the path/endpoint."
               }
-            ]          
+            ]
           }
         }
       },
       "external_id": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "external_id": {
-            "allOf":[
+            "allOf": [
               {
                 "$ref": "#/components/schemas/id_type"
-              }, 
+              },
               {
                 "description": "ID of this resource in the context of the source database. Uniquely identifies the resource in the source database. In the context of the API it is part of the respective dataset not the resources metadata like URI and ID."
               }
-            ]          
+            ]
           }
         }
       },
@@ -9388,13 +9548,13 @@
         "type": "string"
       },
       "uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "uri": {
-            "allOf":[
+            "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of this resource. The `uri` can be a URN, e.g. `/tours/123` or a URL, e.g. `https://api.opentelematics.io/2.0.0/tours/123`. The `uri` is the conjunction of the path template of the endpoint and the needed IDs, e.g. the path template `/tours/{tour_id}/drives/{drive_id}` leads to a `uri` like `/tours/123/drives/123` or `https://api.opentelematics.io/2.0.0/tours/123/drives/123`"
               }
@@ -9403,11 +9563,11 @@
         }
       },
       "uri_type": {
-        "type": "string", 
+        "type": "string",
         "format": "uri"
       },
       "url_type": {
-        "type": "string", 
+        "type": "string",
         "format": "url"
       },
       "cursor": {
@@ -9447,7 +9607,7 @@
         "type": "object",
         "properties": {
           "timestamp": {
-            "allOf":[
+            "allOf": [
               {
                 "$ref": "#/components/schemas/timestamp_type"
               },
@@ -9463,13 +9623,13 @@
         "format": "date-time"
       },
       "object_uri": {
-        "type": "object", 
-        "properties":{
+        "type": "object",
+        "properties": {
           "object_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related object, the data-generating instance."
               }
@@ -9478,13 +9638,13 @@
         }
       },
       "tour_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "tour_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related tour"
               }
@@ -9493,13 +9653,13 @@
         }
       },
       "drive_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "drive_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related drive"
               }
@@ -9508,13 +9668,13 @@
         }
       },
       "task_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "task_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related task"
               }
@@ -9523,13 +9683,13 @@
         }
       },
       "driver_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "driver_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related driver"
               }
@@ -9538,13 +9698,13 @@
         }
       },
       "customer_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "customer_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related customer of the telematics provider"
               }
@@ -9553,13 +9713,13 @@
         }
       },
       "shipment_uri": {
-        "type": "object", 
+        "type": "object",
         "properties": {
           "shipment_uri": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/uri_type"
-              }, 
+              },
               {
                 "description": "URI of the related shipment"
               }
@@ -9570,7 +9730,7 @@
       "vehicle_group_id": {
         "type": "object",
         "properties": {
-          "vehicle_group_id": {         
+          "vehicle_group_id": {
             "$ref": "#/components/schemas/id_type"
           }
         }
