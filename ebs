@@ -1,0 +1,447 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "EBS Extension for OTData",
+    "version": "2.2.0",
+    "description": "Draft of a schema for transmitting EBS-related data in Open Telematics live_data. The purpose is to normalize data received from different trailer manufacturers with diverging specification, like Schmitz Cargobull, Krone, Wielton, Unity Plan and others."
+  },
+  "externalDocs": {
+    "description": "Original OpenTelematics documentation",
+    "url": "https://opentelematics.gitlab.io/otdata/docs/"
+  },
+  "paths": {
+    "/ebs": {
+      "post": {
+        "tags": [
+          "Json"
+        ],
+        "summary": "only describes the EBS-schema for live_data, not an API route.",
+        "description": "Intended to contain common EBS-related data, i.e. loads, brake and chassis sensors, alerts.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ebs"
+              },
+              "examples": {
+                "ebs": {
+                  "$ref": "#/components/examples/ebs"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "examples": {
+      "ebs": {
+        "summary": "ebs data",
+        "value": {
+          "timestamp": "2024-04-08T01:01:03Z",
+          "can_connection_status": true,
+          "power_supply_voltage": 28.5,
+          "tire_rotation_mileage": 13427,
+          "bogie_load_percent": 44,
+          "trailer_load_percent": 38,
+          "axle_weight_sum": 7317,
+          "axle_data": [
+            {
+              "axle_index": 1,
+              "axle_weight": 0,
+              "axle_serial_number": 45634678,
+              "axle_wear_indicator_left": 1,
+              "axle_wear_indicator_right": 1,
+              "axle_temp_wheel_bearing_left": 17,
+              "axle_temp_wheel_bearing_right": 18
+            },
+            {
+              "axle_index": 2,
+              "axle_weight": 3689,
+              "axle_serial_number": 45634679,
+              "axle_wear_indicator_left": 3,
+              "axle_wear_indicator_right": 3,
+              "axle_temp_wheel_bearing_left": 56,
+              "axle_temp_wheel_bearing_right": 53
+            },
+            {
+              "axle_index": 3,
+              "axle_weight": 3638,
+              "axle_serial_number": 45634680,
+              "axle_wear_indicator_left": 3,
+              "axle_wear_indicator_right": 3,
+              "axle_temp_wheel_bearing_left": 54,
+              "axle_temp_wheel_bearing_right": 55
+            }
+          ],
+          "ebs_signal": "Off",
+          "brake_data": {
+            "brake_apply_active": false,
+            "temperature_sufficient": true,
+            "average_pressure": 60,
+            "individual_brake_data": [
+              {
+                "brake_lining_identification": "17",
+                "brake_lining_percent": 94,
+                "brake_lining_ok": true
+              },
+              {
+                "brake_lining_identification": "19",
+                "brake_lining_percent": 95,
+                "brake_lining_ok": true
+              },
+              {
+                "brake_lining_identification": "27",
+                "brake_lining_percent": 89,
+                "brake_lining_ok": true
+              },
+              {
+                "brake_lining_identification": "29",
+                "brake_lining_percent": 89,
+                "brake_lining_ok": true
+              },
+              {
+                "brake_lining_identification": "37",
+                "brake_lining_percent": 90,
+                "brake_lining_ok": true
+              },
+              {
+                "brake_lining_identification": "39",
+                "brake_lining_percent": 91,
+                "brake_lining_ok": true
+              }
+            ]
+          },
+          "event_counters": {
+            "counter_aggressive_brakes": 34,
+            "counter_emergency_brakes": 12,
+            "counter_abs": 132,
+            "counter_rss": 1
+          },
+          "ebs_immobilizer_status": "Reserved",
+          "errors": {
+            "timestamp": "2024-04-08T01:01:01Z",
+            "ebs_error_codes": [
+              {
+                "Priority": "NoError",
+                "error_code": 2,
+                "error_status": 1,
+                "error_desc_de": null,
+                "error_desc_en": null
+              },
+              {
+                "Priority": "Alarm",
+                "error_code": 14,
+                "error_status": 0,
+                "error_desc_de": null,
+                "error_desc_en": "Something serious"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ebs": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/timestamp"
+          }
+        ],
+        "description": "Contains ebs related data.",
+        "properties": {
+          "can_connection_status": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True, when the EBS has a correct (iso11992) CAN connection to the truck."
+          },
+          "power_supply_voltage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Voltage from the power supply at the EBS system in Volt"
+          },
+          "tire_rotation_mileage": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Mileage counter in meters."
+          },
+          "bogie_load_percent": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Bogie load value in Percent"
+          },
+          "trailer_load_percent": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Trailer load value in Percent"
+          },
+          "axle_weight_sum": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Cumulative weight on all axles in kg."
+          },
+          "axle_data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/axle_data"
+            },
+            "description": "Contains data for individual axles, such as weight and wear-indication."
+          },
+          "ebs_signal": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ebs_signal"
+            },
+            "description": "State of the EBS light indicator."
+          },
+          "brake_data": {
+            "$ref": "#/components/schemas/brake_data"
+          },
+          "event_counters": {
+            "$ref": "#/components/schemas/event_counters"
+          },
+          "ebs_immobilizer_status": {
+            "$ref": "#/components/schemas/ebs_immobilizer_status"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/errors"
+          }
+        }
+      },
+      "axle_data": {
+        "properties": {
+          "axle_index": {
+            "type": "number",
+            "format": "integer",
+            "nullable": false,
+            "description": "1 to n, starting from the front"
+          },
+          "axle_weight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Weight on the individual axle in kg."
+          },
+          "axle_serial_number": {
+            "type": "string",
+            "nullable": true,
+            "description": "Shows the serial number of the axis."
+          },
+          "axle_wear_indicator_left": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Shows the state of wear left of the axle."
+          },
+          "axle_wear_indicator_right": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Shows the state of wear right of the axle."
+          },
+          "axle_temp_wheel_bearing_left": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Shows the temperature of the bearing of the axle left side."
+          },
+          "axle_temp_wheel_bearing_right": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Shows the temperature of the bearing of the axle right side."
+          }
+        }
+      },
+      "brake_data": {
+        "description": "all the EBS Brake data.",
+        "properties": {
+          "brake_apply_active": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True, when the brake apply valve is open, i.e., the brake pressure is increased."
+          },
+          "temperature_sufficient": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True, when the brake temperature is sufficient."
+          },
+          "average_pressure": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "The average brake pressure in the last interval in bar."
+          },
+          "individual_brake_data": {
+            "type": "array",
+            "description": "Properties of the individual brakes.",
+            "items": {
+              "$ref": "#/components/schemas/individual_brakes"
+            }
+          }
+        }
+      },
+      "individual_brakes": {
+        "properties": {
+          "brake_lining_identification": {
+            "type": "string",
+            "nullable": true,
+            "description": "Value that indicates the tire position according to ISO 11992-2 on which the brake lining, which is in brake_lining_percent, has been measured. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire)"
+          },
+          "brake_lining_percent": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Brake lining for the tire whose id is stored in brake_lining_identification (in percent)."
+          },
+          "brake_lining_ok": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True, when brake lining in brake_lining_percent is sufficient."
+          }
+        }
+      },
+      "errors": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "$ref": "#/components/schemas/error_codes"
+          }
+        ]
+      },
+      "error_codes": {
+        "properties": {
+          "ebs_error_codes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ebs_error"
+            }
+          }
+        }
+      },
+      "ebs_error": {
+        "properties": {
+          "Priority": {
+            "$ref": "#/components/schemas/ebs_error_priority"
+          },
+          "error_code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Error code of the EBS."
+          },
+          "error_status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Error status of the EBS."
+          },
+          "error_desc_de": {
+            "type": "string",
+            "nullable": true,
+            "description": "Error code description in German."
+          },
+          "error_desc_en": {
+            "type": "string",
+            "nullable": true,
+            "description": "Error code description in English."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Error state of the EBS."
+      },
+      "ebs_error_priority": {
+        "enum": [
+          "NoError",
+          "Shutdown",
+          "Alarm",
+          "Advice"
+        ],
+        "type": "string",
+        "description": "Severity of an EBS error."
+      },
+      "ebs_immobilizer_status": {
+        "enum": [
+          "Reserved",
+          "UnlockedRestrictedByTime",
+          "LockedRestrictedByTime",
+          "LockedUnlockNotPossibleDueToInactiveParkingBrake",
+          "LockedUnlockPossibleViaSmartBoard"
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Status of the EBS immobilizer system."
+      },
+      "event_counters": {
+        "type": "object",
+        "description": "Number of occurences of certain events or manuevers.",
+        "properties": {
+          "counter_aggressive_brakes": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Absolute Counter for the amount of aggressive brake maneuvers. Value is provided by the EBS."
+          },
+          "counter_emergency_brakes": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Absolute Counter for the amount of emergency brake maneuvers. Value is provided by the EBS."
+          },
+          "counter_abs": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Absolute counter for the amount of brake maneuvers where ABS became active. Value is provided by the CTU."
+          },
+          "counter_rss": {
+            "type": "number",
+            "format": "integer",
+            "nullable": true,
+            "description": "Counter for the amount of Rss activations. Value is provided by the CTU."
+          }
+        }
+      },
+      "ebs_signal": {
+        "enum": [
+          "Off",
+          "Yellow",
+          "Red"
+        ],
+        "type": "string",
+        "nullable": true
+      },
+      "timestamp": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/timestamp_type"
+              },
+              {
+                "description": "Creation time of the data set"
+              }
+            ]
+          }
+        }
+      },
+      "timestamp_type": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}
