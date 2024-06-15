@@ -1,0 +1,137 @@
+{
+  "openapi": "3.0.0",
+  "info":
+    {
+      "title": "TPMS Extension for OTData",
+      "version": "2.1.0",
+      "description": "Draft of a schema for transmitting tpms-data in Open Telematics live_data, based on the protocols of providers of OEM Data like Schmitz Cargobull and Krone",
+    },
+  "externalDocs":
+    {
+      "description": "Original OpenTelematics documentation",
+      "url": "https://opentelematics.gitlab.io/otdata/docs/",
+    },
+  "paths":
+    {
+      "/tpms":
+        {
+          "post":
+            {
+              "tags": ["Json"],
+              "summary": "only describes the tpms-schema for live_data, not an API route.",
+              "description": "Intended to contain common tpms related data, i.e. pressures, temperatures & tire lining",
+              "requestBody":
+                {
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema": { "$ref": "#/components/schemas/tpms" },
+                          "examples":
+                            {
+                              "reefer":
+                                { "$ref": "#/components/examples/tpms" },
+                            },
+                        },
+                    },
+                },
+              "responses": { "200": { "description": "Success" } },
+            },
+        },
+    },
+  "components":
+    {
+      "examples":
+        {
+          "tpms":
+            {
+              "summary": "tpms data",
+              "value":
+                {
+                  "timestamp": "2024-04-08T01:01:03Z",
+                  "position_17":
+                    { "temperature": 16.7, "pressure": 8.6, "lining_ok": true },
+                  "position_19":
+                    { "temperature": 16.5, "pressure": 8.7, "lining_ok": true },
+                  "position_27":
+                    {
+                      "temperature": 17.2,
+                      "pressure": 8.9,
+                      "lining_ok": false,
+                    },
+                  "position_29":
+                    { "temperature": 16.4, "pressure": 8.6, "lining_ok": true },
+                  "position_37":
+                    { "temperature": 16.2, "pressure": 8.5, "lining_ok": true },
+                  "position_39":
+                    { "temperature": 16.8, "pressure": 8.8, "lining_ok": true },
+                  "position_0":
+                    { "temperature": 13.2, "pressure": 6.8, "lining_ok": true },
+                },
+            },
+        },
+      "schemas":
+        {
+          "tpms":
+            {
+              "allOf": [{ "$ref": "#/components/schemas/timestamp" }],
+              "description": "Contains tpms related data. Tire positions are indicated according ISO 11992-2. <br> First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 0 for spare tire).<br>  Per side, the most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be A and then ascending to F.",
+              "properties":
+                {
+                  "position_17": { "$ref": "#/components/schemas/tire" },
+                  "position_19": { "$ref": "#/components/schemas/tire" },
+                  "position_27": { "$ref": "#/components/schemas/tire" },
+                  "position_29": { "$ref": "#/components/schemas/tire" },
+                  "position_37": { "$ref": "#/components/schemas/tire" },
+                  "position_39": { "$ref": "#/components/schemas/tire" },
+                  "position_0": { "$ref": "#/components/schemas/tire" },
+                  "tpcs_type":
+                    {
+                      "enum": ["WABCO_IVTM", "SCB", "Reserved", "No_tpcs"],
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Type of the Tire Pressure Control System (TPCS).",
+                    },
+                },
+            },
+          "tire":
+            {
+              "properties":
+                {
+                  "axle_position": { "type": "number" },
+                  "temperature":
+                    {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire temperature in °C",
+                    },
+                  "pressure":
+                    {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire pressure in bar",
+                    },
+                  "lining_ok": { "type": "boolean", "nullable": true },
+                },
+            },
+          "timestamp":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "timestamp":
+                    {
+                      "allOf":
+                        [
+                          { "$ref": "#/components/schemas/timestamp_type" },
+                          { "description": "Creation time of the data set" },
+                        ],
+                    },
+                },
+            },
+          "timestamp_type": { "type": "string", "format": "date-time" },
+        },
+    },
+}
