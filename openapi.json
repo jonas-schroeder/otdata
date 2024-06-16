@@ -6759,173 +6759,246 @@
           },
           {
             "type": "object",
+            "description": "Contains ebs related data.",
             "properties": {
-              "ebs_type": {
-                "type": "string",
-                "description": "Specifies the EBS type",
-                "enum": [
-                  "unused",
-                  "wabco",
-                  "knorr",
-                  "haldex"
-                ]
+              "can_connection_status": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "True, when the EBS has a correct (iso11992) CAN connection to the truck."
               },
-              "ebs_mileage": {
-                "type": "integer",
-                "description": "EBS based mileage in kilometers"
-              },
-              "trip_distance": {
-                "type": "integer",
-                "description": "Distance moved on a trip in kilometers"
-              },
-              "next_service": {
-                "type": "integer",
-                "description": "Mileage value for next service in kilometers reported by EBS"
-              },
-              "speed": {
+              "power_supply_voltage": {
                 "type": "number",
-                "description": "Speed of the vehicle in km/h"
+                "format": "double",
+                "nullable": true,
+                "description": "Voltage from the power supply at the EBS system in Volt"
               },
-              "red_signal": {
-                "type": "boolean",
-                "description": "Whether the red warning signal is on"
-              },
-              "amber_signal": {
-                "type": "boolean",
-                "description": "Whether the amber warning signal is on"
-              },
-              "ebs_voltage": {
+              "tire_rotation_mileage": {
                 "type": "number",
-                "description": "Voltage from the power supply of the EBS in Volt"
+                "format": "integer",
+                "nullable": true,
+                "description": "Mileage counter in meters."
               },
-              "service_requested": {
-                "type": "boolean",
-                "description": "Whether a service request exists"
-              },
-              "is_connected": {
-                "type": "boolean",
-                "description": "Whether the EBS has a correct CAN connection to the truck"
-              },
-              "is_vps_sufficient": {
-                "type": "boolean",
-                "description": "Whether the Vehicle Pneumatic Supply (VPS) is sufficient."
-              },
-              "axle_load_sum": {
-                "type": "integer",
-                "description": "The sum of the weight on all axles in kilogram"
-              },
-              "is_loaded": {
-                "type": "boolean",
-                "description": "Whether the vehicle is loaded"
-              },
-              "is_overloaded": {
-                "type": "boolean",
-                "description": "Whether the vehicle is overloaded"
-              },
-              "bogie_load": {
-                "type": "integer",
-                "description": "Bogie load in percent"
-              },
-              "trailer_load": {
-                "type": "integer",
-                "description": "Trailer load in percent"
-              },
-              "pressure": {
+              "bogie_load_percent": {
                 "type": "number",
-                "description": ""
+                "format": "integer",
+                "nullable": true,
+                "description": "Bogie load value in Percent"
               },
-              "num_parking_brake_events": {
-                "type": "integer",
-                "description": "Number of parking break events"
+              "trailer_load_percent": {
+                "type": "number",
+                "format": "integer",
+                "nullable": true,
+                "description": "Trailer load value in Percent"
               },
-              "num_vdc_events": {
-                "type": "integer",
-                "description": "Number of VDC (Vehicle dynamic control) events"
+              "axle_weight_sum": {
+                "type": "number",
+                "format": "double",
+                "nullable": true,
+                "description": "Cumulative weight on all axles in kg."
               },
-              "brake_data": {
+              "axle_data": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "description": "Data of a single brake of the EBS",
                   "properties": {
-                    "active_brake_apply": {
-                      "type": "boolean",
-                      "description": "Whether the brake apply valve is open, i.e. the brake pressure is increased"
-                    },
-                    "is_temperature_sufficient": {
-                      "type": "boolean",
-                      "description": "Whether the brake temperature is sufficient"
-                    },
-                    "num_normal_brake_events": {
-                      "type": "integer",
-                      "description": "Number of normal brake events"
-                    },
-                    "num_speed_maintaining_brake_events": {
-                      "type": "integer",
-                      "description": "Number of speed maintaining brake events"
-                    },
-                    "num_aggressive_brake_events": {
-                      "type": "integer",
-                      "description": "Number of aggressive brake events since the last message"
-                    },
-                    "num_emergency_brake_events": {
-                      "type": "integer",
-                      "description": "Number of emergency brake events since the last message"
-                    },
-                    "num_abs_brake_events": {
-                      "type": "integer",
-                      "description": "Number of ABS events since the last message"
-                    },
-                    "num_rss_brake_events": {
-                      "type": "integer",
-                      "description": "Number of RSS events since the last message"
-                    },
-                    "num_unknown_brake_events": {
-                      "type": "integer",
-                      "description": "Number of unknown brake events"
-                    },
-                    "average_pressure": {
+                    "position": {
                       "type": "number",
-                      "description": "Average brake pressure in the last interval in bar"
+                      "format": "integer",
+                      "nullable": false,
+                      "description": "TODO: position instead for consistency. 1 to n, starting from the front"
                     },
-                    "brake_lining_id": {
+                    "weight": {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "Weight on the individual axle in kg."
+                    },
+                    "serial_number": {
                       "type": "string",
-                      "description": "Value that indicates the tire position according to ISO 11992-2 on which the brake lining, which is in brake_lining_value, has been measured. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire)    "
+                      "nullable": true,
+                      "description": "Shows the serial number of the axis."
                     },
-                    "brake_lining_value": {
+                    "wear_indicator_left": {
                       "type": "number",
-                      "description": "Brake lining for the tire whose id is stored in brake_lining_id in percent"
+                      "format": "integer",
+                      "nullable": true,
+                      "description": "Shows the state of wear left of the axle."
                     },
-                    "brake_lining_relative": {
-                      "type": "integer",
-                      "description": "Relative brake lining value in percent"
+                    "wear_indicator_right": {
+                      "type": "number",
+                      "format": "integer",
+                      "nullable": true,
+                      "description": "Shows the state of wear right of the axle."
                     },
-                    "is_brake_lining_sufficient": {
-                      "type": "boolean",
-                      "description": "Whether the brake lining is sufficient"
+                    "wheel_bearing_temperature_left": {
+                      "type": "number",
+                      "format": "integer",
+                      "nullable": true,
+                      "description": "Shows the temperature of the bearing of the axle left side."
                     },
-                    "brake_lining_sensor_failed": {
-                      "type": "boolean",
-                      "description": "Whether the brake lining sensor has failed"
-                    },
-                    "current_dtc": {
-                      "type": "array",
-                      "description": "A list of diagnostic trouble codes",
-                      "items": {
-                        "description": "DTC",
-                        "type": "string"
-                      }
-                    },
-                    "latch_dtc": {
-                      "type": "array",
-                      "description": "A list of latched diagnostic trouble codes",
-                      "items": {
-                        "description": "DTC",
-                        "type": "string"
+                    "wheel_bearing_temperature_right": {
+                      "type": "number",
+                      "format": "integer",
+                      "nullable": true,
+                      "description": "Shows the temperature of the bearing of the axle right side."
+                    }
+                  }
+                },
+                "description": "Contains data for individual axles, such as weight and wear-indication."
+              },
+              "ebs_signal": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "off",
+                    "yellow",
+                    "red"
+                  ],
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": "State of the EBS light indicator."
+              },
+              "brake_data": {
+                "type": "object",
+                "description": "all the EBS Brake data.",
+                "properties": {
+                  "brake_apply_active": {
+                    "type": "boolean",
+                    "nullable": true,
+                    "description": "True, when the brake apply valve is open, i.e., the brake pressure is increased."
+                  },
+                  "temperature_sufficient": {
+                    "type": "boolean",
+                    "nullable": true,
+                    "description": "True, when the brake temperature is sufficient."
+                  },
+                  "average_pressure": {
+                    "type": "number",
+                    "format": "integer",
+                    "nullable": true,
+                    "description": "The average brake pressure in the last interval in bar."
+                  },
+                  "individual_brake_data": {
+                    "type": "array",
+                    "description": "Properties of the individual brakes.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "lining_identification": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Value that indicates the tire position according to ISO 11992-2 on which the brake lining, which is in brake_lining_percent, has been measured. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire)"
+                        },
+                        "lining_percent": {
+                          "type": "number",
+                          "format": "integer",
+                          "nullable": true,
+                          "description": "Brake lining for the tire whose id is stored in brake_lining_identification (in percent)."
+                        },
+                        "lining_ok": {
+                          "type": "boolean",
+                          "nullable": true,
+                          "description": "True, when brake lining in brake_lining_percent is sufficient."
+                        }
                       }
                     }
                   }
                 }
+              },
+              "event_counters": {
+                "type": "object",
+                "description": "Number of occurrences of certain events or manuevers.",
+                "properties": {
+                  "aggressive_brakes": {
+                    "type": "number",
+                    "format": "integer",
+                    "nullable": true,
+                    "description": "Counter for the absolute amount of aggressive brake maneuvers. Value is provided by the EBS."
+                  },
+                  "emergency_brakes": {
+                    "type": "number",
+                    "format": "integer",
+                    "nullable": true,
+                    "description": "Counter for absolute the amount of emergency brake maneuvers. Value is provided by the EBS."
+                  },
+                  "abs": {
+                    "type": "number",
+                    "format": "integer",
+                    "nullable": true,
+                    "description": "Counter for the absolute amount of brake maneuvers where ABS became active. Value is provided by the CTU."
+                  },
+                  "rss": {
+                    "type": "number",
+                    "format": "integer",
+                    "nullable": true,
+                    "description": "TODO: not abs? Counter for the amount of Rss activations. Value is provided by the CTU."
+                  }
+                }
+              },
+              "ebs_immobilizer_status": {
+                "enum": [
+                  "reserved",
+                  "unlocked_restricted_by_time",
+                  "locked_restricted_by_time",
+                  "locked_unlock_not_possible_due_to_inactive_parking_brake",
+                  "locked_unlock_possible_via_smart_board"
+                ],
+                "type": "string",
+                "nullable": true,
+                "description": "TODO: very long enums. Status of the EBS immobilizer system."
+              },
+              "errors": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/timestamp"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ebs_error_codes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "priority": {
+                              "enum": [
+                                "no_error",
+                                "shutdown",
+                                "alarm",
+                                "advice"
+                              ],
+                              "type": "string",
+                              "description": "Severity of an EBS error."
+                            },
+                            "code": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Error code of the EBS."
+                            },
+                            "status": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Error status of the EBS."
+                            },
+                            "description_de": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Error code description in German."
+                            },
+                            "description_en": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Error code description in English."
+                            }
+                          },
+                          "description": "Error state of the EBS."
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -6938,24 +7011,45 @@
           },
           {
             "type": "object",
+            "description": "Contains tpms related data. Tire positions are indicated according ISO 11992-2. <br> First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 0 for spare tire).<br>  Per side, the most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be A and then ascending to F.",
             "properties": {
-              "tpms_data": {
+              "tire_data": {
                 "type": "array",
-                "description": "Current tire data",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "tire_position": {
-                      "type": "string",
-                      "description": "This indicates the tire position according to ISO 11992-2. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire) "
+                    "axle_position": {
+                      "type": "number"
                     },
-                    "tire_pressure": {
-                      "type": "number",
-                      "description": "The pressure of the tire in bar"
+                    "tire_position": {
+                      "type": "number"
                     },
                     "temperature": {
                       "type": "number",
-                      "description": "The temperature of the tire in °C"
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire temperature in °C"
+                    },
+                    "pressure": {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire pressure in bar"
+                    },
+                    "lining_ok": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "tpcs_type": {
+                      "enum": [
+                        "wabco_ivtm",
+                        "scb",
+                        "reserved",
+                        "no_tpcs"
+                      ],
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Type of the Tire Pressure Control System (TPCS). TODO: nullable needed?"
                     }
                   }
                 }
