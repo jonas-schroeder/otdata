@@ -22,11 +22,6 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/tpms"
-              },
-              "examples": {
-                "reefer": {
-                  "$ref": "#/components/examples/tpms"
-                }
               }
             }
           }
@@ -40,49 +35,6 @@
     }
   },
   "components": {
-    "examples": {
-      "tpms": {
-        "summary": "tpms data",
-        "value": {
-          "timestamp": "2024-04-08T01:01:03Z",
-          "position_17": {
-            "temperature": 16.7,
-            "pressure": 8.6,
-            "lining_ok": true
-          },
-          "position_19": {
-            "temperature": 16.5,
-            "pressure": 8.7,
-            "lining_ok": true
-          },
-          "position_27": {
-            "temperature": 17.2,
-            "pressure": 8.9,
-            "lining_ok": false
-          },
-          "position_29": {
-            "temperature": 16.4,
-            "pressure": 8.6,
-            "lining_ok": true
-          },
-          "position_37": {
-            "temperature": 16.2,
-            "pressure": 8.5,
-            "lining_ok": true
-          },
-          "position_39": {
-            "temperature": 16.8,
-            "pressure": 8.8,
-            "lining_ok": true
-          },
-          "position_0": {
-            "temperature": 13.2,
-            "pressure": 6.8,
-            "lining_ok": true
-          }
-        }
-      }
-    },
     "schemas": {
       "tpms": {
         "allOf": [
@@ -96,58 +48,47 @@
               "tire_data": {
                 "type": "array",
                 "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/tire"
+                  "type": "object",
+                  "properties": {
+                    "axle_position": {
+                      "type": "number"
                     },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "tpcs_type": {
-                          "enum": [
-                            "wabco_ivtm",
-                            "scb",
-                            "reserved",
-                            "no_tpcs"
-                          ],
-                          "type": "string",
-                          "nullable": true,
-                          "description": "Type of the Tire Pressure Control System (TPCS). TODO: nullable needed?"
-                        }
-                      }
+                    "tire_position": {
+                      "type": "number"
+                    },
+                    "temperature": {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire temperature in °C"
+                    },
+                    "pressure": {
+                      "type": "number",
+                      "format": "double",
+                      "nullable": true,
+                      "description": "tire pressure in bar"
+                    },
+                    "lining_ok": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "tpcs_type": {
+                      "enum": [
+                        "wabco_ivtm",
+                        "scb",
+                        "reserved",
+                        "no_tpcs"
+                      ],
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Type of the Tire Pressure Control System (TPCS). TODO: nullable needed?"
                     }
-                  ]
+                  }
                 }
               }
             }
           }
         ]
-      },
-      "tire": {
-        "properties": {
-          "axle_position": {
-            "type": "number"
-          },
-          "tire_position": {
-            "type": "number"
-          },
-          "temperature": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "tire temperature in °C"
-          },
-          "pressure": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "tire pressure in bar"
-          },
-          "lining_ok": {
-            "type": "boolean",
-            "nullable": true
-          }
-        }
       },
       "timestamp": {
         "type": "object",
