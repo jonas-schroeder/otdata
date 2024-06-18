@@ -57,6 +57,10 @@
       "description": "Retrieve and create tacho files"
     },
     {
+      "name": "RFID Tags",
+      "description": "Retrieve and create RFID tags"
+    },
+    {
       "name": "Objects",
       "description": "Retrieve and manage objects"
     },
@@ -194,26 +198,7 @@
             "$ref": "#/components/parameters/tour_uri_query"
           },
           {
-            "name": "fields",
-            "description": "Specifies if just a selection of fields should be returned",
-            "in": "query",
-            "style": "form",
-            "explode": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "position",
-                  "ignition_on",
-                  "fms",
-                  "ebs",
-                  "tpms",
-                  "sensors",
-                  "temperatures"
-                ]
-              }
-            }
+            "$ref": "#/components/parameters/fields"
           },
           {
             "$ref": "#/components/parameters/cursor"
@@ -328,6 +313,7 @@
                   "fms",
                   "ebs",
                   "tpms",
+                  "reefer",
                   "sensors",
                   "temperatures"
                 ]
@@ -1035,6 +1021,247 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/tacho_file_full"
+                }
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/components/responses/not_modified"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/rfid-tags": {
+      "get": {
+        "summary": "Returns a list of RFID-Tag scan data",
+        "operationId": "get_rfid_tags",
+        "tags": [
+          "RFID Tags"
+        ],
+        "description": "Filter search: ``object_uri``\n\nTime selection: ``from``, ``to`` and ``used_time``\n\nCursor-based pagination: ``cursor`` and ``limit``",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/object_uri"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/rfid_tag_full"
+                      }
+                    },
+                    "next_cursor": {
+                      "$ref": "#/components/schemas/cursor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "RFID Tags"
+        ],
+        "summary": "Creates an RFID tag",
+        "operationId": "create_rfid_tag",
+        "description": "May be used to send RFID tags to server.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/rfid_tag_create"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "links": {
+              "GET /rfid-tags/{rfid_tag_id}": {
+                "operationId": "get_rfid_tag",
+                "parameters": {
+                  "rfid_tag_id": "$response.body#/id"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rfid_tag_full"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/rfid-tags/{rfid_tag_id}": {
+      "get": {
+        "tags": [
+          "RFID Tags"
+        ],
+        "operationId": "get_rfid_tag",
+        "summary": "Returns an RFID tag",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/rfid_tag_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_none_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rfid_tag_full"
                 }
               }
             }
@@ -5279,6 +5506,55 @@
         }
       }
     },
+    "/webhooks/rfid-tag": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Sends an RFID tag",
+        "operationId": "webhook_rfid_tag",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/rfid_tag"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
     "/webhooks/eta": {
       "post": {
         "tags": [
@@ -6035,6 +6311,30 @@
           "default": 30
         }
       },
+      "fields": {
+        "name": "fields",
+        "description": "Specifies if just a selection of fields should be returned",
+        "in": "query",
+        "style": "form",
+        "required": false,
+        "explode": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "position",
+              "ignition_on",
+              "fms",
+              "ebs",
+              "tpms",
+              "reefer",
+              "sensors",
+              "temperatures"
+            ]
+          }
+        }
+      },
       "embed_required": {
         "name": "embed",
         "in": "query",
@@ -6111,6 +6411,14 @@
       },
       "tacho_file_id_path": {
         "name": "tacho_file_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/id_type"
+        }
+      },
+      "rfid_tag_id_path": {
+        "name": "rfid_tag_id",
         "in": "path",
         "required": true,
         "schema": {
@@ -6710,6 +7018,36 @@
           }
         }
       },
+      "rfid_tag": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/rfid_tag_full"
+            }
+          }
+        }
+      },
+      "rfid_tag_full": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/rfid_tag_full"
+            }
+          }
+        }
+      },
+      "rfid_tag_create": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/rfid_tag"
+            }
+          }
+        }
+      },
       "eta": {
         "required": true,
         "content": {
@@ -7004,6 +7342,199 @@
           }
         ]
       },
+      "reefer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "type": "object",
+            "description": "Contains reefer related Data",
+            "properties": {
+              "reefer_id": {
+                "type": "string"
+              },
+              "reefer_on": {
+                "type": "boolean",
+                "nullable": true
+              },
+              "temperatures": {
+                "$ref": "#/components/schemas/temperatures"
+              },
+              "compartments": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/timestamp"
+                    },
+                    {
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "compartment name"
+                        },
+                        "setpoint_temp": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "return_air_temp_1": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "return_air_temp_2": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "supply_air_temp_1": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "supply_air_temp_2": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "evaporator_coil_temp": {
+                          "type": "number",
+                          "format": "double",
+                          "nullable": true,
+                          "description": "temperature in °C"
+                        },
+                        "comp_operating_mode": {
+                          "type": "string",
+                          "enum": [
+                            "on",
+                            "off",
+                            "cooling",
+                            "heating",
+                            "defrost",
+                            "null",
+                            "invalid",
+                            "unknown",
+                            "diagnostic",
+                            "pretrip",
+                            "manufacturer_specific_1",
+                            "manufacturer_specific_2",
+                            "sleep",
+                            "shutdown",
+                            "pump_down",
+                            "power_up",
+                            "return_air_control",
+                            "discharge_air_control",
+                            "dual_scroll_compressor_check",
+                            "remote_return_air_control",
+                            "evap_coil_control"
+                          ],
+                          "nullable": true
+                        },
+                        "additions": {
+                          "$ref": "#/components/schemas/additions"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "power_type": {
+                "type": "string",
+                "enum": [
+                  "diesel",
+                  "electric",
+                  "battery",
+                  "unknown"
+                ],
+                "nullable": true
+              },
+              "fuel_level_percentage": {
+                "type": "number",
+                "format": "double",
+                "nullable": true,
+                "description": "The fuel percentage that is left in the reefer fuel tank."
+              },
+              "fuel_level_litres": {
+                "type": "number",
+                "format": "double",
+                "nullable": true,
+                "description": "The absolute fuel in liter that is left in the reefer fuel tank."
+              },
+              "on_reefer_fuel_reserve": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "Boolean flag indicating that the reefer is running on fuel reserve."
+              },
+              "battery_voltage": {
+                "type": "number",
+                "format": "double",
+                "nullable": true
+              },
+              "total_hours_on": {
+                "type": "number",
+                "format": "int32",
+                "nullable": true
+              },
+              "operating_hours": {
+                "type": "number",
+                "format": "int32",
+                "nullable": true
+              },
+              "reefer_alerts": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/timestamp"
+                    }
+                  ],
+                  "properties": {
+                    "vendor": {
+                      "type": "string",
+                      "enum": [
+                        "unknown",
+                        "no_reefer",
+                        "reserved",
+                        "carrier_data_trak_advance",
+                        "carrier_data_trak_standard",
+                        "carrier_datacold_500",
+                        "carrier_datacold_500_v_2",
+                        "carrier_datacold_500_v_3",
+                        "carrier_datacold_600",
+                        "cbt_trailer_connect_interface",
+                        "cbt_cool_mac_pro",
+                        "demeter",
+                        "mitsubishi",
+                        "thermoking_i_box",
+                        "thermoking_i_box_v_2",
+                        "thermoking_das",
+                        "transscan"
+                      ]
+                    },
+                    "error_code": {
+                      "type": "number",
+                      "description": "vendor specific, please consult their respective documentation"
+                    },
+                    "additions": {
+                      "$ref": "#/components/schemas/additions"
+                    }
+                  }
+                }
+              },
+              "additions": {
+                "$ref": "#/components/schemas/additions"
+              }
+            }
+          }
+        ]
+      },
       "tpms": {
         "allOf": [
           {
@@ -7288,6 +7819,9 @@
               },
               "tpms": {
                 "$ref": "#/components/schemas/tpms"
+              },
+              "reefer": {
+                "$ref": "#/components/schemas/reefer"
               },
               "sensors": {
                 "$ref": "#/components/schemas/sensors"
@@ -8072,6 +8606,7 @@
           "resource_event",
           "live_data",
           "tacho_file",
+          "rfid_tag",
           "eta",
           "message"
         ]
@@ -8661,6 +9196,88 @@
           },
           {
             "$ref": "#/components/schemas/additions"
+          }
+        ]
+      },
+      "rfid_tag_full": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/resource_meta"
+          },
+          {
+            "$ref": "#/components/schemas/rfid_tag"
+          }
+        ]
+      },
+      "rfid_tag": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/external_id"
+          },
+          {
+            "$ref": "#/components/schemas/object_uri"
+          },
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tag_info": {
+                "properties": {
+                  "tag_info": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "tag related info",
+                      "example": [
+                        "NfcV",
+                        "NdefFormatable"
+                      ]
+                    }
+                  }
+                }
+              },
+              "event": {
+                "type": "string",
+                "description": "type of tag related event, for example driver's license check",
+                "example": "drivers license"
+              },
+              "device": {
+                "properties": {
+                  "device": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "id of the scanning device",
+                        "example": "681ef2418b52b980"
+                      },
+                      "os": {
+                        "type": "string",
+                        "description": "OS of the scanning device",
+                        "example": "Android 7.0"
+                      },
+                      "info": {
+                        "type": "string",
+                        "description": "Additional info for the scanning device",
+                        "example": "Topicon mdt740"
+                      },
+                      "imei": {
+                        "type": "string",
+                        "description": "IMEI of the scanning device",
+                        "example": "352031100011062"
+                      },
+                      "app": {
+                        "type": "string",
+                        "description": "App used for scanning and transmitting the tag",
+                        "example": "NavID2 v2.3.2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         ]
       },
