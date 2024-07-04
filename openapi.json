@@ -57,10 +57,6 @@
       "description": "Retrieve and create tacho files"
     },
     {
-      "name": "RFID Tags",
-      "description": "Retrieve and create RFID tags"
-    },
-    {
       "name": "Objects",
       "description": "Retrieve and manage objects"
     },
@@ -818,7 +814,7 @@
           {
             "name": "used_time",
             "in": "query",
-            "description": "Indicates to which time tags `from` and `to` refer: ``activity`` refers to the time the activities were stored in the tacho files, ``download`` refers to the download time of the tacho file ``data`` refers to the time stemp of the tacho files",
+            "description": "Indicates to which time tags `from` and `to` refer: ``activity`` refers to the time the activities were stored in the tacho files, ``download`` refers to the download time of the tacho file ``data`` refers to the timestamp of the tacho files",
             "schema": {
               "type": "string",
               "enum": [
@@ -1021,247 +1017,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/tacho_file_full"
-                }
-              }
-            }
-          },
-          "304": {
-            "$ref": "#/components/responses/not_modified"
-          },
-          "400": {
-            "$ref": "#/components/responses/bad_request"
-          },
-          "401": {
-            "$ref": "#/components/responses/unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          },
-          "412": {
-            "$ref": "#/components/responses/precondition_failed"
-          },
-          "500": {
-            "$ref": "#/components/responses/internal_server_error"
-          },
-          "503": {
-            "$ref": "#/components/responses/service_unavailable"
-          }
-        }
-      }
-    },
-    "/rfid-tags": {
-      "get": {
-        "summary": "Returns a list of RFID-Tag scan data",
-        "operationId": "get_rfid_tags",
-        "tags": [
-          "RFID Tags"
-        ],
-        "description": "Filter search: ``object_uri``\n\nTime selection: ``from``, ``to`` and ``used_time``\n\nCursor-based pagination: ``cursor`` and ``limit``",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/object_uri"
-          },
-          {
-            "$ref": "#/components/parameters/from"
-          },
-          {
-            "$ref": "#/components/parameters/to"
-          },
-          {
-            "$ref": "#/components/parameters/cursor"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          },
-          {
-            "$ref": "#/components/parameters/ot_id"
-          },
-          {
-            "$ref": "#/components/parameters/access_token"
-          },
-          {
-            "$ref": "#/components/parameters/api_version"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "headers": {
-              "API-Version": {
-                "$ref": "#/components/headers/api_version"
-              },
-              "OT-ID": {
-                "$ref": "#/components/headers/ot_id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/rfid_tag_full"
-                      }
-                    },
-                    "next_cursor": {
-                      "$ref": "#/components/schemas/cursor"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/bad_request"
-          },
-          "401": {
-            "$ref": "#/components/responses/unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          },
-          "500": {
-            "$ref": "#/components/responses/internal_server_error"
-          },
-          "503": {
-            "$ref": "#/components/responses/service_unavailable"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "RFID Tags"
-        ],
-        "summary": "Creates an RFID tag",
-        "operationId": "create_rfid_tag",
-        "description": "May be used to send RFID tags to server.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ot_id"
-          },
-          {
-            "$ref": "#/components/parameters/access_token"
-          },
-          {
-            "$ref": "#/components/parameters/api_version"
-          }
-        ],
-        "requestBody": {
-          "$ref": "#/components/requestBodies/rfid_tag_create"
-        },
-        "responses": {
-          "201": {
-            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
-            "links": {
-              "GET /rfid-tags/{rfid_tag_id}": {
-                "operationId": "get_rfid_tag",
-                "parameters": {
-                  "rfid_tag_id": "$response.body#/id"
-                }
-              }
-            },
-            "headers": {
-              "ETag": {
-                "$ref": "#/components/headers/etag"
-              },
-              "Cache-Control": {
-                "$ref": "#/components/headers/cache_control"
-              },
-              "API-Version": {
-                "$ref": "#/components/headers/api_version"
-              },
-              "OT-ID": {
-                "$ref": "#/components/headers/ot_id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/rfid_tag_full"
-                }
-              }
-            }
-          },
-          "204": {
-            "$ref": "#/components/responses/no_content"
-          },
-          "400": {
-            "$ref": "#/components/responses/bad_request"
-          },
-          "401": {
-            "$ref": "#/components/responses/unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          },
-          "415": {
-            "$ref": "#/components/responses/unsupported_media_type"
-          },
-          "500": {
-            "$ref": "#/components/responses/internal_server_error"
-          },
-          "503": {
-            "$ref": "#/components/responses/service_unavailable"
-          }
-        }
-      }
-    },
-    "/rfid-tags/{rfid_tag_id}": {
-      "get": {
-        "tags": [
-          "RFID Tags"
-        ],
-        "operationId": "get_rfid_tag",
-        "summary": "Returns an RFID tag",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/rfid_tag_id_path"
-          },
-          {
-            "$ref": "#/components/parameters/if_none_match"
-          },
-          {
-            "$ref": "#/components/parameters/ot_id"
-          },
-          {
-            "$ref": "#/components/parameters/access_token"
-          },
-          {
-            "$ref": "#/components/parameters/api_version"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "headers": {
-              "ETag": {
-                "$ref": "#/components/headers/etag"
-              },
-              "Cache-Control": {
-                "$ref": "#/components/headers/cache_control"
-              },
-              "API-Version": {
-                "$ref": "#/components/headers/api_version"
-              },
-              "OT-ID": {
-                "$ref": "#/components/headers/ot_id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/rfid_tag_full"
                 }
               }
             }
@@ -4798,6 +4553,253 @@
         }
       }
     },
+    "/scan-events": {
+      "get": {
+        "summary": "Returns a list of scan events",
+        "operationId": "get_scan_events",
+        "tags": [
+          "Events"
+        ],
+        "description": "TODO: maybe scan device filter? which filters? Filter search: ``device_id``\n\nTime selection: ``from``and ``to``\n\nCursor-based pagination: ``cursor`` and ``limit``",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "description": "Device ID",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/id_type"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/scan_event_full"
+                      }
+                    },
+                    "next_cursor": {
+                      "$ref": "#/components/schemas/cursor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Creates a scan event",
+        "operationId": "create_scan_event",
+        "description": "May be used to send scan event to server.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/scan_event_create"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "links": {
+              "GET /scan-events/{scan_event_id}": {
+                "operationId": "get_scan_event",
+                "parameters": {
+                  "scan_event_id": "$response.body#/id"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scan_event_full"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/scan-events/{scan_event_id}": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "get_scan_event",
+        "summary": "Returns a scan event",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/scan_event_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_none_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scan_event_full"
+                }
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/components/responses/not_modified"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
     "/task-events": {
       "get": {
         "summary": "Returns a list of task events",
@@ -5281,6 +5283,55 @@
         ],
         "requestBody": {
           "$ref": "#/components/requestBodies/drive_event"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/webhooks/scan-event": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Sends a scan event",
+        "operationId": "webhook_scan_event",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/scan_event"
         },
         "responses": {
           "204": {
@@ -6072,6 +6123,9 @@
       "drive_event_uri": {
         "value": "/drive-events/123"
       },
+      "scan_event_uri": {
+        "value": "/scan-events/123"
+      },
       "task_event_uri": {
         "value": "/task-events/123"
       },
@@ -6191,6 +6245,14 @@
       },
       "drive_event_id_path": {
         "name": "drive_event_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/id_type"
+        }
+      },
+      "scan_event_id_path": {
+        "name": "scan_event_id",
         "in": "path",
         "required": true,
         "schema": {
@@ -6958,6 +7020,26 @@
           }
         }
       },
+      "scan_event": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/scan_event_full"
+            }
+          }
+        }
+      },
+      "scan_event_create": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/scan_event"
+            }
+          }
+        }
+      },
       "task_event": {
         "required": true,
         "content": {
@@ -7101,37 +7183,31 @@
             "properties": {
               "can_connection_status": {
                 "type": "boolean",
-                "nullable": true,
                 "description": "True, when the EBS has a correct (iso11992) CAN connection to the truck."
               },
               "power_supply_voltage": {
                 "type": "number",
                 "format": "double",
-                "nullable": true,
                 "description": "Voltage from the power supply at the EBS system in Volt"
               },
               "tire_rotation_mileage": {
                 "type": "number",
                 "format": "integer",
-                "nullable": true,
                 "description": "Mileage counter in meters."
               },
               "bogie_load_percent": {
                 "type": "number",
                 "format": "integer",
-                "nullable": true,
                 "description": "Bogie load value in Percent"
               },
               "trailer_load_percent": {
                 "type": "number",
                 "format": "integer",
-                "nullable": true,
                 "description": "Trailer load value in Percent"
               },
               "axle_weight_sum": {
                 "type": "number",
                 "format": "double",
-                "nullable": true,
                 "description": "Cumulative weight on all axles in kg."
               },
               "axle_data": {
@@ -7139,46 +7215,53 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "position": {
-                      "type": "number",
-                      "format": "integer",
-                      "nullable": false,
-                      "description": "TODO: position instead for consistency. 1 to n, starting from the front"
+                    "axle_location": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/axle_location"
+                        },
+                        {
+                          "description": "Axle location counted from front to back",
+                          "maximum": 9
+                        }
+                      ]
                     },
                     "weight": {
                       "type": "number",
                       "format": "double",
-                      "nullable": true,
                       "description": "Weight on the individual axle in kg."
                     },
                     "serial_number": {
                       "type": "string",
-                      "nullable": true,
                       "description": "Shows the serial number of the axis."
                     },
                     "wear_indicator_left": {
                       "type": "number",
-                      "format": "integer",
-                      "nullable": true,
                       "description": "Shows the state of wear left of the axle."
                     },
                     "wear_indicator_right": {
                       "type": "number",
-                      "format": "integer",
-                      "nullable": true,
                       "description": "Shows the state of wear right of the axle."
                     },
                     "wheel_bearing_temperature_left": {
-                      "type": "number",
-                      "format": "integer",
-                      "nullable": true,
-                      "description": "Shows the temperature of the bearing of the axle left side."
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/temperature_type"
+                        },
+                        {
+                          "description": "Shows the temperature of the bearing of the axle left side."
+                        }
+                      ]
                     },
                     "wheel_bearing_temperature_right": {
-                      "type": "number",
-                      "format": "integer",
-                      "nullable": true,
-                      "description": "Shows the temperature of the bearing of the axle right side."
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/temperature_type"
+                        },
+                        {
+                          "description": "Shows the temperature of the bearing of the axle right side."
+                        }
+                      ]
                     }
                   }
                 },
@@ -7192,8 +7275,7 @@
                     "yellow",
                     "red"
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": "string"
                 },
                 "description": "State of the EBS light indicator."
               },
@@ -7203,18 +7285,15 @@
                 "properties": {
                   "brake_apply_active": {
                     "type": "boolean",
-                    "nullable": true,
                     "description": "True, when the brake apply valve is open, i.e., the brake pressure is increased."
                   },
                   "temperature_sufficient": {
                     "type": "boolean",
-                    "nullable": true,
                     "description": "True, when the brake temperature is sufficient."
                   },
                   "average_pressure": {
                     "type": "number",
                     "format": "integer",
-                    "nullable": true,
                     "description": "The average brake pressure in the last interval in bar."
                   },
                   "individual_brake_data": {
@@ -7225,18 +7304,15 @@
                       "properties": {
                         "lining_identification": {
                           "type": "string",
-                          "nullable": true,
                           "description": "Value that indicates the tire position according to ISO 11992-2 on which the brake lining, which is in brake_lining_percent, has been measured. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire)"
                         },
                         "lining_percent": {
                           "type": "number",
                           "format": "integer",
-                          "nullable": true,
                           "description": "Brake lining for the tire whose id is stored in brake_lining_identification (in percent)."
                         },
                         "lining_ok": {
                           "type": "boolean",
-                          "nullable": true,
                           "description": "True, when brake lining in brake_lining_percent is sufficient."
                         }
                       }
@@ -7251,26 +7327,22 @@
                   "aggressive_brakes": {
                     "type": "number",
                     "format": "integer",
-                    "nullable": true,
-                    "description": "Counter for the absolute amount of aggressive brake maneuvers. Value is provided by the EBS."
+                    "description": "TODO: what is an aggressive brake?? Counter for the absolute amount of aggressive brake maneuvers. Value is provided by the EBS."
                   },
                   "emergency_brakes": {
                     "type": "number",
                     "format": "integer",
-                    "nullable": true,
                     "description": "Counter for absolute the amount of emergency brake maneuvers. Value is provided by the EBS."
                   },
                   "abs": {
                     "type": "number",
                     "format": "integer",
-                    "nullable": true,
                     "description": "Counter for the absolute amount of brake maneuvers where ABS became active. Value is provided by the CTU."
                   },
                   "rss": {
                     "type": "number",
                     "format": "integer",
-                    "nullable": true,
-                    "description": "TODO: not abs? Counter for the amount of Rss activations. Value is provided by the CTU."
+                    "description": "Counter for the amount of Rss activations. Value is provided by the CTU."
                   }
                 }
               },
@@ -7283,7 +7355,6 @@
                   "locked_unlock_possible_via_smart_board"
                 ],
                 "type": "string",
-                "nullable": true,
                 "description": "TODO: very long enums. Status of the EBS immobilizer system."
               },
               "errors": {
@@ -7322,12 +7393,10 @@
                             },
                             "description_de": {
                               "type": "string",
-                              "nullable": true,
                               "description": "Error code description in German."
                             },
                             "description_en": {
                               "type": "string",
-                              "nullable": true,
                               "description": "Error code description in English."
                             }
                           },
@@ -7355,95 +7424,37 @@
                 "type": "string"
               },
               "reefer_on": {
-                "type": "boolean",
-                "nullable": true
+                "type": "boolean"
               },
-              "temperatures": {
-                "$ref": "#/components/schemas/temperatures"
+              "temperature_1": {
+                "$ref": "#/components/schemas/temperature_type"
               },
-              "compartments": {
-                "type": "array",
-                "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/timestamp"
-                    },
-                    {
-                      "properties": {
-                        "name": {
-                          "type": "string",
-                          "description": "compartment name"
-                        },
-                        "setpoint_temp": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "return_air_temp_1": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "return_air_temp_2": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "supply_air_temp_1": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "supply_air_temp_2": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "evaporator_coil_temp": {
-                          "type": "number",
-                          "format": "double",
-                          "nullable": true,
-                          "description": "temperature in °C"
-                        },
-                        "comp_operating_mode": {
-                          "type": "string",
-                          "enum": [
-                            "on",
-                            "off",
-                            "cooling",
-                            "heating",
-                            "defrost",
-                            "null",
-                            "invalid",
-                            "unknown",
-                            "diagnostic",
-                            "pretrip",
-                            "manufacturer_specific_1",
-                            "manufacturer_specific_2",
-                            "sleep",
-                            "shutdown",
-                            "pump_down",
-                            "power_up",
-                            "return_air_control",
-                            "discharge_air_control",
-                            "dual_scroll_compressor_check",
-                            "remote_return_air_control",
-                            "evap_coil_control"
-                          ],
-                          "nullable": true
-                        },
-                        "additions": {
-                          "$ref": "#/components/schemas/additions"
-                        }
-                      }
-                    }
-                  ]
-                }
+              "temperature_2": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "temperature_3": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "temperature_4": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "temperature_5": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "temperature_6": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "ambient_temperature": {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              "compartment1": {
+                "$ref": "#/components/schemas/compartment"
+              },
+              "compartment2": {
+                "$ref": "#/components/schemas/compartment"
+              },
+              "compartment3": {
+                "$ref": "#/components/schemas/compartment"
               },
               "power_type": {
                 "type": "string",
@@ -7452,40 +7463,33 @@
                   "electric",
                   "battery",
                   "unknown"
-                ],
-                "nullable": true
+                ]
               },
               "fuel_level_percentage": {
                 "type": "number",
                 "format": "double",
-                "nullable": true,
                 "description": "The fuel percentage that is left in the reefer fuel tank."
               },
               "fuel_level_litres": {
                 "type": "number",
                 "format": "double",
-                "nullable": true,
                 "description": "The absolute fuel in liter that is left in the reefer fuel tank."
               },
               "on_reefer_fuel_reserve": {
                 "type": "boolean",
-                "nullable": true,
                 "description": "Boolean flag indicating that the reefer is running on fuel reserve."
               },
               "battery_voltage": {
                 "type": "number",
-                "format": "double",
-                "nullable": true
+                "format": "double"
               },
               "total_hours_on": {
                 "type": "number",
-                "format": "int32",
-                "nullable": true
+                "format": "int32"
               },
               "operating_hours": {
                 "type": "number",
-                "format": "int32",
-                "nullable": true
+                "format": "int32"
               },
               "reefer_alerts": {
                 "type": "array",
@@ -7498,25 +7502,7 @@
                   "properties": {
                     "vendor": {
                       "type": "string",
-                      "enum": [
-                        "unknown",
-                        "no_reefer",
-                        "reserved",
-                        "carrier_data_trak_advance",
-                        "carrier_data_trak_standard",
-                        "carrier_datacold_500",
-                        "carrier_datacold_500_v_2",
-                        "carrier_datacold_500_v_3",
-                        "carrier_datacold_600",
-                        "cbt_trailer_connect_interface",
-                        "cbt_cool_mac_pro",
-                        "demeter",
-                        "mitsubishi",
-                        "thermoking_i_box",
-                        "thermoking_i_box_v_2",
-                        "thermoking_das",
-                        "transscan"
-                      ]
+                      "description": "Name of the error transmitting unit, i.e. 'carrier_datacold_500'"
                     },
                     "error_code": {
                       "type": "number",
@@ -7535,6 +7521,106 @@
           }
         ]
       },
+      "compartment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "properties": {
+              "setpoint_temp": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "return_air_temp_1": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "return_air_temp_2": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "supply_air_temp_1": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "supply_air_temp_2": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "evaporator_coil_temp": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "temperature in °C"
+                  }
+                ]
+              },
+              "comp_operating_mode": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off",
+                  "cooling",
+                  "heating",
+                  "defrost",
+                  "null",
+                  "invalid",
+                  "unknown",
+                  "diagnostic",
+                  "pretrip",
+                  "manufacturer_specific_1",
+                  "manufacturer_specific_2",
+                  "sleep",
+                  "shutdown",
+                  "pump_down",
+                  "power_up",
+                  "return_air_control",
+                  "discharge_air_control",
+                  "dual_scroll_compressor_check",
+                  "remote_return_air_control",
+                  "evap_coil_control"
+                ]
+              },
+              "additions": {
+                "$ref": "#/components/schemas/additions"
+              }
+            }
+          }
+        ]
+      },
       "tpms": {
         "allOf": [
           {
@@ -7542,48 +7628,69 @@
           },
           {
             "type": "object",
-            "description": "Contains tpms related data. Tire positions are indicated according ISO 11992-2. <br> First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 0 for spare tire).<br>  Per side, the most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be A and then ascending to F.",
+            "description": "Contains TPMS related data.",
             "properties": {
               "tire_data": {
+                "description": "Tire positions are indicated according to ISO 11992-2.",
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "axle_position": {
-                      "type": "number"
+                    "axle_location": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/axle_location"
+                        },
+                        {
+                          "description": "Axle location counted from front to back",
+                          "maximum": 9
+                        }
+                      ]
                     },
                     "tire_position": {
-                      "type": "number"
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/tire_location"
+                        },
+                        {
+                          "description": "TODO: still different than FMS! Tire location on the axle (1-7 for left side, 9-15 for right side, 0 for spare tire). The most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be 10 and then ascending to 15.",
+                          "minimum": 0,
+                          "maximum": 15
+                        }
+                      ]
                     },
                     "temperature": {
-                      "type": "number",
-                      "format": "double",
-                      "nullable": true,
-                      "description": "tire temperature in °C"
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/temperature_type"
+                        },
+                        {
+                          "description": "tire temperature in °C"
+                        }
+                      ]
                     },
                     "pressure": {
                       "type": "number",
                       "format": "double",
-                      "nullable": true,
                       "description": "tire pressure in bar"
                     },
                     "lining_ok": {
-                      "type": "boolean",
-                      "nullable": true
+                      "type": "boolean"
                     },
-                    "tpcs_type": {
-                      "enum": [
-                        "wabco_ivtm",
-                        "scb",
-                        "reserved",
-                        "no_tpcs"
-                      ],
+                    "tread_depth": {
+                      "type": "number",
+                      "description": "Tread depth in mm"
+                    },
+                    "warning": {
                       "type": "string",
-                      "nullable": true,
-                      "description": "Type of the Tire Pressure Control System (TPCS). TODO: nullable needed?"
+                      "description": "Can contain any tire-related warning or alert as transmitted by the provider"
                     }
                   }
                 }
+              },
+              "tpcs_type": {
+                "type": "string",
+                "description": "Type of the Tire Pressure Control System (TPCS)"
               }
             }
           }
@@ -8006,6 +8113,9 @@
           }
         ]
       },
+      "temperature_type": {
+        "type": "number"
+      },
       "temperatures": {
         "type": "array",
         "items": {
@@ -8021,8 +8131,14 @@
                   "description": "Name of the temperature sensor"
                 },
                 "temperature": {
-                  "type": "number",
-                  "description": "Measured temperature in °C"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/temperature_type"
+                    },
+                    {
+                      "description": "Measured temperature in °C"
+                    }
+                  ]
                 }
               }
             },
@@ -8606,7 +8722,7 @@
           "resource_event",
           "live_data",
           "tacho_file",
-          "rfid_tag",
+          "scan_event",
           "eta",
           "message"
         ]
@@ -8724,6 +8840,41 @@
               },
               "event": {
                 "$ref": "#/components/schemas/drive_event_types"
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/additions"
+          }
+        ]
+      },
+      "scan_event_full": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/resource_meta"
+          },
+          {
+            "$ref": "#/components/schemas/scan_event"
+          }
+        ]
+      },
+      "scan_event": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/external_id"
+          },
+          {
+            "$ref": "#/components/schemas/timestamp"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "device_id": {
+                "type": "string",
+                "description": "TODO"
+              },
+              "rfid_tag": {
+                "$ref": "#/components/schemas/rfid_tag"
               }
             }
           },
@@ -9896,16 +10047,27 @@
                   "type": "object",
                   "properties": {
                     "axle_location": {
-                      "type": "integer",
-                      "minimum": 1,
-                      "maximum": 15,
-                      "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting front to back on the vehicle."
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/axle_location"
+                        },
+                        {
+                          "maximum": 15,
+                          "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting front to back on the vehicle."
+                        }
+                      ]
                     },
                     "tire_location": {
-                      "type": "integer",
-                      "minimum": 1,
-                      "maximum": 15,
-                      "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward)."
+                      "allOf": [
+                        {
+                          "minimum": 1,
+                          "maximum": 15,
+                          "$ref": "#/components/schemas/axle_location"
+                        },
+                        {
+                          "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward)."
+                        }
+                      ]
                     },
                     "axle_weight": {
                       "type": "number",
@@ -10500,6 +10662,13 @@
             "description": "WGS84 longitude"
           }
         }
+      },
+      "axle_location": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "tire_location": {
+        "type": "integer"
       },
       "timestamp": {
         "type": "object",
