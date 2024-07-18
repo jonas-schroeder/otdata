@@ -1,5 +1,6 @@
-# OT API  
-The software-independent standard interface for the transmission of telematics data.
+# OT API - proposals by AddSecure Smart Transport
+# Warning!Never Merge!
+This Branch contains proposals for the extension of the official Open Telematics specification, shared for discussion.
 
 ## Resources  
 [API Specification](openapi.json)  
