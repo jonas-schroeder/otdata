@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  version: 2.1.0-ast
+  version: 2.2.0-ast
   title: OTData API with AddSecure Smart Transport extensions
   description: |-
-    The Protocol specification used in the AddSecure Smart Transport domain. 
+    The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer and rfid (early draft) schemas.  
     
     Based on Opentelematics, the software-independent standard interface for the transmission of telematics data.
 
@@ -32,8 +32,8 @@ servers:
         default: https
       version:
         enum:
-          - 2.1.0-ast
-        default: 2.1.0-ast
+          - 2.2.0-ast
+        default: 2.2.0-ast
 tags:
   - name: Live Data
     description: Retrieve and create live data
@@ -43,6 +43,8 @@ tags:
     description: Retrieve and manage tours and their belonging drives and tasks
   - name: Tacho Files
     description: Retrieve and create tacho files
+  - name: RFID Tags
+    description: Retrieve and create Events for scannable RFID Tags
   - name: Objects
     description: Retrieve and manage objects
   - name: Shipments
@@ -3410,6 +3412,52 @@ paths:
           $ref: '#/components/responses/internal_server_error'
         '503':
           $ref: '#/components/responses/service_unavailable'
+  /rfid-tags:
+    post:
+      summary: Returns a list of RFID-Tag scan data
+      operationId: create_rfid_tags
+      tags:
+        - RFID Tags
+      description: |-
+        Filter search: ``object_uri``
+        Time selection: ``from`` and ``to`` 
+      parameters:
+        - $ref: '#/components/parameters/ot_id'
+        - $ref: '#/components/parameters/access_token'
+        - $ref: '#/components/parameters/api_version'
+      responses:
+        '201':
+          description: Created. The request has been fulfilled and has resulted in one or more new resources being created.
+          links:
+            POST /rfid-tags/{rfid_tag_id}:
+              operationId: create_rfid_tags
+              parameters:
+                rfid_tags_id: $response.body#/id
+          headers:
+            ETag:
+              $ref: '#/components/headers/etag'
+            Cache-Control:
+              $ref: '#/components/headers/cache_control'
+            API-Version:
+              $ref: '#/components/headers/api_version'
+            OT-ID:
+              $ref: '#/components/headers/ot_id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/rfid_tags'
+        '400':
+          $ref: '#/components/responses/bad_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+        '500':
+          $ref: '#/components/responses/internal_server_error'
+        '503':
+          $ref: '#/components/responses/service_unavailable'
 components:
   examples:
     reefer:
@@ -3477,7 +3525,7 @@ components:
         type: string
       required: false
     api_version:
-      description: Version of the OpenTelematics API used, e.g.:`"2.1.0-ast"`
+      description: Version of the OpenTelematics API used, e.g.:`"2.2.0-ast"`
       schema:
         type: string
         pattern: ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
@@ -3493,7 +3541,7 @@ components:
     api_version:
       in: header
       name: API-Version
-      description: Version of the OpenTelematics API used, e.g.:`"2.0.0"`
+      description: Version of the OpenTelematics API used, e.g.:`"2.2.0-ast"`
       schema:
         type: string
         pattern: ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
@@ -4984,7 +5032,7 @@ components:
       properties:
         additions:
           type: array
-          description: List of generic key-value pairs for custom extension of the standard. Diverging from the OTData 2.0.0 spec, 2.1.0-ast allows type object for value. 
+          description: List of generic key-value pairs for custom extension of the standard. Diverging from the OTData 2.0.0 spec, 2.2.0-ast allows type object for value. 
           items:
             type: object
             properties:
@@ -5763,7 +5811,7 @@ components:
         uri:
           allOf:
             - $ref: '#/components/schemas/uri_type'
-            - description: URI of this resource. The `uri` can be a URN, e.g. `/tours/123` or a URL, e.g. `https://api.opentelematics.io/2.0.0/tours/123`. The `uri` is the conjunction of the path template of the endpoint and the needed IDs, e.g. the path template `/tours/{tour_id}/drives/{drive_id}` leads to a `uri` like `/tours/123/drives/123` or `https://api.opentelematics.io/2.0.0/tours/123/drives/123`
+            - description: URI of this resource. The `uri` can be a URN, e.g. `/tours/123` or a URL, e.g. `https://api.opentelematics.io/2.2.0-ast/tours/123`. The `uri` is the conjunction of the path template of the endpoint and the needed IDs, e.g. the path template `/tours/{tour_id}/drives/{drive_id}` leads to a `uri` like `/tours/123/drives/123` or `https://api.opentelematics.io/2.2.0-ast/tours/123/drives/123`
     uri_type:
       type: string
       format: uri
@@ -6035,3 +6083,54 @@ components:
             description: vendor specific, please consult their respective documentation
           additions:  
             $ref: '#/components/schemas/additions'      
+    rfid_tags_full:
+      allOf:
+        - $ref: '#/components/schemas/resource_meta'
+        - $ref: '#/components/schemas/rfid_tags'
+    rfid_tags:
+      allOf:
+        - $ref: '#/components/schemas/external_id'
+        - $ref: '#/components/schemas/object_uri'
+        - $ref: '#/components/schemas/timestamp'
+        - $ref: '#/components/schemas/tag_info'
+        - type: object
+          properties:
+            event:
+              type: string
+              description: type of tag related event, for example driver's license check
+              example: "drivers license"
+        - $ref: '#/components/schemas/device'
+    tag_info:
+      properties:
+        tag_info:
+          type: array
+          items:
+            type: string
+            description: tag related info
+            example: ["NfcV", "NdefFormatable"]
+    device:
+      properties:
+        device:
+          type: object
+          properties:
+            id: 
+              type: string
+              description: id of the scanning device
+              example: "681ef2418b52b980"
+            os: 
+              type: string
+              description: OS of the scanning device
+              example: "Android 7.0"
+            info: 
+              type: string
+              description: Additional info for the scanning device
+              example: "Topicon mdt740"
+            imei: 
+              type: string
+              description: IMEI of the scanning device
+              example: "352031100011062"
+            app: 
+              type: string
+              description: App used for scanning and transmitting the tag
+              example: "NavID2 v2.3.2"
+           
