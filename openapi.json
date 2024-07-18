@@ -308,7 +308,7 @@
                   "ignition_on",
                   "fms",
                   "ebs",
-                  "tpms",
+                  "tire_data",
                   "reefer",
                   "sensors",
                   "temperatures"
@@ -6389,7 +6389,7 @@
               "ignition_on",
               "fms",
               "ebs",
-              "tpms",
+              "tire_data",
               "reefer",
               "sensors",
               "temperatures"
@@ -7621,16 +7621,16 @@
           }
         ]
       },
-      "tpms": {
+      "tire_data": {
         "allOf": [
           {
             "$ref": "#/components/schemas/timestamp"
           },
           {
             "type": "object",
-            "description": "Contains TPMS related data.",
+            "description": "Contains tire data.",
             "properties": {
-              "tire_data": {
+              "individual_tires": {
                 "description": "Tire positions are indicated according to ISO 11992-2.",
                 "type": "array",
                 "items": {
@@ -7924,8 +7924,8 @@
               "ebs": {
                 "$ref": "#/components/schemas/ebs"
               },
-              "tpms": {
-                "$ref": "#/components/schemas/tpms"
+              "tire_data": {
+                "$ref": "#/components/schemas/tire_data"
               },
               "reefer": {
                 "$ref": "#/components/schemas/reefer"
