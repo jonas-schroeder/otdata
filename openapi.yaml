@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  version: 2.3.1-ast
+  version: 2.3.2-ast
   title: OTData API with AddSecure Smart Transport extensions
   description: |-
-    The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer and rfid (early draft) schemas.  
+    The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer, tire_data and ebs. Also adds an rfid-scan-event-endpoint to evens (early draft) schemas.  
     
     Based on Opentelematics, the software-independent standard interface for the transmission of telematics data.
 
@@ -6200,24 +6200,8 @@ components:
         properties:
           vendor:
             type: string
-            enum:
-            - 'UNKNOWN'
-            - 'NO_REEFER'
-            - 'RESERVED'
-            - 'CARRIER_DATA_TRAK_ADVANCE'
-            - 'CARRIER_DATA_TRAK_STANDARD'
-            - 'CARRIER_DATACOLD_500'
-            - 'CARRIER_DATACOLD_500_V_2'
-            - 'CARRIER_DATACOLD_500_V_3'
-            - 'CARRIER_DATACOLD_600'
-            - 'CBT_TRAILER_CONNECT_INTERFACE'
-            - 'CBT_COOL_MAC_PRO'
-            - 'DEMETER'
-            - 'MITSUBISHI'
-            - 'THERMOKING_I_BOX'
-            - 'THERMOKING_I_BOX_V_2'
-            - 'THERMOKING_DAS'
-            - 'TRANSSCAN'
+            nullable: true
+            description: Name of the error transmitting unit, i.e. 'carrier_datacold_500'
           error_code:
             type: number
             description: vendor specific, please consult their respective documentation
@@ -6334,7 +6318,7 @@ components:
             $ref: '#/components/schemas/individual_brakes'
     individual_brakes:
       properties:
-        brake_lining_identification: 
+        position: 
             type: string
             nullable: true
             description: Value that indicates the tire position according to ISO 11992-2 on which the brake lining, which is in brake_lining_percent, has been measured. First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 8 for center, 0 for spare tire) 
@@ -6400,7 +6384,7 @@ components:
       description: Status of the EBS immobilizer system.
     event_counters:
       type: object
-      description: Number of occurences of certain events or manuevers.
+      description: DRAFT - Object to discussion. Number of occurences of certain events or manuevers.
       properties:
         counter_aggressive_brakes: 
           type: number
@@ -6432,24 +6416,11 @@ components:
     tire_data:
       allOf:
         - $ref: '#/components/schemas/timestamp'
-      description: 'Contains tpms related data. Tire positions are indicated according ISO 11992-2. <br>
-                    First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 0 for spare tire).<br> 
-                    Per side, the most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be A and then ascending to F.' 
-      properties:        
-        position_17:
-          $ref: '#/components/schemas/tire'
-        position_19:
-          $ref: '#/components/schemas/tire'
-        position_27:
-          $ref: '#/components/schemas/tire'
-        position_29:
-          $ref: '#/components/schemas/tire'
-        position_37:
-          $ref: '#/components/schemas/tire'
-        position_39:
-          $ref: '#/components/schemas/tire'    
-        position_0:
-          $ref: '#/components/schemas/tire'    
+      properties:
+        individual_tires:   
+          type: array
+          items:
+            $ref: '#/components/schemas/tire'    
         tpcs_type:
           enum:
             - WABCO_IVTM
@@ -6461,6 +6432,12 @@ components:
           description: 'Type of the Tire Pressure Control System (TPCS).'
     tire:
       properties:
+        position:
+          type: string
+          nullable: false
+          description: 'Contains tire related data. Tire positions are indicated according ISO 11992-2. <br>
+                    First letter describes the axle (1-9), the second letter describes the position of the tire on the axle (1-7 for left side, 9-F for right side, 0 for spare tire).<br> 
+                    Per side, the most outer tire on the left starts with 7, the next inner one is 6 and then descending to 1. On the right side the most outer tire is 9, the next inner would be A and then ascending to F.' 
         temperature:
           type: number
           format: double
@@ -6474,6 +6451,16 @@ components:
         lining_ok: 
           type: boolean
           nullable: true 
+        tread_depth:
+          type: number
+          format: float
+          nullable: true
+          description: Thread depth in mm
+        warning:
+          type: string
+          nullable: true
+          description: Can contain any tire-related warning or alert as transmitted by the provider
+
     rfid_tags:
       allOf:
         - $ref: '#/components/schemas/external_id'
