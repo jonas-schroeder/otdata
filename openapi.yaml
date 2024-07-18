@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 2.3.0-ast
+  version: 2.3.1-ast
   title: OTData API with AddSecure Smart Transport extensions
   description: |-
     The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer and rfid (early draft) schemas.  
@@ -6324,7 +6324,7 @@ components:
           description: True, when the brake temperature is sufficient.
         average_pressure:
           type: number
-          format: integer
+          format: double
           nullable: true
           description: The average brake pressure in the last interval in bar. 
         individual_brake_data:
@@ -6360,7 +6360,7 @@ components:
             $ref: '#/components/schemas/ebs_error'
     ebs_error:
       properties: 
-        Priority:
+        priority:
           $ref: '#/components/schemas/ebs_error_priority'
         error_code:
           type: integer
