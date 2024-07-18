@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 2.3.2-ast
+  version: 2.3.3-ast
   title: OTData API with AddSecure Smart Transport extensions
   description: |-
     The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer, tire_data and ebs. Also adds an rfid-scan-event-endpoint to evens (early draft) schemas.  
@@ -3462,7 +3462,6 @@ components:
   examples:
     reefer:
       summary: reefer data
-      value: {"timestamp":"2021-10-28T01:01:03Z"} 
     event_uris:
       value:
         - /tours/123
@@ -4280,144 +4279,8 @@ components:
               $ref: '#/components/schemas/fms'
             ebs:
               $ref: '#/components/schemas/ebs'
-              examples:
-                summary: ebs
-                value: {
-                          "timestamp":"2024-04-08T01:01:03Z", 
-                          "can_connection_status": true,
-                          "power_supply_voltage": 28.5,
-                          "tire_rotation_mileage": 13427,
-                          "bogie_load_percent": 44,
-                          "trailer_load_percent": 38,
-                          "axle_weight_sum": 7317,
-                          "axle_data": [
-                            {
-                              "axle_index": 1,
-                              "axle_weight": 0,
-                              "axle_serial_number": 45634678,
-                              "axle_wear_indicator_left": 1,
-                              "axle_wear_indicator_right": 1,
-                              "axle_temp_wheel_bearing_left": 17,
-                              "axle_temp_wheel_bearing_right": 18
-                            },
-                            {
-                              "axle_index": 2,
-                              "axle_weight": 3689,
-                              "axle_serial_number": 45634679,
-                              "axle_wear_indicator_left": 3,
-                              "axle_wear_indicator_right": 3,
-                              "axle_temp_wheel_bearing_left": 56,
-                              "axle_temp_wheel_bearing_right": 53
-                            },
-                            {
-                              "axle_index": 3,
-                              "axle_weight": 3638,
-                              "axle_serial_number": 45634680,
-                              "axle_wear_indicator_left": 3,
-                              "axle_wear_indicator_right": 3,
-                              "axle_temp_wheel_bearing_left": 54,
-                              "axle_temp_wheel_bearing_right": 55
-                            }
-                          ],
-                          "ebs_signal": "Off",
-                          "brake_data": {
-                            "brake_apply_active": false,
-                            "temperature_sufficient": true,
-                            "average_pressure": 60,
-                            "individual_brake_data":[
-                              {
-                                "brake_lining_identification": "17",
-                                "brake_lining_percent": 94,
-                                "brake_lining_ok": true
-                              }, 
-                              {
-                                "brake_lining_identification": "19",
-                                "brake_lining_percent": 95,
-                                "brake_lining_ok": true
-                              },  
-                              {
-                                "brake_lining_identification": "27",
-                                "brake_lining_percent": 89,
-                                "brake_lining_ok": true
-                              }, 
-                              {
-                                "brake_lining_identification": "29",
-                                "brake_lining_percent": 89,
-                                "brake_lining_ok": true
-                              }, 
-                              {
-                                "brake_lining_identification": "37",
-                                "brake_lining_percent": 90,
-                                "brake_lining_ok": true
-                              }, 
-                              {
-                                "brake_lining_identification": "39",
-                                "brake_lining_percent": 91,
-                                "brake_lining_ok": true
-                              }                                       
-                            ]
-                          },
-                          "event_counters":{
-                            "counter_aggressive_brakes": 34,
-                            "counter_emergency_brakes": 12,
-                            "counter_abs": 132,
-                            "counter_rss": 1
-                          },
-                          "ebs_immobilizer_status": Reserved,
-                          "errors": {
-                            "timestamp": "2024-04-08T01:01:01Z",
-                            "ebs_error_codes": [
-                            {
-                              "Priority": "NoError",
-                              "error_code": 2,
-                              "error_status": 1,
-                              "error_desc_de": null,
-                              "error_desc_en": null
-                            },
-                            {
-                              "Priority": "Alarm",
-                              "error_code": 14,
-                              "error_status": 0,
-                              "error_desc_de": null,
-                              "error_desc_en": "Something serious"
-                            }
-                            ]
-                          
-                          }
-                        }
             tire_data:
               $ref: '#/components/schemas/tire_data'
-              examples:
-                summary: tire_data
-                value: {"timestamp":"2024-04-08T01:01:03Z", 
-                        "position_17": {
-                          "temperature": 16.7, 
-                          "pressure": 8.6, 
-                          "lining_ok": true}, 
-                        "position_19": {
-                          "temperature": 16.5, 
-                          "pressure": 8.7, 
-                          "lining_ok": true}, 
-                        "position_27": {
-                          "temperature": 17.2, 
-                          "pressure": 8.9, 
-                          "lining_ok": false}, 
-                        "position_29": {
-                          "temperature": 16.4, 
-                          "pressure": 8.6, 
-                          "lining_ok": true}, 
-                        "position_37": {
-                          "temperature": 16.2, 
-                          "pressure": 8.5, 
-                          "lining_ok": true}, 
-                        "position_39": {
-                          "temperature": 16.8, 
-                          "pressure": 8.8, 
-                          "lining_ok": true}, 
-                        "position_0": {
-                          "temperature": 13.2, 
-                          "pressure": 6.8, 
-                          "lining_ok": true}} 
             sensors:
               $ref: '#/components/schemas/sensors'
             temperatures:
@@ -6422,11 +6285,6 @@ components:
           items:
             $ref: '#/components/schemas/tire'    
         tpcs_type:
-          enum:
-            - WABCO_IVTM
-            - SCB
-            - Reserved
-            - No_tpcs
           type: string
           nullable: true
           description: 'Type of the Tire Pressure Control System (TPCS).'
@@ -6442,12 +6300,12 @@ components:
           type: number
           format: double
           nullable: true
-          description: tire temperature in °C
+          description: Tire temperature in °C
         pressure:
           type: number
           format: double
           nullable: true
-          description: tire pressure in bar  
+          description: Tire pressure in bar  
         lining_ok: 
           type: boolean
           nullable: true 
@@ -6455,12 +6313,11 @@ components:
           type: number
           format: float
           nullable: true
-          description: Thread depth in mm
+          description: Tread depth in mm
         warning:
           type: string
           nullable: true
           description: Can contain any tire-related warning or alert as transmitted by the provider
-
     rfid_tags:
       allOf:
         - $ref: '#/components/schemas/external_id'
