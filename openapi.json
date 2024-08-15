@@ -53,24 +53,16 @@
       "description": "Retrieve and manage tours and their belonging drives and tasks"
     },
     {
-      "name": "Tacho Files",
-      "description": "Retrieve and create tacho files"
-    },
-    {
-      "name": "Objects",
-      "description": "Retrieve and manage objects"
-    },
-    {
       "name": "Shipments",
       "description": "Retrieve and manage shipments"
     },
     {
-      "name": "Drivers",
-      "description": "Retrieve and manage drivers"
+      "name": "Tacho Files",
+      "description": "Retrieve and create tacho files"
     },
     {
-      "name": "Customers",
-      "description": "Retrieve and manage customers"
+      "name": "Master Data",
+      "description": "Retrieve and manage master data"
     },
     {
       "name": "Events",
@@ -2594,12 +2586,381 @@
         }
       }
     },
+    "/vehicles": {
+      "get": {
+        "summary": "Returns a list of vehicles",
+        "operationId": "get_vehicles",
+        "tags": [
+          "Master Data"
+        ],
+        "description": "TODO: just first draft. Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/customer_uri"
+          },
+          {
+            "$ref": "#/components/parameters/vehicle_group_id"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/vehicle_full"
+                      }
+                    },
+                    "next_cursor": {
+                      "$ref": "#/components/schemas/cursor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Creates a vehicle",
+        "operationId": "create_vehicle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/vehicle_create"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "links": {
+              "GET /vehicles/{vehicle_id}": {
+                "operationId": "get_vehicle",
+                "parameters": {
+                  "vehicle_id": "$response.body#/id"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicle_full"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/vehicles/{vehicle_id}": {
+      "get": {
+        "tags": [
+          "Master Data"
+        ],
+        "operationId": "get_vehicle",
+        "summary": "Returns a vehicle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/vehicle_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_none_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicle_full"
+                }
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/components/responses/not_modified"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Updates or creates a vehicle",
+        "operationId": "put_vehicle",
+        "description": "If the request is used to create a new resource, the ``If_Match`` header SHOULD be omitted. If it is used to update an existing resource, the ``If-Match`` header MUST be send.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/vehicle_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/vehicle_update"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            }
+          },
+          "204": {
+            "description": "No Content.",
+            "headers": {
+              "api-version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "428": {
+            "$ref": "#/components/responses/precondition_required"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Deletes a vehicle",
+        "operationId": "delete_vehicle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/object_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_match_required"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "428": {
+            "$ref": "#/components/responses/precondition_required"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
     "/objects": {
       "get": {
-        "summary": "Returns a list of objects",
+        "summary": "TODO maybe make to reefer endpoint, delete objects endpoint, Returns a list of objects",
         "operationId": "get_objects",
         "tags": [
-          "Objects"
+          "Master Data"
         ],
         "description": "Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -2677,7 +3038,7 @@
       },
       "post": {
         "tags": [
-          "Objects"
+          "Master Data"
         ],
         "summary": "Creates an object",
         "operationId": "create_object",
@@ -2758,7 +3119,7 @@
     "/objects/{object_id}": {
       "get": {
         "tags": [
-          "Objects"
+          "Master Data"
         ],
         "operationId": "get_object",
         "summary": "Returns an object",
@@ -2832,7 +3193,7 @@
       },
       "put": {
         "tags": [
-          "Objects"
+          "Master Data"
         ],
         "summary": "Updates or creates an object",
         "operationId": "put_object",
@@ -2911,7 +3272,7 @@
       },
       "delete": {
         "tags": [
-          "Objects"
+          "Master Data"
         ],
         "summary": "Deletes an object",
         "operationId": "delete_object",
@@ -2963,12 +3324,378 @@
         }
       }
     },
+    "/devices": {
+      "get": {
+        "summary": "Returns a list of devices",
+        "operationId": "get_devices",
+        "tags": [
+          "Master Data"
+        ],
+        "description": "TODO: just first draft. Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/customer_uri"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/device_full"
+                      }
+                    },
+                    "next_cursor": {
+                      "$ref": "#/components/schemas/cursor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Creates a device",
+        "operationId": "create_device",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/device_create"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "links": {
+              "GET /devices/{device_id}": {
+                "operationId": "get_device",
+                "parameters": {
+                  "device_id": "$response.body#/id"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_full"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/devices/{device_id}": {
+      "get": {
+        "tags": [
+          "Master Data"
+        ],
+        "operationId": "get_device",
+        "summary": "Returns a device",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/device_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_none_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/etag"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/cache_control"
+              },
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_full"
+                }
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/components/responses/not_modified"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Updates or creates a device",
+        "operationId": "put_device",
+        "description": "If the request is used to create a new resource, the ``If_Match`` header SHOULD be omitted. If it is used to update an existing resource, the ``If-Match`` header MUST be send.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/device_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_match"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/device_update"
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The request has been fulfilled and has resulted in one or more new resources being created.",
+            "headers": {
+              "API-Version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            }
+          },
+          "204": {
+            "description": "No Content.",
+            "headers": {
+              "api-version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "428": {
+            "$ref": "#/components/responses/precondition_required"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Master Data"
+        ],
+        "summary": "Deletes a device",
+        "operationId": "delete_device",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/device_id_path"
+          },
+          {
+            "$ref": "#/components/parameters/if_match_required"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "412": {
+            "$ref": "#/components/responses/precondition_failed"
+          },
+          "428": {
+            "$ref": "#/components/responses/precondition_required"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
     "/drivers": {
       "get": {
         "summary": "Returns a list of drivers",
         "operationId": "get_drivers",
         "tags": [
-          "Drivers"
+          "Master Data"
         ],
         "description": "Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -3043,7 +3770,7 @@
       },
       "post": {
         "tags": [
-          "Drivers"
+          "Master Data"
         ],
         "summary": "Creates a driver",
         "operationId": "create_driver",
@@ -3124,7 +3851,7 @@
     "/drivers/{driver_id}": {
       "get": {
         "tags": [
-          "Drivers"
+          "Master Data"
         ],
         "operationId": "get_driver",
         "summary": "Returns a driver",
@@ -3198,7 +3925,7 @@
       },
       "put": {
         "tags": [
-          "Drivers"
+          "Master Data"
         ],
         "summary": "Updates or creates a driver",
         "operationId": "put_driver",
@@ -3277,7 +4004,7 @@
       },
       "delete": {
         "tags": [
-          "Drivers"
+          "Master Data"
         ],
         "summary": "Deletes a driver",
         "operationId": "delete_driver",
@@ -3334,7 +4061,7 @@
         "summary": "Returns a list of customers",
         "operationId": "get_customers",
         "tags": [
-          "Customers"
+          "Master Data"
         ],
         "description": "Cursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -3406,7 +4133,7 @@
       },
       "post": {
         "tags": [
-          "Customers"
+          "Master Data"
         ],
         "summary": "Creates a customer",
         "operationId": "create_customer",
@@ -3487,7 +4214,7 @@
     "/customers/{customer_id}": {
       "get": {
         "tags": [
-          "Customers"
+          "Master Data"
         ],
         "operationId": "get_customer",
         "summary": "Returns a customer",
@@ -3561,7 +4288,7 @@
       },
       "put": {
         "tags": [
-          "Customers"
+          "Master Data"
         ],
         "operationId": "put_customer",
         "summary": "Updates or creates a customer",
@@ -3640,7 +4367,7 @@
       },
       "delete": {
         "tags": [
-          "Customers"
+          "Master Data"
         ],
         "summary": "Deletes a customer",
         "operationId": "delete_customer",
@@ -6056,6 +6783,7 @@
     "examples": {
       "event_uris": {
         "value": [
+          "TODO update this",
           "/tours/123",
           "/tours/123/drives/123",
           "/tours/123/drives/123/tasks/123",
@@ -6325,6 +7053,22 @@
       },
       "object_id_path": {
         "name": "object_id",
+        "in": "path",
+        "schema": {
+          "$ref": "#/components/schemas/id_type"
+        },
+        "required": true
+      },
+      "device_id_path": {
+        "name": "device_id",
+        "in": "path",
+        "schema": {
+          "$ref": "#/components/schemas/id_type"
+        },
+        "required": true
+      },
+      "vehicle_id_path": {
+        "name": "vehicle_id",
         "in": "path",
         "schema": {
           "$ref": "#/components/schemas/id_type"
@@ -6883,6 +7627,46 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/object"
+            }
+          }
+        },
+        "required": true
+      },
+      "vehicle_create": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/vehicle"
+            }
+          }
+        },
+        "required": true
+      },
+      "vehicle_update": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/vehicle_full"
+            }
+          }
+        },
+        "required": true
+      },
+      "device_create": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/device"
+            }
+          }
+        },
+        "required": true
+      },
+      "device_update": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/device_full"
             }
           }
         },
@@ -7719,6 +8503,131 @@
             ]
           }
         }
+      },
+      "vehicle_full": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/resource_meta"
+          },
+          {
+            "$ref": "#/components/schemas/vehicle"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "vehicle": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/customer_uri"
+          },
+          {
+            "type": "object",
+            "description": "An object that contains information about the data-generating vehicle or/and device.",
+            "properties": {
+              "vehicle_groups": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/vehicle_group_id"
+                },
+                "description": "List of assigned vehicle groups"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 150,
+                "description": "Name of vehicle",
+                "examples": [
+                  "MH-MH 1"
+                ]
+              },
+              "plate_number": {
+                "type": "string",
+                "maxLength": 150,
+                "description": "Plate number of vehicle",
+                "examples": [
+                  "MH-MH 1"
+                ]
+              },
+              "manufacturer": {
+                "type": "string",
+                "maxLength": 150,
+                "description": "Manufacturer",
+                "examples": [
+                  "Mercedes-Benz"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 150,
+                "description": "Model type",
+                "examples": [
+                  "1844 LS"
+                ]
+              },
+              "construction_year": {
+                "type": "integer",
+                "description": "Building Year",
+                "examples": [
+                  2008
+                ]
+              },
+              "vin": {
+                "type": "string",
+                "minLength": 17,
+                "maxLength": 17,
+                "pattern": "^[A-HJ-NPR-Z0-9]{13}[0-9]{4}$",
+                "description": "Vehicle identification number",
+                "examples": [
+                  "WDB9340321L333168"
+                ]
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/additions"
+          }
+        ]
+      },
+      "device_full": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/resource_meta"
+          },
+          {
+            "$ref": "#/components/schemas/device"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "device": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/customer_uri"
+          },
+          {
+            "type": "object",
+            "description": "TODO just a raw draft for devices",
+            "properties": {
+              "imei": {
+                "type": "string",
+                "minLength": 15,
+                "maxLength": 15,
+                "description": "IMEI"
+              },
+              "sn": {
+                "type": "string",
+                "maxLength": 30,
+                "description": "Serial number"
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/additions"
+          }
+        ]
       },
       "object_full": {
         "allOf": [
