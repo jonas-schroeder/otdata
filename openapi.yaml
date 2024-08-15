@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 2.3.3-ast
+  version: 2.3.4-ast
   title: OTData API with AddSecure Smart Transport extensions
   description: |-
     The Protocol specification used in the AddSecure Smart Transport domain. Contains proposals for extensions for reefer, tire_data and ebs. Also adds an rfid-scan-event-endpoint to evens (early draft) schemas.  
@@ -6150,12 +6150,12 @@ components:
           description: Shows the state of wear right of the axle. 
         axle_temp_wheel_bearing_left: 
           type: number
-          format: integer
+          format: double
           nullable: true
           description: Shows the temperature of the bearing of the axle left side. 
         axle_temp_wheel_bearing_right: 
           type: number
-          format: integer
+          format: double
           nullable: true
           description: Shows the temperature of the bearing of the axle right side. 
     brake_data:
