@@ -32,8 +32,8 @@ servers:
         default: https
       version:
         enum:
-          - 2.2.0-ast
-        default: 2.2.0-ast
+          - 2.3.4-ast
+        default: 2.3.4-ast
 tags:
   - name: Live Data
     description: Retrieve and create live data
@@ -3524,7 +3524,7 @@ components:
         type: string
       required: false
     api_version:
-      description: Version of the OpenTelematics API used, e.g.:`"2.2.0-ast"`
+      description: Version of the OpenTelematics API used, e.g.:`"2.3.4-ast"`
       schema:
         type: string
         pattern: ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
@@ -3540,7 +3540,7 @@ components:
     api_version:
       in: header
       name: API-Version
-      description: Version of the OpenTelematics API used, e.g.:`"2.2.0-ast"`
+      description: Version of the OpenTelematics API used, e.g.:`"2.3.4-ast"`
       schema:
         type: string
         pattern: ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
@@ -5035,7 +5035,7 @@ components:
       properties:
         additions:
           type: array
-          description: List of generic key-value pairs for custom extension of the standard. Diverging from the OTData 2.0.0 spec, 2.2.0-ast allows type object for value. 
+          description: List of generic key-value pairs for custom extension of the standard. Diverging from the OTData 2.0.0 spec, 2.3.4-ast allows type object for value. 
           items:
             type: object
             properties:
@@ -5814,7 +5814,7 @@ components:
         uri:
           allOf:
             - $ref: '#/components/schemas/uri_type'
-            - description: URI of this resource. The `uri` can be a URN, e.g. `/tours/123` or a URL, e.g. `https://api.opentelematics.io/2.2.0-ast/tours/123`. The `uri` is the conjunction of the path template of the endpoint and the needed IDs, e.g. the path template `/tours/{tour_id}/drives/{drive_id}` leads to a `uri` like `/tours/123/drives/123` or `https://api.opentelematics.io/2.2.0-ast/tours/123/drives/123`
+            - description: URI of this resource. The `uri` can be a URN, e.g. `/tours/123` or a URL, e.g. `https://api.opentelematics.io/2.3.4-ast/tours/123`. The `uri` is the conjunction of the path template of the endpoint and the needed IDs, e.g. the path template `/tours/{tour_id}/drives/{drive_id}` leads to a `uri` like `/tours/123/drives/123` or `https://api.opentelematics.io/2.3.4-ast/tours/123/drives/123`
     uri_type:
       type: string
       format: uri
