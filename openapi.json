@@ -75,6 +75,10 @@
     {
       "name": "Webhook Subscriptions",
       "description": "Retrieve and manage subscriptions"
+    }, 
+    {
+      "name": "Reefer", 
+      "description": "Set temperature setpoints of reefer" 
     }
   ],
   "paths": {
@@ -6305,6 +6309,66 @@
           }
         }
       }
+    }, 
+    "/reefer-setpoint": {
+      "put": {
+        "tags": [
+          "Reefer"
+        ],
+        "operationId": "put_setpoint",
+        "summary": "Sets or updates temperature setpoints of a reefer",
+       "parameters": [
+          {
+            "$ref": "#/components/parameters/reefer_id"
+          },
+          {
+            "$ref": "#/components/parameters/ot_id"
+          },
+          {
+            "$ref": "#/components/parameters/access_token"
+          },
+          {
+            "$ref": "#/components/parameters/api_version"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/temperature_setpoints"
+        },
+        "responses": {
+          "204": {
+            "description": "No Content.",
+            "headers": {
+              "api-version": {
+                "$ref": "#/components/headers/api_version"
+              },
+              "OT-ID": {
+                "$ref": "#/components/headers/ot_id"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupported_media_type"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
     }
   },
   "webhooks": {
@@ -7036,6 +7100,13 @@
           "$ref": "#/components/schemas/id_type"
         }
       },
+      "reefer_id": {
+        "name": "reefer_id",
+        "in": "query",
+        "schema": {
+          "$ref": "#/components/schemas/id_type"
+        }
+      },
       "object_uri": {
         "name": "object_uri",
         "in": "query",
@@ -7516,6 +7587,16 @@
       }
     },
     "requestBodies": {
+      "temperature_setpoints": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/temperature_setpoints"
+            }
+          }
+        },
+        "required": true
+      },
       "live_data_create": {
         "content": {
           "application/json": {
@@ -7934,6 +8015,43 @@
       }
     },
     "schemas": {
+      "temperature_setpoints": {
+        "type":"object",
+        "description": "",
+        "properties": {
+          "setpoint_compartment_1":{
+            "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "new setpoint temperature in °C"
+                  }
+                ]
+              }, 
+              "setpoint_compartment_2":{
+            "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "new setpoint temperature in °C"
+                  }
+                ]
+              }, 
+              "setpoint_compartment_3":{
+            "allOf": [
+                  {
+                    "$ref": "#/components/schemas/temperature_type"
+                  },
+                  {
+                    "description": "new setpoint temperature in °C"
+                  }
+                ]
+              } 
+            }
+
+      },
       "ebs": {
         "allOf": [
           {
