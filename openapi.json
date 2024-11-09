@@ -75,10 +75,10 @@
     {
       "name": "Webhook Subscriptions",
       "description": "Retrieve and manage subscriptions"
-    }, 
+    },
     {
-      "name": "Reefer", 
-      "description": "Set temperature setpoints of reefer" 
+      "name": "Reefer",
+      "description": "Set temperature setpoints of reefer"
     }
   ],
   "paths": {
@@ -6309,7 +6309,7 @@
           }
         }
       }
-    }, 
+    },
     "/reefer-setpoint": {
       "put": {
         "tags": [
@@ -6317,7 +6317,7 @@
         ],
         "operationId": "put_setpoint",
         "summary": "Sets or updates temperature setpoints of a reefer",
-       "parameters": [
+        "parameters": [
           {
             "$ref": "#/components/parameters/reefer_id"
           },
@@ -8016,41 +8016,40 @@
     },
     "schemas": {
       "temperature_setpoints": {
-        "type":"object",
+        "type": "object",
         "description": "",
         "properties": {
-          "setpoint_compartment_1":{
+          "setpoint_compartment_1": {
             "allOf": [
-                  {
-                    "$ref": "#/components/schemas/temperature_type"
-                  },
-                  {
-                    "description": "new setpoint temperature in °C"
-                  }
-                ]
-              }, 
-              "setpoint_compartment_2":{
+              {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              {
+                "description": "new setpoint temperature in °C"
+              }
+            ]
+          },
+          "setpoint_compartment_2": {
             "allOf": [
-                  {
-                    "$ref": "#/components/schemas/temperature_type"
-                  },
-                  {
-                    "description": "new setpoint temperature in °C"
-                  }
-                ]
-              }, 
-              "setpoint_compartment_3":{
+              {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              {
+                "description": "new setpoint temperature in °C"
+              }
+            ]
+          },
+          "setpoint_compartment_3": {
             "allOf": [
-                  {
-                    "$ref": "#/components/schemas/temperature_type"
-                  },
-                  {
-                    "description": "new setpoint temperature in °C"
-                  }
-                ]
-              } 
-            }
-
+              {
+                "$ref": "#/components/schemas/temperature_type"
+              },
+              {
+                "description": "new setpoint temperature in °C"
+              }
+            ]
+          }
+        }
       },
       "ebs": {
         "allOf": [
@@ -10721,7 +10720,7 @@
           },
           {
             "type": "object",
-            "description": "As specified in FMS-Standard description Version 04. The data is transmitted in interpreted form. `Offsets` and `per bit gain` are already calculated. Data that is sent in different repetitions on the CAN bus can be transmitted as one.",
+            "description": "As specified in [FMS-Standard description Version 05 (07.07.2024)](https://fms-standard.com/Truck/down_load/fms%20document_v_05_vers.07.07.2024.pdf). The data is transmitted in interpreted form. `Offsets` and `per bit gain` are already calculated. Data that is sent in different repetitions on the CAN bus can be transmitted as one.",
             "properties": {
               "supporting": {
                 "type": "string",
@@ -10999,7 +10998,7 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 4,
-                      "description": "ID of the block the taletell status 1-15 in this item belongs to."
+                      "description": "ID of the block the Telltale status 1-15 in this item belongs to."
                     },
                     "telltale_status_1": {
                       "$ref": "#/components/schemas/fms_telltale_status"
@@ -11084,7 +11083,83 @@
                 "minimum": 0,
                 "maximum": 100,
                 "description": "SPN 1716. <br>Position of the driver's selector for retarders that are not part of the engine system, expressed as percent and determined by the ratio of current position to the maximum possible position."
+              },
+              "vehicle_weight": {
+                "type": "array",
+                "description": "The array enables the transmission of up to 225 (15*15) axle weights, each of which is sent in a different repetition on the CAN bus.",
+                "maxItems": 225,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "axle_location": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/axle_location"
+                        },
+                        {
+                          "maximum": 15,
+                          "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting front to back on the vehicle."
+                        }
+                      ]
+                    },
+                    "tire_location": {
+                      "type": "integer",
+                      "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward)."
+                    },
+                    "axle_weight": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 32127.5,
+                      "description": "SPN 582. <br>Total mass imposed by the tires on the road surface at the specified axle."
+                    }
+                  }
+                }
               }
+            },
+            "dc_charging_state": {
+              "type": "string",
+              "enum": [
+                "idle",
+                "charging",
+                "standby",
+                "initialising",
+                "pre_charge",
+                "terminating",
+                "battery_failure",
+                "evse_fault"
+              ],
+              "description": "SPN 13171. <br>Overall State of the DC charging system."
+            },
+            "hvess_estimated_remaining_distance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16063.75,
+              "description": "SPN 15268. <br>Estimated remaining distance based on existing available HVES system capacity. In kilometer"
+            },
+            "tire_location": {
+              "type": "integer",
+              "description": "SPN 929. <br>Identifies which tire is associated with the parametric data in this PG. The low order 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward). The high order 4 bits represent a position number, counting front to back on the vehicle. The value FFh indicates not available. It is recommended that output devices add 1 to the position number (range 1 to 15, not 0 to 14) for use by drivers and service technicians. Examples: Tire pressure for location 00h would be left front tire. Tire pressure for location 23h would be right outside rear rear tire on a 3-axle tractor with dual axle per side (3rd axle, 4th tire)."
+            },
+            "tire_pressure": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "SPN 241. <br>Pressure at which air is contained in cavity formed by tire and rim. In kilo pascal."
+            },
+            "water_in_fuel_indicator_1": {
+              "type": "string",
+              "enum": [
+                "no",
+                "yes",
+                "error"
+              ],
+              "description": "SPN 97. <br>Signal which indicates the presence of water in the fuel."
+            },
+            "fuel_supply_estimated_remaining_distance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64255,
+              "description": "SPN 8428. <br>Estimated remaining distance based on existing fuel supply. In kilometer."
             }
           },
           {
@@ -11174,45 +11249,6 @@
                 "minimum": 0,
                 "maximum": 125,
                 "description": "SPN 92. <br>The ratio of actual engine percent torque (indicated) to maximum indicated torque available at the current engine speed, clipped to zero torque during engine braking."
-              },
-              "vehicle_weight": {
-                "type": "array",
-                "description": "The array enables the transmission of up to 225 (15*15) axle weights, each of which is sent in a different repetition on the CAN bus.",
-                "maxItems": 225,
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "axle_location": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/axle_location"
-                        },
-                        {
-                          "maximum": 15,
-                          "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting front to back on the vehicle."
-                        }
-                      ]
-                    },
-                    "tire_location": {
-                      "allOf": [
-                        {
-                          "minimum": 1,
-                          "maximum": 15,
-                          "$ref": "#/components/schemas/axle_location"
-                        },
-                        {
-                          "description": "SPN 928. <br>To identify to which of several similar devices (such as tires or fuel tanks) the information applies. The 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward)."
-                        }
-                      ]
-                    },
-                    "axle_weight": {
-                      "type": "number",
-                      "minimum": 0,
-                      "maximum": 32127.5,
-                      "description": "SPN 582. <br>Total mass imposed by the tires on the road surface at the specified axle."
-                    }
-                  }
-                }
               },
               "service_distance": {
                 "type": "integer",
@@ -11705,6 +11741,68 @@
                 "minimum": -31.3740234375,
                 "maximum": 31.375,
                 "description": "SPN 1807. <br>The main operator`s steering wheel angle (on the steering column, not the actual wheel angle) in radian."
+              },
+              "lateral_acceleration": {
+                "type": "number",
+                "minimum": -15.687,
+                "maximum": 15.688,
+                "description": "SPN 1809. Indicates a lateral acceleration of the vehicle (the component of vehicle acceleration vector along the Y-axis). A positive lateral acceleration signal results when the vehicle is accelerated to the left. This parameter is defined according to a Z-Up axis system and the sign of the value is in accordance to the right-hand rule, as specified in SAE J670. As specified in SAE J670, a Z-Up Axis System has positive X directed forward, positive Y to the left, and positive Z directed up. See SPN 5347 for an alternate range and resolution. In metre per s^2."
+              },
+              "longitudinal_acceleration": {
+                "type": "number",
+                "minimum": -12.5,
+                "maximum": 12.5,
+                "description": "SPN 1810. Indicates the longitudinal acceleration of the vehicle. A positive longitudinal acceleration signal results when the vehicle speed increases, regardless of driving the vehicle forward or backward. This parameter is applicable to vehicle speed measurement systems, such as passive wheel speed sensors, that are not capable of determining the direction of the vehicle motion. See SPN 5348 for an alternate longitudinal acceleration. In metre per s^2."
+              },
+              "engine_oil_temperature_1": {
+                "type": "number",
+                "minimum": -273,
+                "maximum": 1734.96875,
+                "description": "SPN 175. Temperature of the engine lubricant. In degrees celsius."
+              },
+              "cab_interior_temperature": {
+                "type": "number",
+                "minimum": -273,
+                "maximum": 1734.96875,
+                "description": "SPN 170. Temperature of air inside the part of the vehicle that encloses the driver and vehicle operating controls. In degrees celsius."
+              },
+              "hvess_thermal_management_system_mode": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "circulating",
+                  "cooling",
+                  "heating",
+                  "drying",
+                  "faulted"
+                ],
+                "description": "SPN 8235. Indicates the operating mode of the Thermal Management System. The heat transfer medium may be (e.g. liquid or air). The cooling system may be fans, liquid coolant, or a combination of mediums. The system may include an air and/or liquid conditioning system with active Cooling, Heating, and/or Drying capabilities."
+              },
+              "hvess_total_energy_throughput": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 421108121500,
+                "description": "SPN 8211. The total energy throughput which has flowed through High Voltage Energy Storage System (or Pack 1 in systems with only one pack). This parameter is the sum of the absolute values of the Energy into and out of this HVES instance. This parameter provides HVES system level information. If there are multiple packs in the system, then both individual pack messages (e.g., HVESP1, HVESP2 etc.) and system level messages (HVESS) may be required. In Watt."
+              },
+              "propulsion_system_active": {
+                "type": "string",
+                "enum": [
+                  "not ready",
+                  "ready"
+                ],
+                "description": "SPN 7315. Indicates when the hybrid system or electric vehicle system is ready to provide or is actively providing propulsion as defined in ARB regulation 13CCR1971.1, which includes the amendments up to the Board hearing date of August 2012. This parameter is called out by the 1971.1 regulation in several areas including, but not limited to: the ignition cycle counter [1971.1 paragraphs (d)(5.5.2)(B) and (d)(5.5.2)(C)], permanent fault code erasure [(d)(2.3.1)(C)(ii)b.3.v], and denominator incrementing [(d)(4.3.2)(J)(i)] requirements. For example, for hybrid vehicles, 'ignition cycle' means a driving cycle that begins when the propulsion system active definition is met for at least two seconds plus or minus one second, and ends when the propulsion system active definition is no longer met."
+              },
+              "engine_oil_pressure_1": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000,
+                "description": "SPN 100. Gage pressure of oil in engine lubrication system as provided by oil pump. In kilo pascal."
+              },
+              "transmission_oil_temperature_1": {
+                "type": "number",
+                "minimum": -273,
+                "maximum": 1734.96875,
+                "description": "SPN 177. First instance of transmission lubricant temperature. In degrees celsius."
               }
             }
           }
