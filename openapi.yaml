@@ -4318,7 +4318,9 @@ components:
               $ref: '#/components/schemas/coordinates'
             heading:
               type: integer
-              description: Direction in degrees (0-360)
+              minimum: 0
+              maximum: 359
+              description: Direction in degrees (0-359)
             speed:
               type: number
               format: float
