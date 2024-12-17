@@ -2595,7 +2595,7 @@
         "summary": "Returns a list of vehicles",
         "operationId": "get_vehicles",
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "description": "TODO: just first draft. Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -2673,7 +2673,7 @@
       },
       "post": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Creates a vehicle",
         "operationId": "create_vehicle",
@@ -2754,7 +2754,7 @@
     "/vehicles/{vehicle_id}": {
       "get": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "get_vehicle",
         "summary": "Returns a vehicle",
@@ -2828,7 +2828,7 @@
       },
       "put": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Updates or creates a vehicle",
         "operationId": "put_vehicle",
@@ -2907,7 +2907,7 @@
       },
       "delete": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Deletes a vehicle",
         "operationId": "delete_vehicle",
@@ -2964,7 +2964,7 @@
         "summary": "TODO maybe make to reefer endpoint, delete objects endpoint, Returns a list of objects",
         "operationId": "get_objects",
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "description": "Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -3042,7 +3042,7 @@
       },
       "post": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Creates an object",
         "operationId": "create_object",
@@ -3123,7 +3123,7 @@
     "/objects/{object_id}": {
       "get": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "get_object",
         "summary": "Returns an object",
@@ -3197,7 +3197,7 @@
       },
       "put": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Updates or creates an object",
         "operationId": "put_object",
@@ -3276,7 +3276,7 @@
       },
       "delete": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Deletes an object",
         "operationId": "delete_object",
@@ -3333,7 +3333,7 @@
         "summary": "Returns a list of devices",
         "operationId": "get_devices",
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "description": "TODO: just first draft. Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -3408,7 +3408,7 @@
       },
       "post": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Creates a device",
         "operationId": "create_device",
@@ -3489,7 +3489,7 @@
     "/devices/{device_id}": {
       "get": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "get_device",
         "summary": "Returns a device",
@@ -3563,7 +3563,7 @@
       },
       "put": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Updates or creates a device",
         "operationId": "put_device",
@@ -3642,7 +3642,7 @@
       },
       "delete": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Deletes a device",
         "operationId": "delete_device",
@@ -3699,7 +3699,7 @@
         "summary": "Returns a list of drivers",
         "operationId": "get_drivers",
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "description": "Filter search: ``customer_uri``\n\nCursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -3774,7 +3774,7 @@
       },
       "post": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Creates a driver",
         "operationId": "create_driver",
@@ -3855,7 +3855,7 @@
     "/drivers/{driver_id}": {
       "get": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "get_driver",
         "summary": "Returns a driver",
@@ -3929,7 +3929,7 @@
       },
       "put": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Updates or creates a driver",
         "operationId": "put_driver",
@@ -4008,7 +4008,7 @@
       },
       "delete": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Deletes a driver",
         "operationId": "delete_driver",
@@ -4065,7 +4065,7 @@
         "summary": "Returns a list of customers",
         "operationId": "get_customers",
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "description": "Cursor-based pagination: ``cursor`` and ``limit``",
         "parameters": [
@@ -4137,7 +4137,7 @@
       },
       "post": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Creates a customer",
         "operationId": "create_customer",
@@ -4218,7 +4218,7 @@
     "/customers/{customer_id}": {
       "get": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "get_customer",
         "summary": "Returns a customer",
@@ -4292,7 +4292,7 @@
       },
       "put": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "operationId": "put_customer",
         "summary": "Updates or creates a customer",
@@ -4371,7 +4371,7 @@
       },
       "delete": {
         "tags": [
-          "Master Data"
+          "Master Data (work in progress)"
         ],
         "summary": "Deletes a customer",
         "operationId": "delete_customer",
