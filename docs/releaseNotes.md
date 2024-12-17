@@ -1,5 +1,21 @@
 # Release Notes
 
+## Version 2.1.0
+A complete list of changes can be found in the [git history](https://gitlab.com/opentelematics/otdata/-/commits/2.1.0)
+
+### Major Changes
+- Add support for reefer data
+- Add EBS support
+- Add support for tire data
+- Update to OpenAPI version 3.1.0 
+
+### Minor Changes
+- Add RFID tag support
+- Update FMS to Version 05 (07.07.2024)
+- Use official OpenAPI webhook support
+- Add ignition_on field
+- Add endpoint structure for master data (still work in progress) 
+
 ## Version 2.0.0
 A complete list of changes can be found in the [git history](https://gitlab.com/opentelematics/otdata/-/commits/2.0.0)
 
