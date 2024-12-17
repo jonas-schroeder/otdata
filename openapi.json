@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "title": "OTData API",
     "description": "The software-independent standard interface for the transmission of telematics data.\n\nThis is not a documentation of an existing API, it is the specification how to write a correct API according to the OTData API standard. You may only implement parts of it.\n\nThe authentication is specified by the interface operator.\n\nIt is recommended to use OAuth 2.0.",
     "contact": {
