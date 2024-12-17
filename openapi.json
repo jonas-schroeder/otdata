@@ -6701,53 +6701,6 @@
         }
       }
     },
-    "/rfid-tag": {
-      "post": {
-        "summary": "Sends an RFID tag",
-        "description": "If subscriptions are used, the webhook is sent to the specified ``callback_url``",
-        "operationId": "webhook_rfid_tag",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ot_id"
-          },
-          {
-            "$ref": "#/components/parameters/access_token"
-          },
-          {
-            "$ref": "#/components/parameters/api_version"
-          }
-        ],
-        "requestBody": {
-          "$ref": "#/components/requestBodies/rfid_tag"
-        },
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/no_content"
-          },
-          "400": {
-            "$ref": "#/components/responses/bad_request"
-          },
-          "401": {
-            "$ref": "#/components/responses/unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          },
-          "415": {
-            "$ref": "#/components/responses/unsupported_media_type"
-          },
-          "500": {
-            "$ref": "#/components/responses/internal_server_error"
-          },
-          "503": {
-            "$ref": "#/components/responses/service_unavailable"
-          }
-        }
-      }
-    },
     "/eta": {
       "post": {
         "summary": "Sends an ETA",
