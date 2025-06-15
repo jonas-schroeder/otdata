@@ -11067,52 +11067,52 @@
                     }
                   }
                 }
+            },
+              "dc_charging_state": {
+                "type": "string",
+                "enum": [
+                  "idle",
+                  "charging",
+                  "standby",
+                  "initialising",
+                  "pre_charge",
+                  "terminating",
+                  "battery_failure",
+                  "evse_fault"
+                ],
+                "description": "SPN 13171. <br>Overall State of the DC charging system."
+              },
+              "hvess_estimated_remaining_distance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16063.75,
+                "description": "SPN 15268. <br>Estimated remaining distance based on existing available HVES system capacity. In kilometer"
+              },
+              "tire_location": {
+                "type": "integer",
+                "description": "SPN 929. <br>Identifies which tire is associated with the parametric data in this PG. The low order 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward). The high order 4 bits represent a position number, counting front to back on the vehicle. The value FFh indicates not available. It is recommended that output devices add 1 to the position number (range 1 to 15, not 0 to 14) for use by drivers and service technicians. Examples: Tire pressure for location 00h would be left front tire. Tire pressure for location 23h would be right outside rear rear tire on a 3-axle tractor with dual axle per side (3rd axle, 4th tire)."
+              },
+              "tire_pressure": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000,
+                "description": "SPN 241. <br>Pressure at which air is contained in cavity formed by tire and rim. In kilo pascal."
+              },
+              "water_in_fuel_indicator_1": {
+                "type": "string",
+                "enum": [
+                  "no",
+                  "yes",
+                  "error"
+                ],
+                "description": "SPN 97. <br>Signal which indicates the presence of water in the fuel."
+              },
+              "fuel_supply_estimated_remaining_distance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 64255,
+                "description": "SPN 8428. <br>Estimated remaining distance based on existing fuel supply. In kilometer."
               }
-            },
-            "dc_charging_state": {
-              "type": "string",
-              "enum": [
-                "idle",
-                "charging",
-                "standby",
-                "initialising",
-                "pre_charge",
-                "terminating",
-                "battery_failure",
-                "evse_fault"
-              ],
-              "description": "SPN 13171. <br>Overall State of the DC charging system."
-            },
-            "hvess_estimated_remaining_distance": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 16063.75,
-              "description": "SPN 15268. <br>Estimated remaining distance based on existing available HVES system capacity. In kilometer"
-            },
-            "tire_location": {
-              "type": "integer",
-              "description": "SPN 929. <br>Identifies which tire is associated with the parametric data in this PG. The low order 4 bits represent a position number, counting left to right when facing in the direction of normal vehicle travel (forward). The high order 4 bits represent a position number, counting front to back on the vehicle. The value FFh indicates not available. It is recommended that output devices add 1 to the position number (range 1 to 15, not 0 to 14) for use by drivers and service technicians. Examples: Tire pressure for location 00h would be left front tire. Tire pressure for location 23h would be right outside rear rear tire on a 3-axle tractor with dual axle per side (3rd axle, 4th tire)."
-            },
-            "tire_pressure": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1000,
-              "description": "SPN 241. <br>Pressure at which air is contained in cavity formed by tire and rim. In kilo pascal."
-            },
-            "water_in_fuel_indicator_1": {
-              "type": "string",
-              "enum": [
-                "no",
-                "yes",
-                "error"
-              ],
-              "description": "SPN 97. <br>Signal which indicates the presence of water in the fuel."
-            },
-            "fuel_supply_estimated_remaining_distance": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 64255,
-              "description": "SPN 8428. <br>Estimated remaining distance based on existing fuel supply. In kilometer."
             }
           },
           {
@@ -11760,6 +11760,1298 @@
             }
           }
         ]
+      },
+      "tell_tale_object": {
+        "type": "object",
+        "properties": {
+          "tell_tale": {
+            "type": "string",
+            "example": "fuel_level",
+            "enum": [
+              "cooling_air_conditioning",
+              "high_beam_main_beam",
+              "low_beam_dipped_beam",
+              "turn_signals",
+              "hazard_warning",
+              "provisioning_handicapped_person",
+              "parking_brake",
+              "brake_malfunction",
+              "hatch_open",
+              "fuel_level",
+              "engine_coolant_temperature",
+              "battery_charging_condition",
+              "engine_oil",
+              "position_lights",
+              "front_fog_light",
+              "rear_fog_light",
+              "parking_heater",
+              "engine_mil_indicator",
+              "service_call_for_maintenance",
+              "transmission_fluid_temperature",
+              "transmission_malfunction",
+              "anti_lock_brake_failure",
+              "worn_brake_linings",
+              "windscreen_washer_fluid",
+              "tire_malfunction",
+              "general_failure",
+              "engine_oil_temperature",
+              "engine_oil_level",
+              "engine_coolant_level",
+              "steering_fluid_level",
+              "steering_failure",
+              "height_control",
+              "retarder",
+              "engine_emission_failure",
+              "esc_indicator",
+              "brake_lights",
+              "articulation",
+              "stop_request",
+              "pram_request",
+              "bus_stop_brake",
+              "adblue_level",
+              "raising",
+              "lowering",
+              "kneeling",
+              "engine_compartment_temperature",
+              "auxillary_air_pressure",
+              "air_filter_clogged",
+              "fuel_filter_diff_pressure",
+              "seat_belt",
+              "ebs",
+              "lane_departure_indicator",
+              "advanced_emergency_breaking",
+              "acc",
+              "trailer_connected",
+              "abs_trailer",
+              "airbag",
+              "ebs_trailer_1_2",
+              "tachograph_indicator",
+              "esc_switched_off",
+              "lane_departure_warning_switched_off",
+              "engine_emission_filter_soot_filter",
+              "electric_motor_failures",
+              "adblue_tampering",
+              "multiplex_system",
+              "battery_pack",
+              "high_voltage_system_caution",
+              "battery_pack_temperature",
+              "limited_performance_electric_motor",
+              "battery_pack_cooling",
+              "oem_specific_tell_tale"
+            ]
+          },
+          "oem_tell_tale": {
+            "type": "string",
+            "description": "the oem_tell_tale is only set when the tell_tale == oem_specific_tell_tale. this is an oem specific string defining a tell tale in the oem context.",
+            "example": "no_gps_signal"
+          },
+          "state": {
+            "type": "string",
+            "description": "the current state of the tell tale.",
+            "example": "yellow",
+            "enum": [
+              "red",
+              "yellow",
+              "info",
+              "off",
+              "reserved_4",
+              "reserved_5",
+              "reserved_6",
+              "not_available"
+            ]
+          }
+        }
+      },
+      "label_object": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "meters": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "milli_litres": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kilograms": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "watthours": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "driver_id_object": {
+        "type": "object",
+        "properties": {
+          "tacho_driver_identification": {
+            "required": [
+              "card_issuing_member_state",
+              "driver_identification"
+            ],
+            "type": "object",
+            "properties": {
+              "driver_identification": {
+                "type": "string",
+                "description": "the unique identification of a driver in a member state. this fields is formatted according the definition for driver_identification in commission regulation (ec) no 1360/2002 annex 1b",
+                "example": "12345678901234"
+              },
+              "card_issuing_member_state": {
+                "type": "string",
+                "description": "the country alpha code of the member state having issued the card. this fields is formatted according the definition for nation_alpha in commission regulation (ec) no 1360/2002 annex 1b",
+                "example": "s"
+              },
+              "driver_authentication_equipment": {
+                "type": "string",
+                "description": "code to distinguish different types of equipment for the tachograph application. see description of the field 'driver_authentication_equipment' in commission regulation (ec) no 1360/2002 annex 1b",
+                "example": "driver_card",
+                "enum": [
+                  "reserved",
+                  "driver_card",
+                  "control_card",
+                  "company_card",
+                  "manufacturing_card",
+                  "vehicle_unit",
+                  "motion_sensor"
+                ]
+              },
+              "card_replacement_index": {
+                "type": "string",
+                "description": "a card replacement index. this fields is formatted according the definition for card_replacement_index (chap 2.26) in: commission regulation (ec) no 1360/2002 annex 1b",
+                "example": "0"
+              },
+              "card_renewal_index": {
+                "type": "string",
+                "description": "a card renewal index. this fields is formatted according the definition for card_renewal_index (chap 2.25) in: commission regulation (ec) no 1360/2002 annex 1b",
+                "example": "0"
+              }
+            }
+          },
+          "oem_driver_identification": {
+            "type": "object",
+            "properties": {
+              "id_type": {
+                "type": "string",
+                "description": "contains an optional id type (e.g. pin, usb, encrypted eu id...)",
+                "example": "usb"
+              },
+              "oem_driver_identification": {
+                "type": "string",
+                "description": "an oem specific driver id.",
+                "example": "abc-123-def"
+              }
+            }
+          }
+        }
+      },
+      "driver_working_state_property": {
+        "type": "string",
+        "description": "tachograph working state of the driver",
+        "example": "drive",
+        "enum": [
+          "rest",
+          "driver_available",
+          "work",
+          "drive",
+          "error",
+          "not_available"
+        ]
+      },
+      "vin_property": {
+        "type": "string",
+        "description": "vehicle identification number. see iso 3779 (17 characters)",
+        "example": "abc12345678901234"
+      },
+      "from_to_class_object_combustion": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "format": "double"
+          },
+          "to": {
+            "type": "number",
+            "format": "double"
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "meters": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "milli_litres": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kilograms": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "from_to_class_object": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "format": "double"
+          },
+          "to": {
+            "type": "number",
+            "format": "double"
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "meters": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "milli_litres": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kilograms": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "watthours": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "from_to_class_object_electrical": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "format": "double"
+          },
+          "to": {
+            "type": "number",
+            "format": "double"
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "meters": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "watthours": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "vehicle_status_object": {
+        "required": [
+          "created_date_time",
+          "received_date_time",
+          "trigger_type",
+          "vin"
+        ],
+        "type": "object",
+        "properties": {
+          "vin": {
+            "$ref": "#/components/schemas/vin_property"
+          },
+          "trigger_type": {
+            "type": "object",
+            "description": "this description is placed here due to limitations of describing references in open_api\n property __driver_id__:\n the driver id of driver. (independant whether it is driver or co-driver)\n this is only set if the trigger_type = driver_login, driver_logout, driver_1_working_state_changed or driver_2_working_state_changed\n for driver_login it is the id of the driver that logged in\n for driver_logout it is the id of the driver that logged out\n for driver_1_working_state_changed it is the id of driver 1\n for driver_2_working_state_changed it is the id of driver 2\n property __tell_tale_info__:\n the tell tale(s) that triggered this message.\n this is only set if the trigger_type = tell_tale",
+            "properties": {
+              "trigger_type": {
+                "type": "string",
+                "description": "trigger types for context=rfms:\n timer - data was sent due to a timer trigger. (timer value set outside r_fms scope)\n ignition_on - data was sent due to an ignition on\n ignition_off - data was sent due to an ignition off\n pto_enabled - data was sent due to that a pto was enabled, will be sent for each pto that gets enabled\n pto_disabled - data was sent due to that a pto was disabled, will be sent for each pto that gets disabled.\n driver_login - data was sent due to a successful driver login.\n driver_logout - data was sent due to a driver logout\n tell_tale - data was sent due to that at least one tell tale changed state\n engine_on - data was sent due to an engine on. for electric motor crank is on\n engine_off - data was sent due to an engine off. for electric motor crank is off\n driver_1_working_state_changed - data was sent due to that driver 1 changed working state\n driver_2_working_state_changed - data was sent due to that driver 2 changed working state\n distance_travelled - data was sent due to that a set distance was travelled. (distance set outside r_fms scope)\n fuel_type_change - data was sent due to that the type of fuel currently being utilized by the vehicle changed\n parking_brake_switch_change - data was sent due to that the parking brake state has changed\n battery_pack_charging_status_change - data was sent due to a change in the battery pack charging status.\n battery_pack_charging_connection_status_change - data was sent due to a change in the battery pack charging connection status.\n trailer_connected - one or several trailers were connected\n trailer_disconnected - one or several trailers were disconnected",
+                "example": "ignition_on"
+              },
+              "context": {
+                "type": "string",
+                "description": "the context defines if this is part of the standard or oem specific. r_fms standard values volvo trucks, scania, daimler, iveco, daf, man, renault trucks, vdl, volvo buses, iveco bus, irisbus if the trigger is defined in the r_fms standard, the context = rfms",
+                "example": "rfms"
+              },
+              "trigger_info": {
+                "type": "array",
+                "description": "additional trigger_info content for oem specific triggers e.g. trailer_attached_trigger [id of trailer]",
+                "example": [
+                  "vin12345678901234"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "driver_id": {
+                "$ref": "#/components/schemas/driver_id_object"
+              },
+              "pto_id": {
+                "type": "string",
+                "description": "the id of a pto. this is only set if the trigger_type = pto_enabled or pto_disabled"
+              },
+              "tell_tale_info": {
+                "$ref": "#/components/schemas/tell_tale_object"
+              },
+              "charging_status_info": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "description": "charging_started - charging has started\n charging_completed - charging is completed\n charging_interrupted - charging has been interrupted (no error)\n error - an error occurred when charging\n estimated_completion_time_changed - the estimated time for completed charging has changed. (threshold is outside scope of r_fms)\n timer - a predefined time has passed since last charge status update. (frequency is outside the scope of r_fms)\n charging_level - the charging level has reached a predefined level. (charging levels are outside the scope of r_fms)",
+                    "example": "error",
+                    "enum": [
+                      "charging_started",
+                      "charging_completed",
+                      "charging_interrupted",
+                      "error",
+                      "estimated_completion_time_changed",
+                      "timer",
+                      "charging_level"
+                    ]
+                  },
+                  "event_detail": {
+                    "type": "string",
+                    "description": "details regarding the event. content is oem specific",
+                    "example": "not_allowed_to_charge"
+                  }
+                },
+                "description": "additional information can be provided if the trigger type is battery_pack_charging_status_change."
+              },
+              "charging_connection_status_info": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "description": "connecting - vehicle is being connected to a charger\n connected - vehicle is connected to a charger\n disconnecting - vehicle is being disconnected from the charger\n disconnected - vehicle is not connected to a charger\n error - an error occurred",
+                    "example": "error",
+                    "enum": [
+                      "connecting",
+                      "connected",
+                      "disconnecting",
+                      "disconnected",
+                      "error"
+                    ]
+                  },
+                  "event_detail": {
+                    "type": "string",
+                    "description": "details regarding the event. content is oem specific",
+                    "example": "vehicle_not_in_position"
+                  }
+                },
+                "description": "additional information can be provided if the trigger type is battery_pack_charging_connection_status_change."
+              }
+            }
+          },
+          "created_date_time": {
+            "$ref": "#/components/schemas/timestamp_type"
+          },
+          "received_date_time": {
+            "$ref": "#/components/schemas/timestamp_type"
+          },
+          "hr_total_vehicle_distance": {
+            "type": "integer",
+            "description": "accumulated distance travelled by the vehicle during its operation in meter",
+            "format": "int64",
+            "example": 34567891
+          },
+          "total_engine_hours": {
+            "type": "number",
+            "description": "the total hours of operation for the vehicle combustion engine. at least one of total_engine_hours or total_electric_motor_hours is mandatory",
+            "format": "double",
+            "example": 1234.3
+          },
+          "total_electric_motor_hours": {
+            "type": "number",
+            "description": "the total hours the electric motor is ready for propulsion (i.e. crank mode). at least one of total_engine_hours or total_electric_motor_hours is mandatory",
+            "format": "double",
+            "example": 987.6
+          },
+          "driver1_id": {
+            "$ref": "#/components/schemas/driver_id_object"
+          },
+          "gross_combination_vehicle_weight": {
+            "type": "integer",
+            "description": "the full vehicle weight in kg",
+            "example": 23456
+          },
+          "engine_total_fuel_used": {
+            "type": "integer",
+            "description": "the total fuel the vehicle has used during its lifetime in milli_litres. at least one of engine_total_fuel_used, total_fuel_used_gaseous or total_electric_energy_used is mandatory.",
+            "format": "int64",
+            "example": 7890123
+          },
+          "total_fuel_used_gaseous": {
+            "type": "integer",
+            "description": "total fuel consumed in kg (trip drive fuel + trip pto governor moving fuel + trip pto governor non-moving fuel + trip idle fuel) over the life of the engine. at least one of engine_total_fuel_used, total_fuel_used_gaseous or total_electric_energy_used is mandatory.",
+            "format": "int64",
+            "example": 7890123
+          },
+          "total_electric_energy_used": {
+            "type": "integer",
+            "description": "total electric energy consumed by the vehicle, excluding when plugged in (vehicle coupler) for charging, (incl. motor, pto, cooling, etc.) in watt hours. recuperation is subtracted from the value.  at least one of engine_total_fuel_used, total_fuel_used_gaseous or total_electric_energy_used is mandatory.",
+            "format": "int64",
+            "example": 123456789
+          },
+          "status2_of_doors": {
+            "type": "string",
+            "description": "composite indication of all bus door statuses. bus specific parameter",
+            "example": "all_doors_disabled",
+            "enum": [
+              "all_doors_disabled",
+              "at_least_one_door_enabled",
+              "error",
+              "not_available"
+            ]
+          },
+          "door_status": {
+            "type": "array",
+            "description": "individual status for each door. bus specific parameter",
+            "items": {
+              "type": "object",
+              "properties": {
+                "door_enabled_status": {
+                  "type": "string",
+                  "example": "enabled",
+                  "enum": [
+                    "enabled",
+                    "disabled",
+                    "error",
+                    "not_available"
+                  ]
+                },
+                "door_open_status": {
+                  "type": "string",
+                  "example": "closed",
+                  "enum": [
+                    "closed",
+                    "open",
+                    "error",
+                    "not_available"
+                  ]
+                },
+                "door_lock_status": {
+                  "type": "string",
+                  "example": "unlocked",
+                  "enum": [
+                    "unlocked",
+                    "locked",
+                    "error",
+                    "not_available"
+                  ]
+                },
+                "door_number": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          },
+          "accumulated_data": {
+            "type": "object",
+            "properties": {
+              "duration_wheelbased_speed_over_zero": {
+                "type": "integer",
+                "description": "the time the vehicle speed has been over zero.",
+                "format": "int64",
+                "example": 123456
+              },
+              "distance_cruise_control_active": {
+                "type": "integer",
+                "description": "the distance the vehicle has been driven with cruise control active",
+                "format": "int64",
+                "example": 23456
+              },
+              "duration_cruise_control_active": {
+                "type": "integer",
+                "description": "the time the vehicle has been driven with cruise control active",
+                "format": "int64",
+                "example": 45678
+              },
+              "fuel_consumption_during_cruise_active": {
+                "type": "integer",
+                "description": "the fuel the vehicle has consumed while driven with cruise control active, in millilitres",
+                "format": "int64",
+                "example": 987654
+              },
+              "fuel_consumption_during_cruise_active_gaseous": {
+                "type": "integer",
+                "description": "the gas the vehicle has consumed while driven with cruise control active, in kilograms.",
+                "format": "int64",
+                "example": 87654
+              },
+              "electric_energy_consumption_during_cruise_active": {
+                "type": "integer",
+                "description": "the electric energy the vehicle has consumed while driven with cruise control active, in watt-hours.",
+                "format": "int64",
+                "example": 459775
+              },
+              "duration_wheelbased_speed_zero": {
+                "type": "integer",
+                "description": "the time the vehicle speed has been equal to zero, in seconds. engine on (rpm>0 or electic motor in crank mode) and no pto active",
+                "format": "int64",
+                "example": 12345
+              },
+              "fuel_wheelbased_speed_zero": {
+                "type": "integer",
+                "description": "the fuel the vehicle has consumed while the vehicle speed has been equal to zero. engine on (rpm>0) and no pto active. unit in millilitres.",
+                "format": "int64",
+                "example": 87654
+              },
+              "fuel_wheelbased_speed_zero_gaseous": {
+                "type": "integer",
+                "description": "the gas the vehicle has consumed while the vehicle speed has been equal to zero. engine on (rpm>0) and no pto active. unit in kilograms.",
+                "format": "int64",
+                "example": 56745
+              },
+              "electric_energy_wheelbased_speed_zero": {
+                "type": "integer",
+                "description": "the electric energy the vehicle has consumed while the vehicle speed has been equal to zero. electric motor is in crank mode and no pto active. unit in watt-hours.",
+                "format": "int64",
+                "example": 8547594
+              },
+              "fuel_wheelbased_speed_over_zero": {
+                "type": "integer",
+                "description": "the fuel the vehicle has consumed while the vehicle speed has been over zero. engine on (rpm>0). unit in millilitres.",
+                "format": "int64",
+                "example": 764847
+              },
+              "fuel_wheelbased_speed_over_zero_gaseous": {
+                "type": "integer",
+                "description": "the gas the vehicle has consumed while the vehicle speed has been over zero. engine on (rpm>0). unit in kilograms.",
+                "format": "int64",
+                "example": 873733
+              },
+              "electric_energy_wheelbased_speed_over_zero": {
+                "type": "integer",
+                "description": "the electric energy the vehicle has consumed (including recuperation) while the vehicle speed has been over zero. electric motor is in crank mode. unit in watt-hours.",
+                "format": "int64",
+                "example": 28746443
+              },
+              "electric_energy_aux": {
+                "type": "integer",
+                "description": "the electric energy the auxiliary systems have consumed, in watt hours. auxiliary systems are all consumers except electric motor(s) and pto(s). ",
+                "format": "int64",
+                "example": 14279
+              },
+              "pto_active_class": {
+                "type": "array",
+                "description": "label wheelbased_speed_zero\n at least one pto active during wheelbased speed=0\n counters for time (seconds) and consumption (millilitres, kilograms, watt-hours)\n label wheelbased_speed_over_zero\n at least one pto active during wheelbased speed>0\n counters for time (seconds), distance (meter) and consumption (millilitres, kilograms, watt-hours)",
+                "example": [
+                  {
+                    "label": "wheelbased_speed_over_zero",
+                    "seconds": 12345,
+                    "meters": 2345,
+                    "milli_litres": 3456,
+                    "kilograms": 2345,
+                    "watthours": 287588
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/label_object"
+                }
+              },
+              "brake_pedal_counter_speed_over_zero": {
+                "type": "integer",
+                "description": "the total number of times the brake pedal has been used while the vehicle was driving.",
+                "format": "int64",
+                "example": 12765
+              },
+              "distance_brake_pedal_active_speed_over_zero": {
+                "type": "integer",
+                "description": "the total distance the vehicle has driven where the brake pedal has been used. unit meters.",
+                "format": "int64",
+                "example": 1456
+              },
+              "acceleration_pedal_position_class": {
+                "type": "array",
+                "description": "in percent. minimum 5 classes [0, 20[ [20, 40[ [40, 60[ [60, 80[ [80, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 20,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "brake_pedal_position_class": {
+                "type": "array",
+                "description": "in percent. minimum 5 classes [0, 20[ [20, 40[ [40, 60[ [60, 80[ [80, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 20,
+                    "seconds": 2456,
+                    "meters": 34578,
+                    "milli_litres": 67345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "acceleration_class": {
+                "type": "array",
+                "description": "in m/s2 minimum 13 classes. ], -1.1] ]-1.1, -0.9] ]-0.9, -0.7] ]-0.7, -0.5] ]-0.5, -0.3] ]-0.3, -0.1] ]-0.1, 0.1[ [0.1, 0.3[ [0.3, 0.5[ [0.5, 0.7[ [0.7, 0.9[ [0.9, 1.1[ [1.1, [",
+                "example": [
+                  {
+                    "from": -1.1,
+                    "to": -0.9,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "high_acceleration_class": {
+                "type": "array",
+                "description": "in m/s2 minimum 11 classes ], -3.0] ]-3.0, -2.5] ]-2.5, -2.0] ]-2.0, -1.5] ]-1.5, -1.1] ]-1.1, 1.1[ [1.1, 1.5[ [1.5, 2.0[ [2.0, 2.5[ [2.5, 3.0[ [3.0, [",
+                "example": [
+                  {
+                    "from": -3,
+                    "to": -2.5,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "retarder_torque_class": {
+                "type": "array",
+                "description": "in percent (how the retarder is used as a positive value). minimum 5 classes ]0, 20[ [20, 40[ [40, 60[ [60, 80[ [80, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 20,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "driving_without_torque_class": {
+                "type": "array",
+                "description": "driving without torque, with gear (clutch is engaged) labels driving_without_torque",
+                "example": [
+                  {
+                    "label": "driving_without_torque",
+                    "seconds": 12345,
+                    "meters": 2345,
+                    "milli_litres": 3456,
+                    "kilograms": 2345,
+                    "watthours": 287588
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/label_object"
+                }
+              },
+              "engine_torque_class": {
+                "type": "array",
+                "description": "in percent based on eec1 value (actual engine-percent torque). minimum 10 classes [0, 10[ [10, 20[ [20, 30[ [30, 40[ [40, 50[ [50, 60[ [60, 70[ [70, 80[ [80, 90[ [90, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 10,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 2345
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object_combustion"
+                }
+              },
+              "electric_motor_torque_class": {
+                "type": "array",
+                "description": "in percent (actual engine-percent torque). minimum 10 classes [0, 10[ [10, 20[ [20, 30[ [30, 40[ [40, 50[ [50, 60[ [60, 70[ [70, 80[ [80, 90[ [90, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 10,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "watthours": 6778345
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object_electrical"
+                }
+              },
+              "engine_torque_at_current_speed_class": {
+                "type": "array",
+                "description": "in percent based on eec2 value (engine percent load at current speed). minimum 10 classes [0, 10[ [10, 20[ [20, 30[ [30, 40[ [40, 50[ [50, 60[ [60, 70[ [70, 80[ [80, 90[ [90, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 10,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 234545
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object_combustion"
+                }
+              },
+              "electric_motor_torque_at_current_speed_class": {
+                "type": "array",
+                "description": "in percent (engine percent load at current speed). minimum 10 classes [0, 10[ [10, 20[ [20, 30[ [30, 40[ [40, 50[ [50, 60[ [60, 70[ [70, 80[ [80, 90[ [90, 100]",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 10,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "watthours": 6784345
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object_electrical"
+                }
+              },
+              "vehicle_speed_class": {
+                "type": "array",
+                "description": "in km/h minimum 40 classes. [0, 4[ [4, 8[ [8, 12[ [12, 16[ [16, 20[ [20, 24[ ... [156, [ engine on (rpm>0 or electric motor in crank mode)",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 4,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "engine_speed_class": {
+                "type": "array",
+                "description": "classes refer to the rpm of the combustion engine. only mandatory if the vehicle has a combustion engine for propulsion. minimum 10 classes [0, 400[ [400, 800[ [800, 1200[ [1200, 1600[ [1600, 2000[ [2000, 2400[ [2400, 2800[ [2800, 3200[ [3200, 3600[ [3600, [ note: engine on (rpm>0 or electric motor in crank mode)",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 400,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "acceleration_during_brake_class": {
+                "type": "array",
+                "description": "in m/s2 minimum 13 classes. ], -1.1] ]-1.1, -0.9] ]-0.9, -0.7] ]-0.7, -0.5] ]-0.5, -0.3] ]-0.3, -0.1] ]-0.1, 0.1[ [0.1, 0.3[ [0.3, 0.5[ [0.5, 0.7[ [0.7, 0.9[ [0.9, 1.1[ [1.1, [",
+                "example": [
+                  {
+                    "from": -1.1,
+                    "to": -0.9,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "milli_litres": 678345,
+                    "kilograms": 564743,
+                    "watthours": 9897354
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object"
+                }
+              },
+              "selected_gear_class": {
+                "type": "array",
+                "description": "the currently selected gear one class per gear. neutral is also a gear. park is also a gear. this is formatted according to spn 524, supplied as a decimal value. example 0 = neutral, 1 = 1:st gear... this is mainly used for buses.",
+                "example": [
+                  {
+                    "label": "0",
+                    "seconds": 12345,
+                    "meters": 2345,
+                    "milli_litres": 3456,
+                    "kilograms": 5647,
+                    "watthours": 98973
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/label_object"
+                }
+              },
+              "current_gear_class": {
+                "type": "array",
+                "description": "the currently used gear one class per gear. neutral is also a gear. park is also a gear. this is formatted according to spn 523, supplied as a decimal value. example 0 = neutral, 1 = 1:st gear... this is mainly used for buses.",
+                "example": [
+                  {
+                    "label": "0",
+                    "seconds": 12345,
+                    "meters": 2345,
+                    "milli_litres": 3456,
+                    "kilograms": 5647,
+                    "watthours": 98973
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/label_object"
+                }
+              },
+              "chairlift_counter": {
+                "type": "integer",
+                "description": "the total number of times the chairlift has been outside the bus. this is mainly used for buses",
+                "format": "int64",
+                "example": 568
+              },
+              "stop_request_counter": {
+                "type": "integer",
+                "description": "the total number of stop requests made. this is mainly used for buses",
+                "format": "int64",
+                "example": 4567
+              },
+              "kneeling_counter": {
+                "type": "integer",
+                "description": "the total number of times the bus has knelt.",
+                "format": "int64",
+                "example": 976
+              },
+              "pram_request_counter": {
+                "type": "integer",
+                "description": "the total number of pram requests made. this is mainly used for buses",
+                "format": "int64",
+                "example": 123
+              },
+              "electric_power_recuperation_class": {
+                "type": "array",
+                "description": "classes refer to the recuperated electric power in kilowatt minimum 11 classes [0, 100[ [100, 200[ [200, 300[ ... [900, 1000[ [1000, [",
+                "example": [
+                  {
+                    "from": 0,
+                    "to": 100,
+                    "seconds": 23456,
+                    "meters": 345678,
+                    "watthours": 4353945
+                  }
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/from_to_class_object_electrical"
+                }
+              }
+            }
+          },
+          "snapshot_data": {
+            "type": "object",
+            "properties": {
+              "gnss_position": {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number",
+                    "description": "latitude (wgs84 based)",
+                    "format": "double",
+                    "example": 57.71727
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "description": "longitude (wgs84 based)",
+                    "format": "double",
+                    "example": 11.921161
+                  },
+                  "heading": {
+                    "type": "integer",
+                    "description": "the direction of the vehicle (0-359)",
+                    "example": 30
+                  },
+                  "altitude": {
+                    "type": "integer",
+                    "description": "the altitude of the vehicle. where 0 is sea level, negative values below sealevel and positive above sealevel. unit in meters.",
+                    "example": 32
+                  },
+                  "speed": {
+                    "type": "number",
+                    "description": "the gnss(e.g. gps)-speed in km/h",
+                    "format": "double",
+                    "example": 54.5
+                  },
+                  "position_date_time": {
+                    "type": "string",
+                    "description": "the time of the position data in iso8601 format.",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "wheel_based_speed": {
+                "type": "number",
+                "description": "the vehicle wheelbased speed",
+                "format": "double",
+                "example": 54.3
+              },
+              "tachograph_speed": {
+                "type": "number",
+                "description": "the tacho speed",
+                "format": "double",
+                "example": 54.4
+              },
+              "engine_speed": {
+                "type": "number",
+                "description": "the engine (diesel/gaseous) speed in rev/min",
+                "format": "double",
+                "example": 1234
+              },
+              "electric_motor_speed": {
+                "type": "number",
+                "description": "the electric motor speed in rev/min",
+                "format": "double",
+                "example": 346
+              },
+              "fuel_type": {
+                "type": "string",
+                "description": "type of fuel currently being utilized by the vehicle acc. spn 5837",
+                "example": "1a"
+              },
+              "fuel_level1": {
+                "type": "number",
+                "description": "the fuel level percentage",
+                "format": "double",
+                "example": 86
+              },
+              "fuel_level2": {
+                "type": "number",
+                "description": "ratio of volume of fuel to the total volume of fuel storage container, in percent. when fuel level 2 is not used, fuel level 1 represents the total fuel in all fuel storage containers.  when fuel level 2 is used, fuel level 1 represents the fuel level in the primary or left-side fuel storage container.",
+                "format": "double",
+                "example": 45
+              },
+              "catalyst_fuel_level": {
+                "type": "number",
+                "description": "the adblue level percentage",
+                "format": "double",
+                "example": 43
+              },
+              "driver1_working_state": {
+                "$ref": "#/components/schemas/driver_working_state_property"
+              },
+              "driver2_id": {
+                "$ref": "#/components/schemas/driver_id_object"
+              },
+              "driver2_working_state": {
+                "$ref": "#/components/schemas/driver_working_state_property"
+              },
+              "ambient_air_temperature": {
+                "type": "number",
+                "description": "the ambient air temperature in celsius",
+                "format": "double",
+                "example": 23.7
+              },
+              "parking_brake_switch": {
+                "type": "boolean",
+                "description": "switch signal which indicates when the parking brake is set. in general the switch actuated by the operator's park brake control, whether a pedal, lever or other control mechanism\n true - parking brake set\n false - parking brake not set",
+                "example": false
+              },
+              "hybrid_battery_pack_remaining_charge": {
+                "type": "number",
+                "description": "indicates the hybrid battery pack remaining charge.\n 0% means no charge remaining,\n 100% means full charge remaining.\n is used as well for full electrical vehicles",
+                "format": "double",
+                "example": 76
+              },
+              "battery_pack_charging_status": {
+                "type": "string",
+                "description": "indicates the charging status of the battery pack. recuperation is excluded.\n not charging - no charging\n charging - charging ongoing (ac or dc is unknown)\n charging ac - ac charging ongoing\n charging dc - dc charging ongoing\n error - an error occurred when charging\n not available - charging status is not available",
+                "example": "charging",
+                "enum": [
+                  "not_charging",
+                  "charging",
+                  "charging_ac",
+                  "charging_dc",
+                  "error",
+                  "not_available"
+                ]
+              },
+              "battery_pack_charging_connection_status": {
+                "type": "string",
+                "description": "indicates the charging connection status of the battery pack.\n connecting - a charger is being connected\n connected - a charger is connected\n disconnecting - a charger is being disconnected\n disconnected - no charger is connected\n error - an error occurred when connecting or disconnecting\n not available - charging connection status is not available",
+                "example": "error",
+                "enum": [
+                  "connecting",
+                  "connected",
+                  "disconnecting",
+                  "disconnected",
+                  "error",
+                  "not_available"
+                ]
+              },
+              "battery_pack_charging_device": {
+                "type": "string",
+                "description": "device used to charge the battery pack. standard r_fms values taken from iso 15118 (oem can have additional values):\n acd - automatic connection device\n wpt - wireless power transfer\n vehicle_coupler - manual connection of a flexible cable to an ev\n none - no device connected\n not_available - unknown",
+                "example": "vehicle_coupler"
+              },
+              "battery_pack_charging_power": {
+                "type": "number",
+                "description": "charging power in watts.",
+                "format": "double",
+                "example": 3500
+              },
+              "estimated_time_battery_pack_charging_completed": {
+                "type": "string",
+                "description": "estimated time when charging has reached the target level.",
+                "format": "date-time"
+              },
+              "estimated_distance_to_empty": {
+                "type": "object",
+                "description": "estimated distance to empty (tanks and/or battery packs) in meters",
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "description": "estimated distance to empty, summarizing fuel, gas and battery in meters",
+                    "format": "int64",
+                    "example": 503700
+                  },
+                  "fuel": {
+                    "type": "integer",
+                    "description": "estimated distance to empty, fuel tank, in meters",
+                    "format": "int64",
+                    "example": 457600
+                  },
+                  "gas": {
+                    "type": "integer",
+                    "description": "estimated distance to empty, gas tank, in meters",
+                    "format": "int64",
+                    "example": 299200
+                  },
+                  "battery_pack": {
+                    "type": "integer",
+                    "description": "estimated distance to empty, battery pack, in meters",
+                    "format": "int64",
+                    "example": 150900
+                  }
+                }
+              },
+              "vehicle_axles": {
+                "type": "array",
+                "description": "a list of vehicle axles",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "vehicle_axle_position": {
+                      "type": "integer",
+                      "description": "axle position from 1 to 15, 1 being in the front of the truck",
+                      "example": 1
+                    },
+                    "vehicle_axle_load": {
+                      "type": "number",
+                      "description": "the static vertical load of a vehicle axle in kilograms.",
+                      "example": 4556.5
+                    }
+                  }
+                }
+              },
+              "trailers": {
+                "type": "array",
+                "description": "list of trailers connected to the truck.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "trailer_no": {
+                      "type": "integer",
+                      "description": "trailer number from 1 to 5, 1 being closest to the truck, according to iso 11992-2.",
+                      "example": 1
+                    },
+                    "trailer_identification_data": {
+                      "type": "string",
+                      "description": "the identification data sent by the trailer to the truck in the rge23 message of iso 11992-2. an alternative source is the did (data identifier definition) record vin, as specified in iso 11992-4. even though both iso 11992-2 and iso 11992-4 specifies this as a vin, the actual data sent from a trailer is not always the true vin of the trailer.",
+                      "example": "abc12345678901234"
+                    },
+                    "trailer_vin": {
+                      "type": "string",
+                      "description": "the vehicle identification number of the trailer. see iso 3779 (17 characters) if the trailer_identification_data is reporting a true vin, trailer_vin will have the same value. if it is possible to map the trailer_identification_data to a true vin using other sources, the value can be provided here.",
+                      "example": "abc12345678901234"
+                    },
+                    "customer_trailer_name": {
+                      "type": "string",
+                      "description": "the customer's name for the trailer",
+                      "example": "fridge trailer 5"
+                    },
+                    "trailer_type": {
+                      "type": "string",
+                      "description": "indicates the type of the trailer. the type is sent in the ebs24 message of  iso 11992-2.",
+                      "example": "semi_trailer",
+                      "enum": [
+                        "semi_trailer",
+                        "centre_axle_trailer",
+                        "full_trailer",
+                        "converter_dolly",
+                        "link_trailer",
+                        "towing_semi_trailer",
+                        "towing_centre_axle_trailer",
+                        "towing_full_trailer",
+                        "unknown"
+                      ]
+                    },
+                    "trailer_axle_load_sum": {
+                      "type": "integer",
+                      "description": "the sum of the static vertical loads of the trailer axles in kilograms. the load is sent in the ebs22 message of iso 11992-2.",
+                      "example": 16200
+                    },
+                    "trailer_axles": {
+                      "type": "array",
+                      "description": "a list of trailer axles",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "trailer_axle_position": {
+                            "type": "integer",
+                            "description": "axle position from 1 to 15, 1 being in the front closest to the truck, according to iso 11992-2.",
+                            "example": 1
+                          },
+                          "trailer_axle_load": {
+                            "type": "number",
+                            "description": "the static vertical load of a trailer axle in kilograms. the load is sent in the rge22 message of iso11992-2.",
+                            "example": 456.5
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "uptime_data": {
+            "type": "object",
+            "properties": {
+              "tell_tale_info": {
+                "type": "array",
+                "description": "list of tell tales with the actual status for each tell tale.",
+                "items": {
+                  "$ref": "#/components/schemas/tell_tale_object"
+                }
+              },
+              "service_distance": {
+                "type": "integer",
+                "description": "the distance in meter to the next service",
+                "format": "int64",
+                "example": 100000
+              },
+              "engine_coolant_temperature": {
+                "type": "number",
+                "description": "the temperature of the coolant liquid in celsius",
+                "format": "double",
+                "example": 90
+              },
+              "hvess_outlet_coolant_temperature": {
+                "type": "number",
+                "description": "the temperature of the battery pack coolant in celsius hvess - high voltage energy storage system",
+                "format": "double",
+                "example": 70
+              },
+              "hvess_temperature": {
+                "type": "number",
+                "description": "the temperature of the battery pack in celsius hvess - high voltage energy storage system",
+                "format": "double",
+                "example": 35
+              },
+              "service_brake_air_pressure_circuit1": {
+                "type": "integer",
+                "description": "the air pressure in circuit 1 in pascal.",
+                "format": "int64",
+                "example": 512000
+              },
+              "service_brake_air_pressure_circuit2": {
+                "type": "integer",
+                "description": "the air pressure in circuit 2 in pascal.",
+                "format": "int64",
+                "example": 534000
+              },
+              "duration_at_least_one_door_open": {
+                "type": "integer",
+                "description": "the total time at least one door has been opened in the bus. (seconds) used mainly for buses.",
+                "format": "int64"
+              },
+              "alternator_info": {
+                "type": "object",
+                "properties": {
+                  "alternator_status": {
+                    "type": "string",
+                    "example": "charging",
+                    "enum": [
+                      "not_charging",
+                      "charging",
+                      "error",
+                      "not_available"
+                    ]
+                  },
+                  "alternator_number": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 1
+                  }
+                },
+                "description": "the alternator status of the up to 4 alternators. used mainly for buses."
+              },
+              "bellow_pressure_front_axle_left": {
+                "type": "integer",
+                "description": "the bellow pressure in the front axle left side in pascal. used mainly for buses.",
+                "format": "int64",
+                "example": 234000
+              },
+              "bellow_pressure_front_axle_right": {
+                "type": "integer",
+                "description": "the bellow pressure in the front axle right side in pascal. used mainly for buses.",
+                "format": "int64",
+                "example": 234000
+              },
+              "bellow_pressure_rear_axle_left": {
+                "type": "integer",
+                "description": "the bellow pressure in the rear axle left side in pascal. used mainly for buses.",
+                "format": "int64",
+                "example": 234000
+              },
+              "bellow_pressure_rear_axle_right": {
+                "type": "integer",
+                "description": "the bellow pressure in the rear axle right side in pascal. used mainly for buses.",
+                "format": "int64",
+                "example": 234000
+              }
+            }
+          }
+        }
       },
       "id": {
         "type": "object",
