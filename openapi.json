@@ -8596,63 +8596,9 @@
           },
           {
             "type": "object",
-            "description": "An object that contains information about the data-generating vehicle or/and device.",
             "properties": {
-              "vehicle_groups": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/vehicle_group_id"
-                },
-                "description": "List of assigned vehicle groups"
-              },
-              "name": {
-                "type": "string",
-                "maxLength": 150,
-                "description": "Name of vehicle",
-                "examples": [
-                  "MH-MH 1"
-                ]
-              },
-              "plate_number": {
-                "type": "string",
-                "maxLength": 150,
-                "description": "Plate number of vehicle",
-                "examples": [
-                  "MH-MH 1"
-                ]
-              },
-              "manufacturer": {
-                "type": "string",
-                "maxLength": 150,
-                "description": "Manufacturer",
-                "examples": [
-                  "Mercedes-Benz"
-                ]
-              },
-              "model": {
-                "type": "string",
-                "maxLength": 150,
-                "description": "Model type",
-                "examples": [
-                  "1844 LS"
-                ]
-              },
-              "construction_year": {
-                "type": "integer",
-                "description": "Building Year",
-                "examples": [
-                  2008
-                ]
-              },
-              "vin": {
-                "type": "string",
-                "minLength": 17,
-                "maxLength": 17,
-                "pattern": "^[A-HJ-NPR-Z0-9]{13}[0-9]{4}$",
-                "description": "Vehicle identification number",
-                "examples": [
-                  "WDB9340321L333168"
-                ]
+              "rfms_vehicle": {
+                "$ref": "#/components/schemas/vehicle_object"
               }
             }
           },
@@ -11072,7 +11018,7 @@
                     }
                   }
                 }
-            },
+              },
               "dc_charging_state": {
                 "type": "string",
                 "enum": [
@@ -11765,6 +11711,138 @@
             }
           }
         ]
+      },
+      "vehicle_object": {
+        "type": "object",
+        "description": "As specified in [rFMS vehicle data version 4.0.0](https://www.fms-standard.com/Truck/down_load/Technical_Specification_rFMS_vehicle_data_V4.0.0_17.09.2021.pdf).",
+        "properties": {
+          "vin": {
+            "$ref": "#/components/schemas/vin_property"
+          },
+          "customer_vehicle_name": {
+            "type": "string",
+            "description": "the customer's name for the vehicle.",
+            "example": "mike's truck"
+          },
+          "brand": {
+            "type": "string",
+            "description": "the vehicle brand. r_fms standard values volvo trucks, scania, daimler, iveco, daf, man, renault trucks, vdl, volvo buses, iveco bus, irisbus",
+            "example": "volvo trucks"
+          },
+          "production_date": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "integer",
+                "description": "day of the month where first day of the month is 1",
+                "example": 1
+              },
+              "month": {
+                "type": "integer",
+                "description": "month of the year, where january is value 1",
+                "example": 4
+              },
+              "year": {
+                "type": "integer",
+                "example": 2018
+              }
+            },
+            "description": "indicates when the vehicle was produced."
+          },
+          "type": {
+            "type": "string",
+            "description": "indicates the type of vehicle. r_fms standard values truck, bus, van",
+            "example": "truck"
+          },
+          "model": {
+            "type": "string",
+            "description": "indicates the model of the vehicle. oem specific value.",
+            "example": "fh"
+          },
+          "possible_fuel_type": {
+            "type": "array",
+            "description": "the possible fuel types supported by this vehicle, formatted as the hex id number according to spn 5837. this does not indicate which fuel type that is presently being used.",
+            "items": {
+              "type": "string",
+              "example": "1a"
+            }
+          },
+          "emission_level": {
+            "type": "string",
+            "description": "the emission level this vehicle supports. possible values:\n european union, heavy-duty truck and bus engines:\n euro_iii, euro_iii_eev, euro_iv, euro_v, euro_vi\n european union, nonroad engines:\n euro_stage_iii, euro_stage_iv, euro_stage_v\n united_states, heavy-duty truck and bus engines:\n epa_2004, epa_2007, epa_2010, epa_2015_nox10, epa_2015_nox05, epa_2015_nox02\n united_states, nonroad engines:\n epa_tier_2, epa_tier_3, epa_tier_4_2008, epa_tier_4_2013\n brazil, heavy-duty truck and bus engines:\n proconve_p5, proconve_p6, proconve_p7\n brazil, nonroad engines:\n proconve_mari",
+            "example": "euro_vi"
+          },
+          "tell_tale_code": {
+            "type": "string",
+            "description": "this parameter indicates how the tell tales shall be interpreted, the code is unique for each oem. one oem can have different interpretations  depending on vehicle type."
+          },
+          "chassis_type": {
+            "type": "string",
+            "description": "the chassis type of the vehicle. oem specific value. this is used mainly for buses"
+          },
+          "no_of_axles": {
+            "type": "integer",
+            "description": "number of axles on the vehicle. this is used mainly for buses",
+            "example": 2
+          },
+          "total_fuel_tank_volume": {
+            "type": "integer",
+            "description": "total fuel tank volume for all tanks in milliltres.",
+            "example": 500
+          },
+          "total_fuel_tank_capacity_gaseous": {
+            "type": "integer",
+            "description": "total gas tank capacity for all tanks in kilograms.",
+            "example": 400
+          },
+          "total_battery_pack_capacity": {
+            "type": "integer",
+            "description": "total battery pack capacity in watt hours.",
+            "example": 200000
+          },
+          "tachograph_type": {
+            "type": "string",
+            "description": "the type of tachograph in the vehicle. r_fms standard values mtco, dtco, tsu, dtco_g1, dtco_g2, none\n  dtco - digital tachograph, unknown generation\n dtco_g1 - digital tachograph generation 1\n dtco_g2 - digital tachograph generation 2\n none - no tachograph in the vehicle\n mtco - modular tachograph\n tsu - tachograph simulator",
+            "example": "mtco"
+          },
+          "gearbox_type": {
+            "type": "string",
+            "description": "the type of gearbox the vehicle is equipped with. r_fms standard values manual, automatic, semi_automatic, no_gear (e.g electrical)",
+            "example": "automatic"
+          },
+          "body_type": {
+            "type": "string",
+            "description": "the type of body on the chassis. r_fms standard values city_bus, intercity_bus, coach. this is used mainly for buses.",
+            "example": "city_bus"
+          },
+          "door_configuration": {
+            "type": "array",
+            "description": "the door configuration. the door order definition is oem specific. e.g. [1, 2, 2] means the bus has 3 doors: 1 front door, double doors for door 2 and 3. this is used mainly for buses.",
+            "example": [
+              1,
+              2,
+              2
+            ],
+            "items": {
+              "type": "integer"
+            }
+          },
+          "has_ramp_or_lift": {
+            "type": "boolean",
+            "description": "if the vehicle is equipped with a ramp or not. this is used mainly for buses."
+          },
+          "authorized_paths": {
+            "type": "array",
+            "description": "paths that the client is authorized to call",
+            "example": [
+              "/vehiclestatuses",
+              "/vehiclepositions"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "tell_tale_object": {
         "type": "object",
