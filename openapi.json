@@ -299,6 +299,7 @@
                   "position",
                   "ignition_on",
                   "fms",
+                  "rfms_vehicle_status",
                   "ebs",
                   "tire_data",
                   "reefer",
@@ -7134,6 +7135,7 @@
               "position",
               "ignition_on",
               "fms",
+              "rfms_vehicle_status",
               "ebs",
               "tire_data",
               "reefer",
@@ -8902,6 +8904,9 @@
               },
               "fms": {
                 "$ref": "#/components/schemas/fms"
+              },
+              "rfms_vehicle_status": {
+                "$ref": "#/components/schemas/vehicle_status_object"
               },
               "ebs": {
                 "$ref": "#/components/schemas/ebs"
@@ -12059,12 +12064,7 @@
         }
       },
       "vehicle_status_object": {
-        "required": [
-          "created_date_time",
-          "received_date_time",
-          "trigger_type",
-          "vin"
-        ],
+        "description": "As specified in [rFMS vehicle data version 4.0.0](https://www.fms-standard.com/Truck/down_load/Technical_Specification_rFMS_vehicle_data_V4.0.0_17.09.2021.pdf).",
         "type": "object",
         "properties": {
           "vin": {
