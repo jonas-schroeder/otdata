@@ -11959,7 +11959,7 @@
             "type": "integer",
             "format": "int64"
           },
-          "milli_litres": {
+          "millilitres": {
             "type": "integer",
             "format": "int64"
           },
@@ -12073,7 +12073,7 @@
             "type": "integer",
             "format": "int64"
           },
-          "milli_litres": {
+          "millilitres": {
             "type": "integer",
             "format": "int64"
           },
@@ -12102,7 +12102,7 @@
             "type": "integer",
             "format": "int64"
           },
-          "milli_litres": {
+          "millilitres": {
             "type": "integer",
             "format": "int64"
           },
@@ -12266,7 +12266,7 @@
           },
           "engine_total_fuel_used": {
             "type": "integer",
-            "description": "the total fuel the vehicle has used during its lifetime in milli_litres. at least one of engine_total_fuel_used, total_fuel_used_gaseous or total_electric_energy_used is mandatory.",
+            "description": "the total fuel the vehicle has used during its lifetime in millilitres. at least one of engine_total_fuel_used, total_fuel_used_gaseous or total_electric_energy_used is mandatory.",
             "format": "int64",
             "example": 7890123
           },
@@ -12431,7 +12431,7 @@
                     "label": "wheelbased_speed_over_zero",
                     "seconds": 12345,
                     "meters": 2345,
-                    "milli_litres": 3456,
+                    "millilitres": 3456,
                     "kilograms": 2345,
                     "watthours": 287588
                   }
@@ -12461,7 +12461,7 @@
                     "to": 20,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12479,7 +12479,7 @@
                     "to": 20,
                     "seconds": 2456,
                     "meters": 34578,
-                    "milli_litres": 67345,
+                    "millilitres": 67345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12497,7 +12497,7 @@
                     "to": -0.9,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12515,7 +12515,7 @@
                     "to": -2.5,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12533,7 +12533,7 @@
                     "to": 20,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12550,7 +12550,7 @@
                     "label": "driving_without_torque",
                     "seconds": 12345,
                     "meters": 2345,
-                    "milli_litres": 3456,
+                    "millilitres": 3456,
                     "kilograms": 2345,
                     "watthours": 287588
                   }
@@ -12568,7 +12568,7 @@
                     "to": 10,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 2345
                   }
                 ],
@@ -12601,7 +12601,7 @@
                     "to": 10,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 234545
                   }
                 ],
@@ -12634,7 +12634,7 @@
                     "to": 4,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12652,7 +12652,7 @@
                     "to": 400,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12670,7 +12670,7 @@
                     "to": -0.9,
                     "seconds": 23456,
                     "meters": 345678,
-                    "milli_litres": 678345,
+                    "millilitres": 678345,
                     "kilograms": 564743,
                     "watthours": 9897354
                   }
@@ -12687,7 +12687,7 @@
                     "label": "0",
                     "seconds": 12345,
                     "meters": 2345,
-                    "milli_litres": 3456,
+                    "millilitres": 3456,
                     "kilograms": 5647,
                     "watthours": 98973
                   }
@@ -12704,7 +12704,7 @@
                     "label": "0",
                     "seconds": 12345,
                     "meters": 2345,
-                    "milli_litres": 3456,
+                    "millilitres": 3456,
                     "kilograms": 5647,
                     "watthours": 98973
                   }
